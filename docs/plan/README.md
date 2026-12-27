@@ -121,3 +121,7 @@ Done when: a full mock can be started, refreshed, finished and reviewed, and the
 - [ ] Set status to `ready` only after step 9.
 
 Read the current official guide first and check its version. The guide has named skills, not numbered tasks, so the app assigns its own ids.
+
+## Later (not part of any step)
+
+- [ ] Playbook images: the images are public. Decide on a clearer source credit and a note that the MIT license covers only this repo's own code and content.
