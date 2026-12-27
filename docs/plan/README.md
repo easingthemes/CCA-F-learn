@@ -9,7 +9,7 @@ Merge the previous step first, because new sessions start from `main`.
 | Step | What | Size | Needs | Status |
 |---|---|---|---|---|
 | 1 | Fix wrong answers, exam facts, links | S | - | done |
-| 2 | Data split, per-exam storage, migration | M | 1 | todo |
+| 2 | Data split, per-exam storage, migration | M | 1 | done |
 | 3 | Routes, nav, home page with all 5 exams | L | 2 | todo |
 | 4 | CCAR-F study content to guide v1.2 | L | 3 | todo |
 | 5 | CCAR-F quiz: missing scenarios, explanations | L | 4 | todo |
@@ -46,22 +46,22 @@ Done when: no visible "CCA-F" except the repo name/URL, and every item above is 
 
 No visible change for the user.
 
-- [ ] `src/data/exams/index.js`: registry of 5 exams and `getExam(id)`.
-- [ ] `src/data/exams/ccar-f/`: split of today's `examData.js` and `quizData.js`.
-- [ ] `src/data/shared/`: glossary, projects, learnings.
-- [ ] Give every study-plan item a stable `id`. Keys are index-based today (`plan:1:0:2`), so a new item shifts all ticks.
-- [ ] Rename quiz sections to scenario ids: s1->s5, s2->s1, s3->s2, s4->s3. Update `quizRefs` too.
-- [ ] Storage, one key per exam, with a version and a chain of migrations:
+- [x] `src/data/exams/index.js`: registry of 5 exams and `getExam(id)`.
+- [x] `src/data/exams/ccar-f/`: split of today's `examData.js` and `quizData.js`.
+- [x] `src/data/shared/`: glossary, projects, learnings.
+- [x] Give every study-plan item a stable `id`. Keys are index-based today (`plan:1:0:2`), so a new item shifts all ticks.
+- [x] Rename quiz sections to scenario ids: s1->s5, s2->s1, s3->s2, s4->s3. Update `quizRefs` too.
+- [x] Storage, one key per exam, with a version and a chain of migrations:
 
 ```
 claude-prep:progress:<examId>  { version, items: { "task:d1:1.1": true, ... } }
 claude-prep:settings           { lastExam }
 ```
 
-- [ ] One provider holds all exams. `useProgress()` uses the current exam (CCAR-F until step 3), `useProgress(examId)` any exam. Existing `getStatus(key)` calls stay the same.
-- [ ] Migrate `ccaf-progress` once and keep the old key as a backup. Rename quiz keys in one pass, or s1->s5 and s2->s1 overwrite each other.
-- [ ] Listen to the `storage` event. Today a stale tab can overwrite another tab's progress.
-- [ ] Reset clears only one exam and must not run the old migration again.
+- [x] One provider holds all exams. `useProgress()` uses the current exam (CCAR-F until step 3), `useProgress(examId)` any exam. Existing `getStatus(key)` calls stay the same.
+- [x] Migrate `ccaf-progress` once and keep the old key as a backup. Rename quiz keys in one pass, or s1->s5 and s2->s1 overwrite each other.
+- [x] Listen to the `storage` event. Today a stale tab can overwrite another tab's progress.
+- [x] Reset clears only one exam and must not run the old migration again.
 
 Exam shape: `id, code, name, status ('ready' | 'overview'), guide {version, checked}, facts {items, scored, minutes, pass, price}, domains`; optional `scenarios, studyPlan, questions, quizSections, cheatsheets`.
 
@@ -72,9 +72,9 @@ Done when: a browser with old progress shows the same ticks and scores after the
 - [ ] Routes: `/` (exam picker), `/exams/:examId/...` (dashboard, domains, scenarios, practice, practice-quiz, cheatsheets), global `/my-projects` and `/glossary`.
 - [ ] `ExamLayout` + `useExam()`. Unknown exam goes to `/`. Pages stop importing exam data directly.
 - [ ] `ExamLink` adds the exam prefix, so data keeps short links like `/domains/d3`. Global paths and http links pass through.
-- [ ] Redirect old URLs to `/exams/ccar-f/...`, keeping the `#task-` hash.
+- [ ] Redirect old URLs to `/exams/ccar-f/...`, keeping the `#task-` hash. Old quiz URLs use the new section ids since step 2; `/practice-quiz/s4` has no section until step 5.
 - [ ] Home: "Continue" card, 5 exam cards grouped by role with progress, comparison table. No automatic redirect.
-- [ ] Data for the 4 other exams with status `overview`: facts, domains, weights, official guide link.
+- [ ] Data for the 4 other exams with status `overview`: official guide link. Facts, domains and weights are already in `src/data/exams/overviews.js`.
 - [ ] Nav built from exam data. Home: Exams, My Projects, Glossary. Exam: exam switcher, Dashboard, Domains, Scenarios, Practice, Cheatsheets, More (My Projects, Glossary). Hide what an exam does not have.
 - [ ] Mobile drawer has the exam switcher on top. Footer, badge and tab title come from the exam.
 - [ ] My Projects domain links go to CCAR-F.
@@ -88,6 +88,7 @@ Done when: all 5 exams open, old bookmarks work, deep links work on refresh, and
 - [ ] Storage migration for D5: carry old 5.4 to new 5.5, reset the other D5 ticks. Update `quizRefs` and `studyAreaLink` to D5.
 - [ ] Add the v1.2 topics to 3.1, 3.6 and 5.1.
 - [ ] "On the exam" / "Today in practice" notes for the items listed in research.md.
+- [ ] Scenario checklist ticks are stored by index: add new items at the end, or migrate.
 - [ ] Update study plan, cheatsheets, glossary and `COVERAGE.md` to match.
 
 Done when: 30 task statements match the guide's numbering, and no link points to a removed task.

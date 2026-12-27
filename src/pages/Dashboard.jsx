@@ -13,7 +13,10 @@ import IconButton from '@mui/material/IconButton';
 
 import Button from '@mui/material/Button';
 
-import { studyPlan, domains, scenarios, getDomain, getScenario, resources, keyDocsPerPhase } from '../data/examData';
+import { domains, getDomain } from '../data/exams/ccar-f/domains';
+import { scenarios, getScenario } from '../data/exams/ccar-f/scenarios';
+import { studyPlan, keyDocsPerPhase } from '../data/exams/ccar-f/studyPlan';
+import { resources } from '../data/exams/ccar-f/resources';
 import MuiLink from '@mui/material/Link';
 import { PageHero, Section, SectionHeading, ProgressBar } from '../components';
 import { useProgress } from '../hooks/useProgress';
@@ -58,11 +61,8 @@ function domainCompletion(domain, getStatus) {
 }
 
 function computePhaseCompletion(phase, getStatus) {
-  const allItemsDone = phase.steps.flatMap((step, si) =>
-    step.items.map((item, i) => {
-      const key = `plan:${phase.id}:${si}:${i}`;
-      return getStatus(key, false) || isLinkedContentDone(item, getStatus);
-    })
+  const allItemsDone = phase.steps.flatMap((step) =>
+    step.items.map((item) => getStatus(`plan:${item.id}`, false) || isLinkedContentDone(item, getStatus))
   );
   const total = allItemsDone.length;
   const doneCount = allItemsDone.filter(Boolean).length;
@@ -243,11 +243,11 @@ function PhasePanel({ phase, defaultOpen, getStatus, toggleChecked }) {
               })()}
               <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none' }}>
                 {step.items.map((item, i) => {
-                  const key = `plan:${phase.id}:${si}:${i}`;
+                  const key = `plan:${item.id}`;
                   const done = getStatus(key, false) || isLinkedContentDone(item, getStatus);
                   return (
                   <Box
-                    key={i}
+                    key={item.id}
                     component="li"
                     sx={{
                       display: 'flex',

@@ -6,7 +6,7 @@ import Chip from '@mui/material/Chip';
 import InputAdornment from '@mui/material/InputAdornment';
 import SearchIcon from '@mui/icons-material/Search';
 
-import { glossary } from '../data/examData';
+import { glossary } from '../data/shared/glossary';
 import { PageHero, Section } from '../components';
 
 const categories = [...new Set(glossary.map((g) => g.category))];

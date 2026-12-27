@@ -22,9 +22,12 @@ npm run preview          # Preview production build locally
 
 ## Repository Layout
 
-- `src/data/examData.js` — Study content: domains, scenarios, cheatsheets, study plan, resources
-- `src/data/quizData.js` — 59 practice quiz questions across 4 scenarios
-- `src/data/myProjects.js` — Project data with links to public GitHub repos
+- `src/data/exams/index.js` — Registry of the 5 exams: `exams`, `getExam(id)`, `DEFAULT_EXAM_ID`
+- `src/data/exams/ccar-f/` — CCAR-F content: domains, scenarios, study plan, practice questions, quiz sections, cheatsheets, resources
+- `src/data/exams/overviews.js` — The 4 exams without study content yet (facts, domains, weights)
+- `src/data/shared/` — Content not tied to one exam: glossary, projects, learnings
+- `src/storage/` — localStorage access and progress migrations
+- `docs/plan/` — Multi-exam update plan and research notes
 - `public/images/playbook/` — Architect's Playbook pages as images (p1-p10)
 
 ## Architecture
@@ -33,11 +36,15 @@ npm run preview          # Preview production build locally
 
 ### Data Flow
 
-All exam content lives in a single file: `src/data/examData.js` (~1800 lines). It exports `studyPlan`, `domains`, `scenarios`, `questions`, `myProjects`, `cheatsheets`, plus helper functions (`getDomain`, `getScenario`, `getProject`, `getTaskStats`, `getCurrentPhase`). Pages import from this file — no API calls, no markdown parsing.
+Pages import content directly from the files in `src/data/exams/ccar-f/` and `src/data/shared/` — no API calls, no markdown parsing. Lookup helpers sit next to their data (`getDomain`, `getScenario`, `getQuizSection`, `getProject`, `getLearning`).
 
-**Quiz data** lives in `src/data/quizData.js`. It exports `quizSections` (4 scenario sections with 59 independently authored practice questions) and helper functions (`getQuizSection`, `getAllQuizStats`). Quiz best scores persist to localStorage under `quiz:<sectionId>:best` keys via the same `useProgress` hook.
+**Exam shape:** `id, code, name, status ('ready' | 'overview'), guide {version, checked}, facts {items, scored, minutes, pass, price}, domains`; optional `scenarios, studyPlan, questions, quizSections, cheatsheets`.
 
-**Progress tracking** uses localStorage via `src/hooks/useProgress.js`. Content stays in examData.js (source of truth for text), progress state is overlaid from localStorage. Key format: `task:d1:1.1`, `scenario:s1:0`, `plan:1:0:2`, `practice:1`, `quiz:s1:best`. The hook provides `getStatus(key, fallback)`, `setStatus(key, value)`, `toggleChecked(key)`, `resetAll()`.
+**Quiz data** (`quizSections.js`): 4 sections with 59 independently authored questions. Section ids are the scenario ids (`s1`, `s2`, `s3`, `s5`; no `s4` and `s6` yet).
+
+**Progress tracking** uses localStorage, one key per exam: `claude-prep:progress:<examId>` = `{ version, items }`. Item keys: `task:d1:1.1`, `scenario:s1:0`, `plan:<item id>`, `practice:1`, `quiz:s1:best`. `claude-prep:settings` is for `{ lastExam }` (not used by the UI yet). `useProgress(examId)` (default: CCAR-F) provides `getStatus(key, fallback)`, `setStatus(key, value)`, `toggleChecked(key)`, `resetAll()`; `resetAll` clears only that exam.
+
+**When a stored key changes** (renamed or removed task, plan item, quiz section), append a migration for that exam in `src/storage/migrations.js`. Never edit a released one. Study-plan item ids must stay stable. Scenario checklist keys are index-based, so add new checklist items at the end. The old `ccaf-progress` key is migrated once and kept as a backup.
 
 ### Page Types
 
@@ -86,6 +93,6 @@ Domain task statements have `quizRefs` arrays linking to quiz questions that tes
 
 ## Content Updates
 
-- **Study content:** Edit `src/data/examData.js` — domains, scenarios, cheatsheets, study plan, resources
-- **Quiz questions:** Edit `src/data/quizData.js` — add questions to existing sections or add new sections
-- **Project details:** Edit `src/data/myProjects.js`
+- **Study content:** Edit the file for the topic in `src/data/exams/ccar-f/`
+- **Quiz questions:** Edit `src/data/exams/ccar-f/quizSections.js` — add questions to existing sections or add new sections
+- **Projects, learnings, glossary:** Edit the files in `src/data/shared/`

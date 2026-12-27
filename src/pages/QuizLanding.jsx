@@ -8,7 +8,7 @@ import CardActionArea from '@mui/material/CardActionArea';
 
 import { PageHero, Section } from '../components';
 import { useProgress } from '../hooks/useProgress';
-import { quizSections, getAllQuizStats } from '../data/quizData';
+import { quizSections, getAllQuizStats } from '../data/exams/ccar-f/quizSections';
 
 // ─── sub-components ─────────────────────────────────────────────────────────
 

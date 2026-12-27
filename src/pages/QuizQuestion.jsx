@@ -9,7 +9,7 @@ import Accordion from '@mui/material/Accordion';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { getQuizSection } from '../data/quizData';
+import { getQuizSection } from '../data/exams/ccar-f/quizSections';
 import { useProgress } from '../hooks/useProgress';
 
 export default function QuizQuestion() {

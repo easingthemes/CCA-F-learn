@@ -1,64 +1,73 @@
-import { useState, useCallback, useContext, createContext, createElement } from 'react';
+import { useState, useCallback, useContext, useEffect, useMemo, createContext, createElement } from 'react';
+import { exams, DEFAULT_EXAM_ID } from '../data/exams';
+import {
+  loadProgress,
+  updateProgress,
+  resetProgress,
+  subscribeToOtherTabs,
+} from '../storage/progressStorage';
 
-const STORAGE_KEY = 'ccaf-progress';
-
-function loadProgress() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
-  }
-}
-
-function saveProgress(data) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+function loadAll() {
+  return Object.fromEntries(exams.map(({ id }) => [id, loadProgress(id)]));
 }
 
 const ProgressContext = createContext(null);
 
+/** Holds the progress of all exams. */
 export function ProgressProvider({ children }) {
-  const [progress, setProgress] = useState(loadProgress);
+  const [records, setRecords] = useState(loadAll);
 
-  const setStatus = useCallback((key, value) => {
-    setProgress((prev) => {
-      const next = { ...prev, [key]: value };
-      saveProgress(next);
-      return next;
-    });
-  }, []);
-
-  const getStatus = useCallback(
-    (key, fallback) => {
-      return progress[key] !== undefined ? progress[key] : fallback;
-    },
-    [progress]
+  useEffect(
+    () =>
+      subscribeToOtherTabs((examId) => {
+        if (examId === null) setRecords(loadAll());
+        else setRecords((prev) => ({ ...prev, [examId]: loadProgress(examId) }));
+      }),
+    []
   );
 
-  const toggleChecked = useCallback((key) => {
-    setProgress((prev) => {
-      const next = { ...prev, [key]: !prev[key] };
-      saveProgress(next);
-      return next;
-    });
+  const setRecord = useCallback((examId, record) => {
+    setRecords((prev) => ({ ...prev, [examId]: record }));
   }, []);
 
-  const resetAll = useCallback(() => {
-    localStorage.removeItem(STORAGE_KEY);
-    setProgress({});
-  }, []);
+  const value = useMemo(() => ({ records, setRecord }), [records, setRecord]);
 
-  return createElement(
-    ProgressContext.Provider,
-    { value: { progress, getStatus, setStatus, toggleChecked, resetAll } },
-    children
-  );
+  return createElement(ProgressContext.Provider, { value }, children);
 }
 
-export function useProgress() {
+const EMPTY = {};
+
+/** Progress of one exam. Without an id: the current exam (always CCAR-F for now). */
+export function useProgress(examId = DEFAULT_EXAM_ID) {
   const ctx = useContext(ProgressContext);
   if (!ctx) {
     throw new Error('useProgress must be used within a ProgressProvider');
   }
-  return ctx;
+  const { records, setRecord } = ctx;
+  const progress = records[examId]?.items ?? EMPTY;
+
+  const getStatus = useCallback(
+    (key, fallback) => (progress[key] !== undefined ? progress[key] : fallback),
+    [progress]
+  );
+
+  const setStatus = useCallback(
+    (key, value) => {
+      setRecord(examId, updateProgress(examId, (items) => ({ ...items, [key]: value })));
+    },
+    [examId, setRecord]
+  );
+
+  const toggleChecked = useCallback(
+    (key) => {
+      setRecord(examId, updateProgress(examId, (items) => ({ ...items, [key]: !items[key] })));
+    },
+    [examId, setRecord]
+  );
+
+  const resetAll = useCallback(() => {
+    setRecord(examId, resetProgress(examId));
+  }, [examId, setRecord]);
+
+  return { progress, getStatus, setStatus, toggleChecked, resetAll };
 }

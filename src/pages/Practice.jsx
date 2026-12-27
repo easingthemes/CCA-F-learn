@@ -2,7 +2,8 @@ import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
-import { questions, domains } from '../data/examData';
+import { domains } from '../data/exams/ccar-f/domains';
+import { questions } from '../data/exams/ccar-f/questions';
 import { PageHero, QuestionCard } from '../components';
 import { useProgress } from '../hooks/useProgress';
 

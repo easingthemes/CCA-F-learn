@@ -7,7 +7,8 @@ import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import MuiLink from '@mui/material/Link';
 
-import { getScenario, getDomain } from '../data/examData';
+import { getDomain } from '../data/exams/ccar-f/domains';
+import { getScenario } from '../data/exams/ccar-f/scenarios';
 import {
   PageHero,
   Section,

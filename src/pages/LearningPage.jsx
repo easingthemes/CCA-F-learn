@@ -7,7 +7,7 @@ import Button from '@mui/material/Button';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
-import { getLearning, getLearningsByProject } from '../data/learningsData';
+import { getLearning, getLearningsByProject } from '../data/shared/learnings';
 import { PageHero, Section } from '../components';
 import MarkdownContent from '../components/MarkdownContent';
 
