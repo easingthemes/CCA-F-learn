@@ -1048,7 +1048,7 @@ export const quizSections = [
         options: [
           {
             letter: 'A',
-            text: 'Create a personal skill at ~/.claude/skills/deploy/SKILL.md using the same /deploy name',
+            text: 'Create a personal skill at ~/.claude/skills/deploy/SKILL.md with the same /deploy name, so the developer can choose between both versions each time they run /deploy',
           },
           {
             letter: 'B',
@@ -1065,7 +1065,7 @@ export const quizSections = [
         ],
         correct: 'C',
         explanation:
-          'Project skills take precedence over personal skills that share the same name. The developer must use a different name (like `/my-deploy`) in their personal `~/.claude/skills/` directory so that both the team\'s standard skill and their custom variant are independently accessible.',
+          'A personal skill in `~/.claude/skills/` is not shared, so teammates are not affected, and a distinct name like `/my-deploy` keeps both the team\'s skill and the custom variant available. With the same name there is no choice at run time: precedence is enterprise > personal > project, so the personal `/deploy` would hide the team\'s version for this developer.',
       },
       {
         id: 9,
@@ -1221,7 +1221,7 @@ export const quizSections = [
         ],
         correct: 'A',
         explanation:
-          'This approach uses three purpose-built skill frontmatter features to address each issue: `argument-hint` shows the expected service name parameter during autocomplete (solving missing arguments), `context: fork` runs the skill in an isolated sub-agent free from stale conversation context (solving outdated pattern bleed), and `allowed-tools` restricts the skill to file creation only (preventing accidental destructive operations).',
+          'This approach uses three purpose-built skill frontmatter features to address each issue: `argument-hint` shows the expected service name parameter during autocomplete (solving missing arguments), `context: fork` runs the skill in an isolated sub-agent free from stale conversation context (solving outdated pattern bleed), and `allowed-tools` limits the skill to file creation (preventing accidental destructive operations). Exam vs practice: the exam guide describes `allowed-tools` as restricting access, but in current Claude Code it only pre-approves the listed tools. To really block destructive commands, use `disallowed-tools` or permission deny rules. `argument-hint` is also only a hint and does not enforce input.',
       },
       {
         id: 15,

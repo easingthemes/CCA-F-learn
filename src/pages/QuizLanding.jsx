@@ -111,6 +111,8 @@ function StatsBar({ getStatus }) {
 
 // ─── main page ───────────────────────────────────────────────────────────────
 
+const questionCount = quizSections.reduce((sum, s) => sum + s.questions.length, 0);
+
 export default function QuizLanding() {
   const { getStatus } = useProgress();
 
@@ -118,7 +120,7 @@ export default function QuizLanding() {
     <>
       <PageHero
         title="Practice Quiz"
-        subtitle="CCA-F Study Questions &middot; 4 Scenarios &middot; 58 Questions"
+        subtitle={`CCAR-F Study Questions · ${quizSections.length} Scenarios · ${questionCount} Questions`}
       />
 
       <Section sx={{ py: { xs: 4, md: 6 } }}>

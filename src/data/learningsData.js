@@ -2835,7 +2835,7 @@ disable-model-invocation: true   # coordinator — never writes code
 | \`description\` | Trigger phrases for discovery | Helps Claude match user intent |
 | \`argument-hint\` | Parameter prompt shown to user | UX design |
 | \`context: fork\` | Run in isolated context window | Prevents context bloat |
-| \`allowed-tools\` | Restrict available tools | Least privilege |
+| \`allowed-tools\` | Pre-approve tools (to block, use \`disallowed-tools\`) | Exam guide says "restrict tool access" |
 | \`disable-model-invocation: true\` | Coordinator mode — orchestrate only | Separation of concerns |
 | \`model: opus\` | Override session model | Task-appropriate model selection |
 | \`agent: dx-code-reviewer\` | Delegate to specific agent | Direct agent dispatch |

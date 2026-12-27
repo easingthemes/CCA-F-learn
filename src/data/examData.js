@@ -1,7 +1,7 @@
 import myProjectsData from '@/projects';
 
 // =============================================================================
-// examData.js — Central Data File for CCA-F Exam Prep Dashboard
+// examData.js — Central Data File for CCAR-F Exam Prep Dashboard
 // =============================================================================
 // All page content comes from this single file.
 // Converted from markdown study materials in the parent directory.
@@ -30,7 +30,7 @@ import myProjectsData from '@/projects';
 // =============================================================================
 
 export const studyPlan = {
-  goal: 'Pass the CCA-F exam (720/1000 minimum)',
+  goal: 'Pass the CCAR-F exam (720/1000 minimum)',
   strategy: 'Theory -> Hands-on -> Scenarios -> Practice Questions',
   advantage: "You've already built production systems covering all 5 domains",
   decisionFramework: [
@@ -238,11 +238,11 @@ export const studyPlan = {
         {
           name: 'Exam Logistics',
           items: [
-            { name: 'Proctored via ProctorFree — webcam, mic, screen sharing, and stable internet required', status: 'pending' },
-            { name: 'One attempt only — no retakes', status: 'pending' },
-            { name: '90 minutes, 60 questions (15 per scenario, 4 scenarios)', status: 'pending' },
+            { name: 'Proctored by Pearson VUE — online (OnVUE: webcam, system test before exam day) or at a test center', status: 'pending' },
+            { name: 'Retakes allowed: wait 14, 30, then 90 days; max 4 attempts in 12 months, full fee each time', status: 'pending' },
+            { name: '120 minutes, 60 questions (4 scenarios drawn from 6)', status: 'pending' },
             { name: 'No tabs open, no Claude assistance — strictly proctored', status: 'pending' },
-            { name: 'Results NOT immediate — score emailed within 2 business days', status: 'pending' },
+            { name: 'Score shown on screen at the end; report has percent correct per domain. A pass is final after a security review', status: 'pending' },
             { name: 'Scaled score 100-1000, minimum 720 to pass', status: 'pending' },
             { name: 'Unanswered questions scored as incorrect — no penalty for guessing, answer everything', status: 'pending' },
             { name: 'All multiple choice: 1 correct answer + 3 distractors', status: 'pending' },
@@ -358,11 +358,12 @@ export const domains = [
           'Block downstream tools until prerequisites complete (e.g., block process_refund until get_customer returns)',
           'Decompose multi-concern requests -> investigate each -> synthesize unified resolution',
           'Compile structured summaries for human escalation (not raw transcripts)',
-          'Design escalation decision framework: confidence-based (below threshold → human), policy-based (gap in guidelines → human), complexity-based (multi-concern → decompose)',
+          'Design escalation decision framework: policy-based (gap in guidelines → human), request-based (customer asks for a human → human), progress-based (agent is stuck → human). Multi-concern requests → decompose, not escalate',
         ],
         antiPatterns: [
           'Emphatic prompts for compliance ("NEVER do X")',
           'Raw transcript dumps for escalation',
+          'Escalating on self-reported confidence or customer sentiment (both are unreliable proxies for case complexity)',
         ],
         myProjectRefs: [
           'DX Plugins: PreToolUse hook blocks commits on main/master, enforces feature/* naming',
@@ -624,12 +625,12 @@ export const domains = [
         knowledge: [
           'Hierarchy: user-level (~/.claude/CLAUDE.md), project-level (.claude/CLAUDE.md or root CLAUDE.md), directory-level (subdirectory CLAUDE.md files)',
           'User-level = personal only, not shared via version control',
-          '@import syntax for referencing external files (keeps CLAUDE.md modular)',
+          'Import external files with @path/to/file to keep CLAUDE.md modular (the exam guide calls this "@import syntax"; there is no literal @import keyword)',
           '.claude/rules/ directory for topic-specific rule files (alternative to monolithic CLAUDE.md)',
         ],
         skills: [
           'Diagnose hierarchy issues (e.g., instructions in user-level instead of project-level)',
-          'Use @import to selectively include standards files per package',
+          'Use @path/to/file imports to selectively include standards files per package',
           'Split large CLAUDE.md into focused files in .claude/rules/ (e.g., testing.md, api-conventions.md)',
           'Use /memory command to verify loaded memory files',
         ],
@@ -652,8 +653,8 @@ export const domains = [
         skills: [
           'Create project commands in .claude/commands/ for team-wide availability',
           'context: fork to isolate verbose/exploratory skill output',
-          'allowed-tools in frontmatter to restrict tool access during skill execution',
-          'argument-hint to prompt for required parameters',
+          'allowed-tools in frontmatter — on the exam: "restricts" tool access. In practice: only pre-approves the listed tools; to block tools use disallowed-tools or deny rules',
+          'argument-hint to show expected parameters (autocomplete hint only; it does not enforce input)',
           'Choose skills (on-demand) vs CLAUDE.md (always-loaded) based on use case',
         ],
         antiPatterns: [],
@@ -1029,8 +1030,8 @@ export const domains = [
         ],
         skills: [
           'Have agent maintain scratchpad.md for continuous reference',
-          'Programmatically filter out previous tool_result messages when resuming async sessions',
-          'Keep only human/assistant turns so agent re-fetches current data on resumption',
+          'Programmatically remove stale tool calls when resuming async sessions — each tool_use together with its tool_result (an unmatched one makes the API request invalid)',
+          'Keep only human/assistant text turns so agent re-fetches current data on resumption',
           'Inform resumed sessions about specific file changes for targeted re-analysis',
         ],
         antiPatterns: [
@@ -1048,7 +1049,7 @@ export const domains = [
         title: 'Implement human-in-the-loop workflows',
         status: 'pending',
         knowledge: [
-          'Calibrate automation threshold: automate when confidence >90%, human review queue for rest',
+          'Calibrate the automation threshold on a labeled validation set; do not trust a raw self-reported score or a fixed number like 90%',
           'Verify accuracy by document type AND field (not just aggregate) before deploying',
           'Confidence scores are model-generated and must be validated per segment',
         ],
@@ -1120,13 +1121,13 @@ export const scenarios = [
         points: [
           'Refund thresholds -> use application-layer hooks, NOT prompt instructions',
           'Emphatic prompts ("NEVER process >$500") still yield ~3% failure rate',
-          'PostToolUse hooks for deterministic blocking of policy-violating tool calls',
+          'PreToolUse hooks (permissionDecision: "deny") for deterministic blocking of policy-violating tool calls; PostToolUse runs after the tool, too late to block',
         ],
       },
       {
         title: 'Context Window Management',
         points: [
-          'Filter stale tool_result messages when resuming async sessions',
+          'Filter stale tool_use/tool_result pairs when resuming async sessions',
           'Prune verbose API responses (40+ fields -> only relevant 4-5 fields)',
           'Summarize resolved issues; keep full history only for active issue',
         ],
@@ -1140,7 +1141,7 @@ export const scenarios = [
       },
     ],
     checklist: [
-      { text: 'Understand PostToolUse hook implementation for compliance', checked: false },
+      { text: 'Understand PreToolUse hooks for blocking (compliance) vs PostToolUse hooks for transforming results', checked: false },
       { text: 'Know when to use hooks vs prompts for enforcement', checked: false },
       { text: 'Practice structured handoff summary design', checked: false },
       { text: 'Understand context pruning strategies for long support sessions', checked: false },
@@ -1466,11 +1467,11 @@ export const questions = [
     question: 'Your customer support agent occasionally processes refunds over $500 despite system prompt instructions saying "NEVER process refunds over $500." What is the most reliable solution?',
     options: [
       { letter: 'A', text: 'Add more emphatic language to the system prompt', correct: false },
-      { letter: 'B', text: 'Implement a PostToolUse hook that blocks process_refund when amount > $500', correct: true },
+      { letter: 'B', text: 'Implement a PreToolUse hook that blocks process_refund when amount > $500', correct: true },
       { letter: 'C', text: 'Add a self-review step where the agent checks its own work', correct: false },
       { letter: 'D', text: 'Lower the temperature to 0', correct: false },
     ],
-    explanation: 'Application-layer hooks provide deterministic enforcement. Prompts (even emphatic ones) have a ~3% failure rate.',
+    explanation: 'A PreToolUse hook runs before the tool and can deny the call, so enforcement is deterministic. PostToolUse is too late: the refund is already processed. Prompts (even emphatic ones) have a ~3% failure rate.',
   },
   {
     id: 'q2',
@@ -1550,11 +1551,11 @@ export const questions = [
     question: 'After resuming an async customer support session 4 hours later, the agent states outdated order status. What\'s the fix?',
     options: [
       { letter: 'A', text: 'Always start fresh sessions', correct: false },
-      { letter: 'B', text: 'Programmatically filter out previous tool_result messages, keeping only human/assistant turns', correct: true },
+      { letter: 'B', text: 'Programmatically remove previous tool_use/tool_result pairs, keeping only the human/assistant text', correct: true },
       { letter: 'C', text: 'Add "check for latest status" to the system prompt', correct: false },
       { letter: 'D', text: 'Set a session timeout of 1 hour', correct: false },
     ],
-    explanation: 'Filtering stale tool results forces the agent to re-fetch current data while preserving conversation context.',
+    explanation: 'Filtering stale tool results forces the agent to re-fetch current data while preserving conversation context. Remove each tool_use with its tool_result: the API rejects a tool_use without a matching result.',
   },
 ];
 
@@ -1598,7 +1599,7 @@ export const cheatsheets = {
     { domain: 'Prompt Engineering', antiPattern: 'Self-review in same session', pattern: 'Independent review instance (no prior reasoning context)' },
     // Context Management
     { domain: 'Context Management', antiPattern: 'Sequentially reading all files upfront', pattern: 'Grep for entry points -> Read to trace flows -> dynamically generate subtasks' },
-    { domain: 'Context Management', antiPattern: 'Resuming sessions with stale tool results', pattern: 'Filter out old tool_result -> force re-fetch of current data' },
+    { domain: 'Context Management', antiPattern: 'Resuming sessions with stale tool results', pattern: 'Filter out old tool_use/tool_result pairs -> force re-fetch of current data' },
     { domain: 'Context Management', antiPattern: 'Full re-read on session resumption', pattern: 'Inform agent of specific file changes for targeted re-analysis' },
     { domain: 'Context Management', antiPattern: 'Verbose API responses in context (40+ fields)', pattern: 'Application-side filtering to relevant fields only' },
     { domain: 'Context Management', antiPattern: 'Keeping full history for all resolved issues', pattern: 'Summarize resolved issues as narrative; full history only for active issue' },
@@ -1639,11 +1640,11 @@ export const cheatsheets = {
     // Skill/Command Locations
     { category: 'Skills & Commands', name: '.claude/commands/', purpose: 'Project-scoped commands (shared via VCS)', whenToUse: 'Team-wide slash commands' },
     { category: 'Skills & Commands', name: '~/.claude/commands/', purpose: 'User-scoped commands (personal)', whenToUse: 'Personal slash commands' },
-    { category: 'Skills & Commands', name: '.claude/skills/SKILL.md', purpose: 'Project-scoped skills', whenToUse: 'On-demand specialized tasks' },
+    { category: 'Skills & Commands', name: '.claude/skills/<name>/SKILL.md', purpose: 'Project-scoped skills', whenToUse: 'On-demand specialized tasks' },
     // Skill Frontmatter
     { category: 'Skill Frontmatter', name: 'context: fork', purpose: 'Isolate skill output from main conversation', whenToUse: 'Verbose/exploratory skills' },
-    { category: 'Skill Frontmatter', name: 'allowed-tools', purpose: 'Restrict tool access during skill execution', whenToUse: 'Security-sensitive skills' },
-    { category: 'Skill Frontmatter', name: 'argument-hint', purpose: 'Prompt for required parameters', whenToUse: 'Skills that need user input' },
+    { category: 'Skill Frontmatter', name: 'allowed-tools', purpose: 'Exam wording: restrict tool access. In practice: pre-approve tools (no permission prompt)', whenToUse: 'Skills with known safe tools; to block, use disallowed-tools or deny rules' },
+    { category: 'Skill Frontmatter', name: 'argument-hint', purpose: 'Autocomplete hint for expected arguments (not enforced)', whenToUse: 'Skills that take arguments' },
     // MCP Error Response
     { category: 'MCP Error Response', name: 'isError: true', purpose: 'Signal tool failure to agent', whenToUse: 'Any tool error' },
     { category: 'MCP Error Response', name: 'errorCategory', purpose: 'Classify error type (transient|validation|business|permission)', whenToUse: 'Enable appropriate recovery' },
@@ -1771,24 +1772,24 @@ export const cheatsheets = {
 export const resources = {
   official: [
     { title: 'Anthropic Academy (Skilljar)', url: 'https://anthropic.skilljar.com/' },
-    { title: 'CCA-F Exam Guide & FAQs', url: 'https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request' },
+    { title: 'CCAR-F Certification Page (guide & registration)', url: 'https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification' },
     { title: "Architect's Playbook (diagrams embedded in Domain pages)", url: '/domains/d1' },
   ],
   documentation: [
-    { title: 'Claude API Docs', url: 'https://docs.anthropic.com/' },
-    { title: 'Tool Use', url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use' },
-    { title: 'Prompt Engineering', url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering' },
-    { title: 'Batch Processing', url: 'https://docs.anthropic.com/en/docs/build-with-claude/batch-processing' },
-    { title: 'Prompt Caching', url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching' },
-    { title: 'Context Windows', url: 'https://docs.anthropic.com/en/docs/build-with-claude/context-windows' },
-    { title: 'Agent SDK', url: 'https://docs.anthropic.com/en/docs/agents' },
-    { title: 'Claude Code', url: 'https://docs.anthropic.com/en/docs/claude-code' },
-    { title: 'Claude Code Configuration', url: 'https://docs.anthropic.com/en/docs/claude-code/settings' },
-    { title: 'Claude Code CLI Reference', url: 'https://docs.anthropic.com/en/docs/claude-code/cli-reference' },
-    { title: 'Claude Code MCP Integration', url: 'https://docs.anthropic.com/en/docs/claude-code/mcp' },
-    { title: 'JSON Mode', url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use#json-mode' },
-    { title: 'MCP Specification', url: 'https://modelcontextprotocol.io/' },
-    { title: 'MCP Quickstart', url: 'https://modelcontextprotocol.io/quickstart' },
+    { title: 'Claude API Docs', url: 'https://platform.claude.com/docs/en/home' },
+    { title: 'Tool Use', url: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview' },
+    { title: 'Prompt Engineering', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview' },
+    { title: 'Batch Processing', url: 'https://platform.claude.com/docs/en/build-with-claude/batch-processing' },
+    { title: 'Prompt Caching', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching' },
+    { title: 'Context Windows', url: 'https://platform.claude.com/docs/en/build-with-claude/context-windows' },
+    { title: 'Agent SDK', url: 'https://code.claude.com/docs/en/agent-sdk/overview' },
+    { title: 'Claude Code', url: 'https://code.claude.com/docs/en/overview' },
+    { title: 'Claude Code Configuration', url: 'https://code.claude.com/docs/en/settings' },
+    { title: 'Claude Code CLI Reference', url: 'https://code.claude.com/docs/en/cli-reference' },
+    { title: 'Claude Code MCP Integration', url: 'https://code.claude.com/docs/en/mcp' },
+    { title: 'Structured Outputs', url: 'https://platform.claude.com/docs/en/build-with-claude/structured-outputs' },
+    { title: 'MCP Specification', url: 'https://modelcontextprotocol.io/specification/latest' },
+    { title: 'MCP Quickstart', url: 'https://modelcontextprotocol.io/docs/develop/build-server' },
   ],
   cookbooks: [
     { title: 'Claude Cookbooks (GitHub)', url: 'https://github.com/anthropics/claude-cookbooks' },
@@ -1797,7 +1798,7 @@ export const resources = {
     { title: 'Tool Use Examples', url: 'https://github.com/anthropics/claude-cookbooks/tree/main/tool_use' },
   ],
   community: [
-    { title: 'Reddit: Passed CCA-F with 985/1000', url: 'https://www.reddit.com/r/ClaudeAI/comments/1ruf70b/just_passed_the_new_claude_certified_architect/' },
+    { title: 'Reddit: Passed CCAR-F with 985/1000', url: 'https://www.reddit.com/r/ClaudeAI/comments/1ruf70b/just_passed_the_new_claude_certified_architect/' },
   ],
   coursesToSkip: [
     'AI Fluency: Framework & Foundations (general AI literacy)',
@@ -1816,27 +1817,27 @@ export const courseWatchFors = {
 
 export const keyDocsPerPhase = {
   '2.1': [
-    { title: 'Agent SDK Documentation', url: 'https://docs.anthropic.com/en/docs/agents' },
-    { title: 'Claude API Tool Use', url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use' },
+    { title: 'Agent SDK Documentation', url: 'https://code.claude.com/docs/en/agent-sdk/overview' },
+    { title: 'Claude API Tool Use', url: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview' },
   ],
   '2.2': [
-    { title: 'Claude Code Overview', url: 'https://docs.anthropic.com/en/docs/claude-code' },
-    { title: 'Claude Code Configuration', url: 'https://docs.anthropic.com/en/docs/claude-code/settings' },
-    { title: 'Claude Code CLI Reference', url: 'https://docs.anthropic.com/en/docs/claude-code/cli-reference' },
+    { title: 'Claude Code Overview', url: 'https://code.claude.com/docs/en/overview' },
+    { title: 'Claude Code Configuration', url: 'https://code.claude.com/docs/en/settings' },
+    { title: 'Claude Code CLI Reference', url: 'https://code.claude.com/docs/en/cli-reference' },
   ],
   '2.3': [
-    { title: 'Tool Use Guide', url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use' },
-    { title: 'Prompt Engineering Guide', url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering' },
-    { title: 'JSON Mode', url: 'https://docs.anthropic.com/en/docs/build-with-claude/tool-use#json-mode' },
+    { title: 'Tool Use Guide', url: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview' },
+    { title: 'Prompt Engineering Guide', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview' },
+    { title: 'Structured Outputs', url: 'https://platform.claude.com/docs/en/build-with-claude/structured-outputs' },
   ],
   '2.4': [
-    { title: 'MCP Specification', url: 'https://modelcontextprotocol.io/' },
-    { title: 'MCP Quickstart', url: 'https://modelcontextprotocol.io/quickstart' },
-    { title: 'Claude Code MCP Integration', url: 'https://docs.anthropic.com/en/docs/claude-code/mcp' },
+    { title: 'MCP Specification', url: 'https://modelcontextprotocol.io/specification/latest' },
+    { title: 'MCP Quickstart', url: 'https://modelcontextprotocol.io/docs/develop/build-server' },
+    { title: 'Claude Code MCP Integration', url: 'https://code.claude.com/docs/en/mcp' },
   ],
   '2.5': [
-    { title: 'Prompt Caching', url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching' },
-    { title: 'Context Window Guide', url: 'https://docs.anthropic.com/en/docs/build-with-claude/context-windows' },
+    { title: 'Prompt Caching', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching' },
+    { title: 'Context Window Guide', url: 'https://platform.claude.com/docs/en/build-with-claude/context-windows' },
   ],
 };
 
@@ -1851,23 +1852,23 @@ export const glossary = [
   { term: 'Context window', definition: 'Maximum text a model can see in one request, measured in tokens. Sonnet: 200K tokens (~500 pages), Opus: 1M tokens (~2,500 pages).', category: 'Core AI' },
   { term: 'Token', definition: 'Unit of text (~4 characters). Context window size and API costs are measured in tokens.', category: 'Core AI' },
   { term: 'System prompt', definition: 'Top-level instructions defining the model\'s role, constraints, and behavior. Loaded once per session. Can inadvertently steer tool selection via keywords.', category: 'Core AI' },
-  { term: 'Temperature', definition: 'Parameter controlling output randomness (0 = deterministic, 1 = creative). Does NOT ensure format consistency — use few-shot examples instead.', category: 'Core AI' },
+  { term: 'Temperature', definition: 'Parameter controlling output randomness (0 = most predictable, 1 = more varied). Even 0 is not fully deterministic. Does NOT ensure format consistency — use few-shot examples instead.', category: 'Core AI' },
   { term: 'Hallucination', definition: 'Model invention of plausible but false information. Reduced by: structured schemas, few-shot examples, validation loops, and nullable fields for missing data.', category: 'Core AI' },
   { term: 'Model tiering', definition: 'Using different models by task complexity: Opus for reasoning, Sonnet for execution/analysis, Haiku for lookups/high-volume. Optimizes cost vs capability.', category: 'Core AI' },
   // --- Claude-Specific ---
   { term: 'Claude Code', definition: 'Anthropic\'s AI CLI tool for code generation, refactoring, and analysis. Configured via CLAUDE.md, custom skills, and hooks.', category: 'Claude Code' },
-  { term: 'CLAUDE.md', definition: 'Markdown file providing context to Claude Code. Hierarchy: user-level (~/.claude/CLAUDE.md) → project-level (.claude/CLAUDE.md) → directory-level. Always loaded.', category: 'Claude Code' },
-  { term: 'Skill', definition: 'Custom slash command with SKILL.md file and YAML frontmatter. Invoked on-demand (/commit, /analyze). Unlike CLAUDE.md, NOT loaded automatically.', category: 'Claude Code' },
+  { term: 'CLAUDE.md', definition: 'Markdown file providing context to Claude Code. Hierarchy: user-level (~/.claude/CLAUDE.md) → project-level (.claude/CLAUDE.md) → directory-level. User and project files load at launch; files in subdirectories load on demand, when Claude works with files there.', category: 'Claude Code' },
+  { term: 'Skill', definition: 'Folder with a SKILL.md file and YAML frontmatter. The full content loads on demand: you type /name, or Claude invokes it when the description matches. Set disable-model-invocation: true to allow only manual use.', category: 'Claude Code' },
   { term: 'Hook', definition: 'Application-layer lifecycle intercept: SessionStart, PreToolUse, PostToolUse, Stop. Deterministic (always executes) — unlike prompts (~3% failure rate).', category: 'Claude Code' },
   { term: 'Rules (.claude/rules/)', definition: 'Path-scoped convention files with glob patterns (e.g., paths: ["**/*.test.tsx"]). Auto-loaded only when editing matching files. Reduces irrelevant context.', category: 'Claude Code' },
   { term: 'Plan mode', definition: 'Claude Code mode for safe exploration and design before implementation. Use for: multi-file restructuring, multiple valid approaches. Contrast: direct execution for clear-scope changes.', category: 'Claude Code' },
   { term: 'Direct execution', definition: 'Immediately implementing a change without planning. Appropriate for well-defined, single-file changes. Contrast with plan mode.', category: 'Claude Code' },
   { term: 'context: fork', definition: 'SKILL.md frontmatter that runs a skill in an isolated sub-agent context. Prevents verbose output from polluting the main conversation.', category: 'Claude Code' },
-  { term: 'allowed-tools', definition: 'SKILL.md frontmatter restricting which tools a skill can invoke. Implements principle of least privilege.', category: 'Claude Code' },
-  { term: 'argument-hint', definition: 'SKILL.md frontmatter that prompts for required parameters during slash command invocation.', category: 'Claude Code' },
+  { term: 'allowed-tools', definition: 'SKILL.md frontmatter listing tools for a skill. The exam guide says it restricts tool access. In practice it only pre-approves the listed tools; use disallowed-tools or deny rules to block others.', category: 'Claude Code' },
+  { term: 'argument-hint', definition: 'SKILL.md frontmatter with a hint about expected arguments, shown in autocomplete. It does not require input, so the skill should handle missing arguments itself.', category: 'Claude Code' },
   { term: '-p / --print flag', definition: 'Runs Claude Code in non-interactive mode for CI/CD pipelines. Processes prompt, outputs to stdout, exits without waiting for input.', category: 'Claude Code' },
   { term: '--output-format json', definition: 'CLI flag enforcing JSON output. Combined with --json-schema, guarantees structured findings for automated parsing.', category: 'Claude Code' },
-  { term: '@import', definition: 'Syntax for including external files into CLAUDE.md, enabling modular organization of large instruction sets.', category: 'Claude Code' },
+  { term: '@import (@path/to/file)', definition: 'Includes external files into CLAUDE.md. You write the path itself, e.g. @docs/testing.md; "@import" is only the exam guide\'s name for it. Imported files still use context.', category: 'Claude Code' },
   { term: 'Agent SDK', definition: 'Anthropic\'s framework for building multi-agent systems with tool integration, hooks, and subagent orchestration.', category: 'Claude Code' },
   // --- MCP ---
   { term: 'MCP (Model Context Protocol)', definition: 'Open standard for connecting AI models to external tools, resources, and prompts. Architecture: client (model) ↔ server (provider) over transport (stdio/HTTP).', category: 'MCP' },
@@ -1894,7 +1895,7 @@ export const glossary = [
   { term: 'Subagent', definition: 'Specialized agent spawned by a coordinator for a focused task. Has isolated context and restricted tool access. Returns results to coordinator.', category: 'Architecture' },
   { term: 'Task decomposition', definition: 'Breaking complex work into subtasks. Fixed (prompt chaining) or dynamic (adaptive based on discoveries). Must cover all relevant domains — narrow decomposition is a common root cause of incomplete results.', category: 'Architecture' },
   { term: 'Escalation', definition: 'Routing from agent to human. Triggers: policy gaps, information conflicts, exceeded authority. NOT emotional signals like customer frustration.', category: 'Architecture' },
-  { term: 'Human-in-the-loop', definition: 'Automation + human oversight: automate when confidence >90%, human review for 80-90%, human-only for <80%. Validate per field type, not just aggregate.', category: 'Architecture' },
+  { term: 'Human-in-the-loop', definition: 'Automation + human oversight: automate high-confidence items, send the rest to human review. Set thresholds from a labeled validation set (the playbook\'s 90% is only an example). Validate per field type, not just aggregate.', category: 'Architecture' },
   { term: 'Circuit breaker', definition: 'Pattern tracking failures over time, pausing requests temporarily. Used for rate limiting and provider availability. Prevents cascading failures.', category: 'Architecture' },
   { term: 'Graceful degradation', definition: 'Providing partial results with transparency about what failed, rather than crashing. Include: coverage annotations, recovery suggestions, what was attempted.', category: 'Architecture' },
   { term: 'Prerequisite gate', definition: 'Programmatic block preventing downstream tools until prerequisites return verified data (e.g., block process_refund until get_customer returns verified ID).', category: 'Architecture' },
@@ -1921,7 +1922,7 @@ export const glossary = [
   { term: 'Autocompact', definition: 'Automatic compression of older messages when context window fills. Agent may lose early conversation details. Mitigated by subagent isolation.', category: 'Context Management' },
   { term: 'Scratchpad pattern', definition: 'Agent maintains a file recording key findings and decisions for continuous reference across extended sessions.', category: 'Context Management' },
   { term: 'Coverage annotations', definition: 'Marking which topic areas have complete data vs gaps when input quality is mixed. Enables downstream consumers to assess confidence by section.', category: 'Context Management' },
-  { term: 'Session resumption', definition: 'Continuing a prior conversation. Filter out stale tool_result messages, keep only human/assistant turns to force re-fetching current data.', category: 'Context Management' },
+  { term: 'Session resumption', definition: 'Continuing a prior conversation. Filter out stale tool_use/tool_result pairs (always both, or the request is invalid), keep only human/assistant text to force re-fetching current data.', category: 'Context Management' },
   // --- Tool Design ---
   { term: 'Tool descriptions', definition: 'Primary input LLMs use for tool selection. Must include: purpose, input formats, examples, edge cases, boundaries vs similar tools. Minimal descriptions → misrouting.', category: 'Tool Design' },
   { term: 'isError', definition: 'MCP response flag indicating tool failure. Return error in tool result with isError: true — never throw exceptions that crash the agent.', category: 'Tool Design' },

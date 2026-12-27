@@ -511,8 +511,8 @@ export default function Dashboard() {
       {/* 1. Hero */}
       <Box sx={{ position: 'relative' }}>
         <PageHero
-          title="CCA-F Exam Prep"
-          subtitle="Anthropic Certified Claude AI Associate-Foundation · 720/1000 to pass · Multiple choice · 4 of 6 scenarios on exam"
+          title="CCAR-F Exam Prep"
+          subtitle="Claude Certified Architect – Foundations · 120 minutes · 720/1000 to pass · Multiple choice · 4 of 6 scenarios on exam"
         />
         {/* Overall task counter */}
         <Box

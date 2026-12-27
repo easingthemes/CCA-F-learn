@@ -1,16 +1,16 @@
-# Claude Certified Architect – Foundations (CCA-F) Exam Prep
+# Claude Certified Architect – Foundations (CCAR-F) Exam Prep
 
-> **Disclaimer:** This is an independent, unofficial study aid. It is not affiliated with, endorsed by, or sponsored by Anthropic, PBC. "Claude", "Anthropic", and "CCA-F" are trademarks of Anthropic, PBC. Practice quiz questions are independently authored and do not reproduce official exam content.
+> **Disclaimer:** This is an independent, unofficial study aid. It is not affiliated with, endorsed by, or sponsored by Anthropic, PBC. "Claude", "Anthropic", and "CCAR-F" are trademarks of Anthropic, PBC. Practice quiz questions are independently authored and do not reproduce official exam content.
 
-Interactive study dashboard for the CCA-F certification exam.
+Interactive study dashboard for the CCAR-F certification exam.
 
 ## Exam Overview
 
 - **Format:** Multiple choice (1 correct + 3 distractors), no penalty for guessing
 - **Scoring:** 100–1000 scaled score, **720 to pass**
 - **Scenarios:** 6 total, 4 randomly presented per exam
-- **Questions:** 15 per scenario, 60 total
-- **Time:** 90 minutes
+- **Questions:** 60 total
+- **Time:** 120 minutes
 - **Target:** Solution architects with 6+ months hands-on Claude experience
 
 ## Domain Weights
@@ -65,7 +65,7 @@ React 19 + React Router 7 + MUI 7 + Vite 7. Plain JSX (no TypeScript). All styli
 
 - [Anthropic Academy (Skilljar)](https://anthropic.skilljar.com/)
 - [Claude Cookbooks (GitHub)](https://github.com/anthropics/claude-cookbooks)
-- [Anthropic API Documentation](https://docs.anthropic.com/)
-- [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code)
-- [Agent SDK Documentation](https://docs.anthropic.com/en/docs/agents)
-- [MCP Specification](https://modelcontextprotocol.io/)
+- [Anthropic API Documentation](https://platform.claude.com/docs/en/home)
+- [Claude Code Documentation](https://code.claude.com/docs/en/overview)
+- [Agent SDK Documentation](https://code.claude.com/docs/en/agent-sdk/overview)
+- [MCP Specification](https://modelcontextprotocol.io/specification/latest)
