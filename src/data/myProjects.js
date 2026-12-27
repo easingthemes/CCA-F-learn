@@ -102,7 +102,7 @@ const myProjects = [
       {
         examDomain: 'D3: Claude Code Config',
         examConcept: 'Custom Skills with Frontmatter (Task 3.2)',
-        implementation: '76 skills with YAML frontmatter: context: fork for isolating verbose output, allowed-tools for restricting tool access, argument-hint for parameter prompting. Three-layer override system: .ai/rules/ project rules (highest priority) > config.yaml overrides > plugin defaults (lowest). DOT digraph flow control: branching skills use directed graphs as single source of truth for decision logic.',
+        implementation: '76 skills with YAML frontmatter: context: fork for isolating verbose output, allowed-tools for pre-approving tools, argument-hint for parameter prompting. Three-layer override system: .ai/rules/ project rules (highest priority) > config.yaml overrides > plugin defaults (lowest). DOT digraph flow control: branching skills use directed graphs as single source of truth for decision logic.',
         links: [
           { label: 'dx-core skills/', url: `${DX}/tree/main/plugins/dx-core/skills` },
           { label: 'dx-aem skills/', url: `${DX}/tree/main/plugins/dx-aem/skills` },

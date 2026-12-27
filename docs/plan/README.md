@@ -8,7 +8,7 @@ Merge the previous step first, because new sessions start from `main`.
 
 | Step | What | Size | Needs | Status |
 |---|---|---|---|---|
-| 1 | Fix wrong answers, exam facts, links | S | - | todo |
+| 1 | Fix wrong answers, exam facts, links | S | - | done |
 | 2 | Data split, per-exam storage, migration | M | 1 | todo |
 | 3 | Routes, nav, home page with all 5 exams | L | 2 | todo |
 | 4 | CCAR-F study content to guide v1.2 | L | 3 | todo |
@@ -32,13 +32,13 @@ Steps 4-6 and 7-8 are independent, so the order can be swapped after step 3.
 
 ## Step 1 - Corrections (S)
 
-- [ ] `examData.js:1469`: the hook that blocks a refund is PreToolUse, not PostToolUse. Same error at 1123 and 1143.
-- [ ] `quizData.js:1068`: personal skills override project skills, not the reverse. Keep answer C, rewrite the explanation, reword option A.
-- [ ] Rest of the "Fix now" list in research.md.
-- [ ] Rename CCA-F to CCAR-F in visible text (nav, footer, side badge, hero, README, page title). Keep the `/CCA-F-learn/` base path.
-- [ ] Dashboard subtitle has the wrong exam name. Time is 120 min, not 90 (`examData.js:243`, README).
-- [ ] Quiz landing says 58 questions; compute the count from data (59 now).
-- [ ] Replace broken and redirected links.
+- [x] `examData.js:1469`: the hook that blocks a refund is PreToolUse, not PostToolUse. Same error at 1123 and 1143.
+- [x] `quizData.js:1068`: personal skills override project skills, not the reverse. Keep answer C, rewrite the explanation, reword option A.
+- [x] Rest of the "Fix now" list in research.md.
+- [x] Rename CCA-F to CCAR-F in visible text (nav, footer, side badge, hero, README, page title). Keep the `/CCA-F-learn/` base path.
+- [x] Dashboard subtitle has the wrong exam name. Time is 120 min, not 90 (`examData.js:243`, README).
+- [x] Quiz landing says 58 questions; compute the count from data (59 now).
+- [x] Replace broken and redirected links.
 
 Done when: no visible "CCA-F" except the repo name/URL, and every item above is checked.
 
@@ -125,3 +125,5 @@ Read the current official guide first and check its version. The guide has named
 ## Later (not part of any step)
 
 - [ ] Playbook images: the images are public. Decide on a clearer source credit and a note that the MIT license covers only this repo's own code and content.
+- [ ] `learningsData.js` explains `disable-model-invocation: true` as "coordinator never writes code". It only stops Claude from invoking the skill by itself.
+- [ ] Small layout bugs: glossary is 30 px too wide on mobile, and the fixed side badge sits outside the screen.

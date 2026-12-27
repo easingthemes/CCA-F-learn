@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-CCA-F (Claude Certified Architect – Foundations) exam preparation dashboard. React SPA with all exam content, quiz, and progress tracking.
+CCAR-F (Claude Certified Architect – Foundations) exam preparation dashboard. React SPA with all exam content, quiz, and progress tracking.
 
 ## Exam Structure
 

@@ -166,7 +166,7 @@ export default function Layout({ children }) {
               A
             </Box>
             <Typography variant="h6" sx={{ fontWeight: 700, color: '#ffffff' }}>
-              CCA-F
+              CCAR-F
             </Typography>
           </Box>
 
@@ -265,7 +265,7 @@ export default function Layout({ children }) {
           fontSize: '0.875rem',
         }}
       >
-        CCA-F Exam Prep — Claude Certified Architect
+        CCAR-F Exam Prep — Claude Certified Architect – Foundations
         <Box sx={{ mt: 0.5, fontSize: '0.7rem', opacity: 0.7 }}>
           Unofficial study aid. Not affiliated with or endorsed by Anthropic, PBC.
         </Box>
@@ -292,7 +292,7 @@ export default function Layout({ children }) {
           whiteSpace: 'nowrap',
         }}
       >
-        CCA-F Prep
+        CCAR-F Prep
       </Box>
     </Box>
   );

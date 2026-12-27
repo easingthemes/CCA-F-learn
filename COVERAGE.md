@@ -1,4 +1,4 @@
-# CCA-F Exam Coverage Analysis
+# CCAR-F Exam Coverage Analysis
 
 > Auto-generated review of personal projects, learning materials, and exam readiness.
 
@@ -181,11 +181,10 @@
 
 ### Exam Details
 
-- **Format:** 60 multiple-choice questions, 120 minutes, proctored via ProctorFree (closed-book, no AI)
-- **Cost:** $99 (free for first 5,000 Claude Partner Network employees)
-- **Registration:** Through Anthropic Academy on Skilljar
+- **Format:** 60 multiple-choice questions, 120 minutes, proctored by Pearson VUE, online or test center (closed-book, no AI)
+- **Cost:** $125
+- **Registration:** Through the [Anthropic Partner Academy](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification), for employees of Claude Partner Network organizations
 - **Launched:** March 12, 2026 — Anthropic's first official technical certification
-- **Tip from passers:** Aim for >900/1000 on the official practice exam before scheduling the real one
 
 ### Anthropic Academy (Free, on Skilljar)
 
@@ -205,8 +204,8 @@
 
 Access requires: Join Claude Partner Network (free) → register at [anthropic.skilljar.com](https://anthropic.skilljar.com/) → materials appear in your dashboard.
 
-- **12 sample questions** in the official CCA-F Exam Guide PDF
-- **60-question practice test** (same scenario format as real exam, with answer explanations)
+- **12 sample questions** in the official CCAR-F Exam Guide PDF
+- No official practice exam at the moment (checked December 2026)
 
 ### Free Community Resources
 
@@ -214,7 +213,6 @@ Access requires: Join Claude Partner Network (free) → register at [anthropic.s
 - [DEV Community - Inside Anthropic's CCA Program](https://dev.to/mcrolly/inside-anthropics-claude-certified-architect-program-what-it-tests-and-who-should-pursue-it-1dk6) — Detailed breakdown of what each domain tests
 - [Towards AI - Complete Guide to Passing CCA-F](https://pub.towardsai.net/claude-certified-architect-the-complete-guide-to-passing-the-cca-foundations-exam-9665ce7342a8)
 - [Medium - CCA-F Preparation Guide](https://dynamicbalaji.medium.com/claude-certified-architect-foundations-certification-preparation-guide-c70546b51f51)
-- [AI.cc - CCA-F Exam Guide & Prep Strategy](https://www.ai.cc/blogs/claude-certified-architect-foundations-cca-f-exam-guide-2026/)
 - [LowCode Agency - How to Become a Claude Certified Architect](https://www.lowcode.agency/blog/how-to-become-claude-certified-architect)
 - [Analytics Vidhya - Top 7 Free Anthropic AI Academy Courses](https://www.analyticsvidhya.com/blog/2026/03/free-anthropic-ai-courses-with-certificates/)
 - [FlashGenius - Ultimate Guide to CCA-F Certification](https://flashgenius.net/blog-article/a-guide-to-the-claude-certified-architect-foundations-certification)
@@ -223,8 +221,8 @@ Access requires: Join Claude Partner Network (free) → register at [anthropic.s
 
 - [ClaudeCertified.com](https://claudecertified.com/cca-practice-questions) — 105 expert-vetted practice questions ($11, free 5-question sample)
 - [Udemy](https://www.udemy.com/course/claude-certified-architect-certification-practice-tests/) — Multiple practice test courses
-- [CertSafari](https://www.certsafari.com/anthropic/claude-certified-architect) — 360 exam-style practice questions
-- [Tutorials Dojo](https://tutorialsdojo.com/cca-f-claude-certified-architect-foundations-study-guide/) — Study guide and practice exams with explanations
+- [CertSafari](https://www.certsafari.com/anthropic/claude-certified-architect-foundations) — 360 exam-style practice questions
+- [Tutorials Dojo](https://tutorialsdojo.com/ccar-f-claude-certified-architect-foundations-study-guide/) — Study guide and practice exams with explanations
 
 ### Community Tips from Those Who Passed
 
