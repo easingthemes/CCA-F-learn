@@ -17,6 +17,7 @@ Preparation dashboard for the 5 Claude certification exams. React SPA with exam 
 npm run dev              # Start dev server (Vite, hot reload)
 npm run build            # Production build to dist/
 npm run lint             # ESLint
+npm run check:quiz       # Check that the quiz data is complete
 npm run preview          # Preview production build locally
 ```
 
@@ -45,7 +46,7 @@ Exam pages get their content from `useExam()`, never from an import of one exam'
 
 **Exam shape:** `id, code, role, level, name, status ('ready' | 'overview'), guide {version, checked, url}, facts {items, scored, minutes, pass, price}, domains`; optional `facts.itemType, facts.scenariosDrawn, scenarios, studyPlan, keyDocsPerPhase, questions, quizSections, cheatsheets, resources`. A `ready` exam needs `studyPlan` and `resources`. The nav and pages hide parts that an exam does not have.
 
-**Quiz data** (`quizSections.js`): 4 sections with 59 independently authored questions. Section ids are the scenario ids (`s1`, `s2`, `s3`, `s5`; no `s4` and `s6` yet).
+**Quiz data** (`quiz/s1.js` to `quiz/s6.js`, collected in `quizSections.js`): one section per scenario with 15 or more questions, 93 in total. Section ids are the scenario ids. Question: `id, topic, domain, task, relatedTasks, text, options, correct, explanation, wrongExplanations` (one for every wrong option). `npm run check:quiz` checks this.
 
 **Progress tracking** uses localStorage, one key per exam: `claude-prep:progress:<examId>` = `{ version, items }`. Item keys: `task:d1:1.1`, `scenario:s1:0`, `plan:<item id>`, `practice:1`, `quiz:s1:best`. `claude-prep:settings` is `{ lastExam }`, used by the "Continue" card on the home page. `useProgress(examId)` (default: the exam of the current page) provides `getStatus(key, fallback)`, `setStatus(key, value)`, `toggleChecked(key)`, `resetAll()`; `resetAll` clears only that exam. The home page exports and imports the progress of all exams as one JSON file (`ProgressTransfer.jsx`).
 
@@ -92,7 +93,7 @@ Defined in `src/theme/theme.js`. Key colors: `primary.main: '#2d308d'` (indigo),
 
 ### Cross-References
 
-Domain task statements have `quizRefs` arrays linking to quiz questions that test that concept. Quiz questions have `studyAreaLink` fields pointing back to domain task anchors (`/domains/dN#task-N.N`, short form for `ExamLink`). DomainPage.jsx renders "Tested In Quiz" sections and has scroll-to-anchor behavior.
+Each quiz question names its `domain` and `task`, plus optional `relatedTasks`. `DomainPage.jsx` builds the "Tested In Quiz" lists from them (`getTaskQuestions`), and `QuizExplanation` links back to the task anchor (`/domains/dN#task-N.N`). There are no hand-written reference lists. DomainPage has scroll-to-anchor behavior.
 
 ### Exam vs. Practice Notes
 
@@ -105,5 +106,5 @@ Domain task statements have `quizRefs` arrays linking to quiz questions that tes
 ## Content Updates
 
 - **Study content:** Edit the file for the topic in `src/data/exams/ccar-f/`
-- **Quiz questions:** Edit `src/data/exams/ccar-f/quizSections.js` — add questions to existing sections or add new sections
+- **Quiz questions:** Edit `src/data/exams/ccar-f/quiz/<scenario id>.js` (add new questions at the end), then run `npm run check:quiz`
 - **Projects, learnings, glossary:** Edit the files in `src/data/shared/`

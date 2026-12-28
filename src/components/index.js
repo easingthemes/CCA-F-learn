@@ -14,3 +14,4 @@ export { default as ProgressBar } from './ProgressBar';
 export { default as QuestionCard } from './QuestionCard';
 export { default as ExamLink } from './ExamLink';
 export { default as ExamNotes } from './ExamNotes';
+export { default as QuizExplanation } from './QuizExplanation';
