@@ -2,7 +2,7 @@
 
 > **Disclaimer:** This is an independent, unofficial study aid. It is not affiliated with, endorsed by, or sponsored by Anthropic, PBC. "Claude", "Anthropic", and "CCAR-F" are trademarks of Anthropic, PBC. Practice quiz questions are independently authored and do not reproduce official exam content.
 
-Interactive study dashboard for the 5 Claude certification exams. Claude Certified Architect – Foundations (CCAR-F) has full study content. CCAR-P, CCDV-F, CCDV-P and CCAO-F have an overview with facts, domain weights and the official guide.
+Interactive study dashboard for the 5 Claude certification exams. Claude Certified Architect – Foundations (CCAR-F) has full study content. Claude Certified Developer – Foundations (CCDV-F) has study content for domains 1-4 so far. CCAR-P, CCDV-P and CCAO-F have an overview with facts, domain weights and the official guide.
 
 ## CCAR-F Overview
 
@@ -45,6 +45,7 @@ Open `http://localhost:5173` in your browser.
 - **Home** — All 5 exams with progress, a comparison table, and export/import of your progress as JSON
 - **Dashboard** — Study plan progress, domain readiness cards, resource links
 - **5 Domain pages** — The 30 task statements of exam guide v1.2 with knowledge points, skills, anti-patterns, project implementation examples, and embedded Architect's Playbook diagrams
+- **CCDV-F domain pages** — Domains 1-4 of exam guide v1.1 (11 skills) with knowledge points, reference tables, code examples, and links to the official docs
 - **Exam vs. Practice notes** — Where the exam guide and the current Claude docs differ, both versions are shown
 - **6 Scenario pages** — Real-world scenario analysis with key concepts and study checklists
 - **Practice Quiz** — 93 practice questions across all 6 scenarios with immediate feedback, score tracking, and an explanation for every option

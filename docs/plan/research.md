@@ -24,7 +24,7 @@ All: 120 minutes, pass 720 on a 100-1000 scale, valid 12 months, no required pre
 - Delivery: [Pearson VUE](https://www.pearsonvue.com/us/en/anthropic.html), online or test center. English and Japanese.
 - Only people at Claude Partner Network organizations can register ([FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications)). Joining is free for firms.
 - Retakes: wait 14, 30, then 90 days; at most 4 attempts in 12 months.
-- Item type: CCAR-F v1.2 says scenario-based multiple choice. Official pages disagree on whether the other exams have multiple-response items.
+- Item type: CCAR-F v1.2 says scenario-based multiple choice. Official pages disagree on whether the other exams have multiple-response items. The CCDV-F guide v1.1 says "multiple-choice items; each item states how many responses to select" (read again 2026-12-28).
 - There is no separate Claude Code exam. A free partner badge for Claude Code exists.
 - No official practice exam at the moment.
 - Many third-party sites still show old weights and say CCAR-F is on v1.1.

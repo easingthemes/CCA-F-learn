@@ -18,7 +18,7 @@ import Typography from '@mui/material/Typography';
 
 import { ExamLink, PageHero, ProgressBar, Section, SectionHeading } from '../components';
 import ProgressTransfer from '../components/ProgressTransfer';
-import { exams, getExam } from '../data/exams';
+import { exams, getExam, getStudyDomains } from '../data/exams';
 import { useAllProgress, useProgress } from '../hooks/useProgress';
 import { getSettings } from '../storage/progressStorage';
 import { planCompletion, quizStats, taskCompletion } from '../utils/examProgress';
@@ -44,9 +44,11 @@ function ExamProgress({ exam }) {
   return (
     <>
       <ProgressBar value={tasks.pct} label={`${tasks.reviewed}/${tasks.total} tasks reviewed`} />
-      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.75 }}>
-        Study plan {plan.pct}% · Quiz sections {quiz.sectionsCompleted}/{quiz.totalSections}
-      </Typography>
+      {exam.studyPlan && (
+        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.75 }}>
+          Study plan {plan.pct}% · Quiz sections {quiz.sectionsCompleted}/{quiz.totalSections}
+        </Typography>
+      )}
     </>
   );
 }
@@ -77,6 +79,7 @@ function ContinueCard({ exam }) {
 
 function ExamCard({ exam }) {
   const isReady = exam.status === 'ready';
+  const hasStudyContent = getStudyDomains(exam).length > 0;
   const { facts } = exam;
 
   return (
@@ -86,7 +89,7 @@ function ExamCard({ exam }) {
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1, mb: 0.5 }}>
             <Typography variant="h3" sx={{ fontWeight: 700, mb: 0 }}>{exam.code}</Typography>
             <Chip
-              label={isReady ? 'Study content' : 'Overview only'}
+              label={isReady ? 'Study content' : hasStudyContent ? 'In progress' : 'Overview only'}
               size="small"
               color={isReady ? 'primary' : 'default'}
               variant={isReady ? 'filled' : 'outlined'}
@@ -96,7 +99,7 @@ function ExamCard({ exam }) {
           <Typography variant="body2" color="text.secondary">
             {exam.domains.length} domains · {facts.items} questions · ${facts.price}
           </Typography>
-          {isReady && (
+          {hasStudyContent && (
             <Box sx={{ mt: 1.5 }}>
               <ExamProgress exam={exam} />
             </Box>

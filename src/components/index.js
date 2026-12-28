@@ -6,6 +6,7 @@ export { default as ImageLightbox } from './ImageLightbox';
 export { default as ImageCompare } from './ImageCompare';
 export { default as Video } from './Video';
 export { default as CommandBlock } from './CommandBlock';
+export { default as DataTable } from './DataTable';
 export { default as HighlightBox } from './HighlightBox';
 export { default as PageHero } from './PageHero';
 export { default as FlowSteps } from './FlowSteps';

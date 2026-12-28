@@ -6,8 +6,9 @@ import Typography from '@mui/material/Typography';
  *
  * @param {string} label — e.g. "Run in Claude Code"
  * @param {string} children — the command text
+ * @param {boolean} scroll — keep the line breaks of longer code and scroll sideways
  */
-export default function CommandBlock({ label, children }) {
+export default function CommandBlock({ label, children, scroll = false }) {
   return (
     <Box
       sx={{
@@ -30,7 +31,7 @@ export default function CommandBlock({ label, children }) {
           {label}
         </Typography>
       )}
-      <Box component="pre" sx={{ background: 'none', p: 0, m: 0, color: 'primary.main', fontSize: 'inherit', fontFamily: 'inherit', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+      <Box component="pre" sx={{ background: 'none', p: 0, m: 0, color: 'primary.main', fontSize: 'inherit', fontFamily: 'inherit', fontVariantLigatures: 'none', ...(scroll ? { whiteSpace: 'pre', overflowX: 'auto' } : { whiteSpace: 'pre-wrap', wordBreak: 'break-word' }) }}>
         {children}
       </Box>
     </Box>
