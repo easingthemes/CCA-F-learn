@@ -8,68 +8,69 @@ export const s2 = {
   questions: [
     {
       id: 1,
-      topic: 'Plan mode for a large migration',
+      topic: 'Plan mode for one ticket, direct execution for the other',
       domain: 'd3',
       task: '3.4',
-      text: 'Your team wants to migrate a legacy Django application from a single shared database to a multi-tenant architecture with per-tenant schemas. This requires coordinated changes to the ORM layer, middleware, routing, and tenant provisioning logic spanning over 80 files. How should you begin this task with Claude Code?',
+      text: 'You have two tickets for today. Ticket 1: orders should reach the warehouse through events and no longer through a nightly export. Two message brokers are possible, and nobody knows yet which modules read the export. Ticket 2: the invoice shows "$" and not "€". The symbol is set in one formatter function. How do you use Claude Code?',
       options: [
         {
           letter: 'A',
-          text: 'Use direct execution with a detailed prompt specifying every schema change, middleware update, and routing modification needed upfront.',
+          text: 'Direct execution for both, because plan mode costs time and tokens',
         },
         {
           letter: 'B',
-          text: 'Start with direct execution on the ORM layer first, then iterate file-by-file through middleware and routing as patterns emerge.',
+          text: 'Plan mode for ticket 1, direct execution for ticket 2',
         },
         {
           letter: 'C',
-          text: 'Use direct execution and switch to plan mode only if Claude produces incorrect changes or encounters conflicts between modules.',
+          text: 'Plan mode for both, so that each change is reviewed before it starts',
         },
         {
           letter: 'D',
-          text: 'Use plan mode to map out the existing data access patterns, identify cross-cutting dependencies, and propose a migration strategy before touching any files.',
+          text: 'Direct execution for ticket 1 with one broker, and plan mode for ticket 2 to find other wrong symbols',
         },
       ],
-      correct: 'D',
+      correct: 'B',
       explanation:
-        'Plan mode is the right choice for a complex architectural migration like moving to multi-tenancy. It allows Claude to safely explore the codebase, understand how data access patterns are interconnected across the ORM, middleware, and routing layers, and design a coherent strategy before making potentially breaking changes across 80+ files.',
+        'Ticket 1 has open architecture questions and an unknown reach, so exploring and planning first avoids expensive rework. Ticket 2 has a known cause in one place, so a plan adds nothing.',
       wrongExplanations: {
-        A: 'A complete prompt assumes that you already know every dependency across 80 files. That knowledge is exactly what is missing at the start.',
-        B: 'Dependencies in the middleware and routing would show up only after the ORM layer is changed. That risks expensive rework.',
-        C: 'The complexity is already clear from the task. Waiting for conflicts means planning after the damage is done.',
+        A: 'For ticket 1, Claude would choose a broker and change modules before anybody knows what depends on the export.',
+        C: 'A plan for one symbol in one function is overhead. The change itself is smaller than the plan.',
+        D: 'This is the wrong way round. The open decision is in ticket 1, and ticket 2 is already clear.',
       },
     },
     {
       id: 2,
-      topic: 'Path rules for conventions across directories',
+      topic: 'Rule file without paths loads in every session',
       domain: 'd3',
       task: '3.3',
-      text: 'Your monorepo contains a Go backend using strict error wrapping conventions, a Vue frontend with Composition API patterns, and a Python ML pipeline following NumPy-style docstrings. Integration tests live in a top-level /tests directory alongside both backend and frontend fixtures, and you want consistent test conventions regardless of which subdirectory a test originates from. What is the most maintainable way to ensure Claude applies the right conventions automatically?',
+      relatedTasks: ['3.1'],
+      text: 'The file .claude/rules/migrations.md has 120 lines about database migrations. It begins with the sentence "Only for migration files." You notice that these lines are in the context of every session, also when somebody changes only CSS. The migration files are in the migrations/ folders of nine services. What is the best change?',
       options: [
         {
           letter: 'A',
-          text: 'Write a comprehensive root CLAUDE.md with labeled sections for each language and trust Claude to select the appropriate section based on the file being edited',
+          text: 'Copy the file as CLAUDE.md into each of the nine migrations/ folders',
         },
         {
           letter: 'B',
-          text: 'Place a CLAUDE.md inside each subdirectory (backend/, frontend/, ml-pipeline/) containing that subdirectory\'s specific conventions',
+          text: 'Write the first sentence in capital letters, so that Claude skips the file in other work',
         },
         {
           letter: 'C',
-          text: 'Build skills in .claude/skills/ for each language that describe the relevant patterns and invoke them manually when switching contexts',
+          text: 'Add frontmatter with paths: ["**/migrations/**"] to the rule file',
         },
         {
           letter: 'D',
-          text: 'Use .claude/rules/ files with YAML frontmatter containing glob patterns (e.g., **/*.go, **/*.vue, tests/**/*) to activate the correct conventions based on file paths',
+          text: 'Move the lines to the CLAUDE.md in the root, under the heading "Migrations"',
         },
       ],
-      correct: 'D',
+      correct: 'C',
       explanation:
-        'Rule files in `.claude/rules/` with YAML frontmatter and glob patterns (e.g., `**/*.go`, `**/*.vue`, `tests/**/*`) deterministically apply the correct conventions based on file paths. This handles cross-cutting concerns like the shared /tests directory elegantly without requiring per-directory files or manual intervention, making it the most maintainable option.',
+        'A rule file without a paths field is loaded in every session. With paths, Claude Code loads it only for matching files, and one glob pattern covers all nine services.',
       wrongExplanations: {
-        A: 'Everything loads in every session, and Claude has to guess which section applies. With three languages that wastes context and is not reliable.',
-        B: 'Directory files work for code that stays in one directory. The shared /tests directory mixes backend and frontend fixtures, so no single directory file fits.',
-        C: 'Skills that someone must invoke are easy to forget. The goal is that the conventions apply automatically.',
+        A: 'It would load at the right time, but the same text then exists nine times, and each change must be made nine times.',
+        B: 'The sentence is read by the model after the file is loaded. It cannot stop the loading, so the tokens are used anyway.',
+        D: 'The root CLAUDE.md is also loaded in every session, so nothing gets better.',
       },
     },
     {
@@ -373,35 +374,35 @@ export const s2 = {
     },
     {
       id: 12,
-      topic: 'Project commands in .claude/commands/',
+      topic: 'Connected problems in one message',
       domain: 'd3',
-      task: '3.2',
-      text: 'You want to define a /lint-fix slash command that automatically runs your linter, collects errors, and asks Claude to fix them. This command must be available to every team member as soon as they pull the latest changes. Where should you place the command file?',
+      task: '3.5',
+      text: 'Claude Code wrote a cache for product prices. You find three problems: entries never expire, the key does not contain the currency, and parallel requests overwrite each other. You report them one by one. Each fix changes the key or the structure of the entries and breaks the fix before it. How should you continue?',
       options: [
         {
           letter: 'A',
-          text: 'Inside the root CLAUDE.md file as a specially formatted code block',
+          text: 'Describe all three problems in one message, and say how they depend on each other',
         },
         {
           letter: 'B',
-          text: 'In ~/.claude/commands/ on each developer\'s machine',
+          text: 'Go on one by one, but begin with the problem that is easiest to fix',
         },
         {
           letter: 'C',
-          text: 'In a .claude/settings.json file under a "commands" key',
+          text: 'Start three sessions in parallel, one for each problem, and merge the results',
         },
         {
           letter: 'D',
-          text: 'In the .claude/commands/ directory within the project repository',
+          text: 'Ask Claude after each fix to check that the older fixes still work',
         },
       ],
-      correct: 'D',
+      correct: 'A',
       explanation:
-        'The `.claude/commands/` directory inside the project repository is the designated location for project-scoped custom slash commands. Files placed here are version-controlled and automatically available to every developer who clones or pulls the repo, meeting the requirement for team-wide availability.',
+        'The three fixes touch the same key and the same structure, so they need one common design. With all of them in one message, Claude can find a solution that fits together. One by one is good for independent problems.',
       wrongExplanations: {
-        A: 'CLAUDE.md holds instructions and context. A code block in it does not create a slash command.',
-        B: 'The home directory is personal and not part of the repository. A pull would not give the command to anyone else.',
-        C: 'settings.json has no "commands" key for slash commands. They are defined as files in a directory.',
+        B: 'Another order does not change that each fix is made without knowledge of the next one. The fixes will still break each other.',
+        C: 'Three sessions would create three different structures for the same cache. The conflict only moves to the merge.',
+        D: 'The check would find the broken fix, but only after it happened. The loop of repairs goes on.',
       },
     },
     {

@@ -41,36 +41,36 @@ export const s1 = {
     },
     {
       id: 2,
-      topic: 'Programmatic gate before refunds',
+      topic: 'What a handoff to a person must contain',
       domain: 'd1',
       task: '1.4',
-      relatedTasks: ['1.5'],
-      text: 'Monitoring reveals that in 12% of interactions, your agent bypasses get_customer and immediately calls process_refund using only the customer\'s self-reported email address, occasionally issuing refunds to the wrong account. What is the most reliable way to prevent this?',
+      relatedTasks: ['5.2'],
+      text: 'When the agent calls escalate_to_human, the case goes to a queue in another system. The people there see only the text that the agent passes. Today it passes "Customer needs help with a return." Support staff then ask the customer everything again, and a handover takes 11 minutes on average. What should the agent pass instead?',
       options: [
         {
           letter: 'A',
-          text: 'Strengthen the system prompt with bold instructions that customer identity must always be confirmed via get_customer before any financial operations.',
+          text: 'A summary with fixed fields: customer ID, cause, amount, steps done, and recommended action',
         },
         {
           letter: 'B',
-          text: 'Deploy a request analyzer that detects refund intent and dynamically restricts the available tool set to only get_customer until verification is complete.',
+          text: 'The complete transcript of the conversation with all tool results, so that nothing is missing',
         },
         {
           letter: 'C',
-          text: 'Implement a programmatic gate that prevents process_refund and lookup_order from executing until get_customer has returned a verified customer ID.',
+          text: 'The last three messages of the customer, because they show the current problem and the mood',
         },
         {
           letter: 'D',
-          text: 'Include few-shot examples in the prompt where the agent always performs identity verification first, even when customers provide seemingly complete information.',
+          text: 'A priority from 1 to 5, so that staff can open the difficult cases first',
         },
       ],
-      correct: 'C',
+      correct: 'A',
       explanation:
-        'A programmatic gate that blocks downstream tools until get_customer returns a verified customer ID provides a deterministic enforcement mechanism. Unlike prompt-based approaches, it eliminates the possibility of the agent circumventing the verification step, regardless of how the LLM interprets instructions.',
+        'Staff cannot see the conversation, so the handoff must carry the facts they need to act. Fixed fields make sure that no important fact is missing, and a person can read them in seconds.',
       wrongExplanations: {
-        A: 'Bold wording is still only guidance. The model can skip it in some share of cases, and here every miss can send money to the wrong account.',
-        B: 'Limiting the tools after detecting intent depends on the detector being right. A missed refund intent leaves process_refund open, so the order of steps is still not guaranteed.',
-        D: 'Few-shot examples make the right order more likely, but they do not enforce it. A financial check needs a guarantee, not a better probability.',
+        B: 'The facts are in there, but a person must search for them in long tool results. That moves the work to the staff and does not shorten the handover much.',
+        C: 'The last messages often miss the customer ID, the order and what the agent already checked. Staff would still have to ask again.',
+        D: 'A priority helps to sort the queue. It says nothing about the case itself, so the questions to the customer stay the same.',
       },
     },
     {
@@ -376,35 +376,36 @@ export const s1 = {
     },
     {
       id: 12,
-      topic: 'Extend minimal tool descriptions',
-      domain: 'd2',
-      task: '2.1',
-      text: 'Your agent repeatedly invokes lookup_order when customers inquire about their account settings (e.g., "how do I update my payment method?"), instead of calling get_customer. Both tools have bare-minimum descriptions ("Looks up order information" / "Fetches customer data") and accept overlapping identifier inputs. What is the highest-leverage first step to fix this?',
+      topic: 'Block a credit over the limit and offer another way',
+      domain: 'd1',
+      task: '1.5',
+      relatedTasks: ['1.4'],
+      text: 'The agent may give a goodwill credit with the tool issue_credit. Finance allows at most 40 euros without a person. In an audit, 9 of 600 credits were higher, although the prompt names the limit. Finance now accepts no exception, but customers with a justified higher claim must still get help. What do you build?',
       options: [
         {
           letter: 'A',
-          text: 'Enrich each tool\'s description with the input formats it accepts, representative query examples, boundary conditions, and guidance on when to choose it over similar tools.',
+          text: 'A PostToolUse hook on issue_credit that reports each credit over 40 euros to finance',
         },
         {
           letter: 'B',
-          text: 'Add 6-8 few-shot examples in the system prompt showing account-related queries correctly routed to get_customer.',
+          text: 'A second line in the prompt that explains why finance needs the limit',
         },
         {
           letter: 'C',
-          text: 'Merge both tools into a single unified_lookup tool that internally routes to the correct backend based on the identifier type.',
+          text: 'A nightly job that finds credits over 40 euros and takes them back',
         },
         {
           letter: 'D',
-          text: 'Add a pre-processing layer that parses the user\'s message for keywords and identifier patterns and pre-selects the appropriate tool before the agent runs.',
+          text: 'A hook before issue_credit that denies amounts over 40 euros and points the agent to escalate_to_human',
         },
       ],
-      correct: 'A',
+      correct: 'D',
       explanation:
-        'Expanding tool descriptions with input formats, representative queries, edge cases, and decision boundaries directly addresses the root cause: minimal descriptions that give the LLM insufficient information to distinguish between similar tools. This is a low-effort, high-impact first step that improves the primary mechanism through which LLMs decide which tool to call.',
+        'A hook that runs before the tool enforces the limit in code, so no credit over 40 euros can go out. The reason in the denial tells the agent which path is open, so the customer still gets help.',
       wrongExplanations: {
-        B: 'Examples add tokens to every request and leave the real gap in place: the descriptions still do not say how the two tools differ.',
-        C: 'A merged tool can be a valid design, but it means changing the backend and the interface. That is too much for a first step when two short descriptions are the problem.',
-        D: 'A keyword parser replaces the language understanding of the model with fixed rules. It is more code to maintain and fails on new phrasing.',
+        A: 'PostToolUse runs after the tool. The credit is already issued, so finance only learns about the exception.',
+        B: 'A reason can make the model follow the rule more often, but the audit shows that a prompt rule still fails in some cases.',
+        C: 'The wrong credits still happen, and taking money back from customers creates new complaints.',
       },
     },
     {
@@ -442,36 +443,35 @@ export const s1 = {
     },
     {
       id: 14,
-      topic: 'Explicit escalation criteria with examples',
+      topic: 'Customer clearly asks for a person',
       domain: 'd5',
       task: '5.2',
-      relatedTasks: ['4.2'],
-      text: 'Your agent\'s first-contact resolution rate is 52%, far below the 80% target. Log analysis shows it escalates routine cases—like standard warranty replacements where the customer has already provided a receipt photo—while attempting to autonomously resolve situations that require manager-level policy exceptions. What is the most effective way to correct this escalation calibration?',
+      text: 'A customer writes: "Please connect me with a real person. I do not want to talk to a bot." The agent answers with questions about the order, calls two tools and offers a solution. Only after the third request it escalates. Many of these customers give one star, although the offered solutions were right. How should the agent behave?',
       options: [
         {
           letter: 'A',
-          text: 'Have the agent output a confidence score before each action and automatically escalate when confidence drops below a set threshold.',
+          text: 'Look up the order first, and escalate only when the case is really difficult',
         },
         {
           letter: 'B',
-          text: 'Train a separate classification model on historical ticket data to predict escalation need before the main agent begins processing.',
+          text: 'Escalate at once when a customer clearly asks for a person',
         },
         {
           letter: 'C',
-          text: 'Define explicit escalation criteria in the system prompt accompanied by few-shot examples that illustrate the boundary between self-resolvable and escalation-worthy cases.',
+          text: 'Measure the mood of the customer, and escalate when it is very negative',
         },
         {
           letter: 'D',
-          text: 'Integrate real-time sentiment detection and escalate automatically when customer frustration exceeds a defined level.',
+          text: 'Offer a voucher first, and escalate when the customer declines it',
         },
       ],
-      correct: 'C',
+      correct: 'B',
       explanation:
-        'Explicit escalation criteria with few-shot examples directly address the core problem: the agent lacks clear decision boundaries between cases it should handle and cases it should escalate. This is the most proportionate and effective first intervention, requiring no additional infrastructure while teaching the agent precisely where the line is.',
+        'A clear request for a person is a reason to escalate by itself. The agent should respect it immediately, without an investigation, also when it could solve the case.',
       wrongExplanations: {
-        A: 'Self-reported confidence is poorly calibrated. This agent already feels sure about the policy exceptions that it should hand over.',
-        B: 'A classifier needs labeled data and its own infrastructure. That is out of proportion before anyone has written down clear criteria.',
-        D: 'Sentiment measures the mood, not the difficulty of the case. A calm customer may need a policy exception, and an angry one a simple replacement.',
+        A: 'This is what the agent does today. How difficult the case is does not matter when the customer has already decided to talk to a person.',
+        C: 'The wish was stated in words, so there is nothing to guess. A calm customer who asks for a person would also be ignored.',
+        D: 'A voucher delays the wish of the customer one more time and does not answer it.',
       },
     },
     {

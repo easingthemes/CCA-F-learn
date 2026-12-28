@@ -106,12 +106,47 @@ function moveToGuide12(items) {
   return next;
 }
 
+// Questions that were replaced by new ones under the same id.
+const REPLACED_QUESTIONS = [
+  's1:2', 's1:12', 's1:14', 's2:1', 's2:2', 's2:12', 's3:3', 's3:7', 's3:14', 's5:8', 's5:14', 's5:15',
+];
+
+// Old answers do not belong to the new questions. Finished mocks keep their numbers, but the review
+// leaves the old questions out. A running mock shows the new questions without an answer.
+function forgetReplacedQuestions(items) {
+  const isReplaced = (ref) => REPLACED_QUESTIONS.includes(ref);
+  const without = (byRef) =>
+    Object.fromEntries(Object.entries(byRef ?? {}).filter(([ref]) => !isReplaced(ref)));
+  const next = Object.fromEntries(
+    Object.entries(items).filter(([key]) => !(key.startsWith('seen:') && isReplaced(key.slice(5))))
+  );
+  const current = next['mock:current'];
+  if (current) {
+    next['mock:current'] = {
+      ...current,
+      answers: without(current.answers),
+      flags: without(current.flags),
+      repeated: current.repeated.filter((ref) => !isReplaced(ref)),
+    };
+  }
+  if (next['mock:history']) {
+    next['mock:history'] = next['mock:history'].map((attempt) => ({
+      ...attempt,
+      refs: attempt.refs.filter((ref) => !isReplaced(ref)),
+      answers: without(attempt.answers),
+    }));
+  }
+  return next;
+}
+
 const MIGRATIONS = {
   'ccar-f': [
     // 0 -> 1: index-based plan keys to item ids, quiz sections to scenario ids
     (items) => renameKeys(items, { ...PLAN_KEYS, ...QUIZ_KEYS }),
     // 1 -> 2: Domain 5 task statements of guide v1.2
     moveToGuide12,
+    // 2 -> 3: 12 quiz questions replaced
+    forgetReplacedQuestions,
   ],
 };
 
