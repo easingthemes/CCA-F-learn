@@ -13,6 +13,7 @@ const server = await createServer({
 });
 const { exams, getStudyDomains, getTask, getTaskQuestions } =
   await server.ssrLoadModule('/src/data/exams/index.js');
+const { drawMock, hasMock } = await server.ssrLoadModule('/src/utils/mockExam.js');
 
 const errors = [];
 for (const exam of exams.filter((e) => e.quizSections)) {
@@ -53,6 +54,15 @@ for (const exam of exams.filter((e) => e.quizSections)) {
 
   for (const task of domainOf.keys()) {
     if (getTaskQuestions(exam, task).length === 0) errors.push(`${exam.id}: no question for task ${task}`);
+  }
+
+  // The draw is random, so try it several times.
+  for (let i = 0; hasMock(exam) && i < 50; i++) {
+    const drawn = new Set(drawMock(exam, (key, fallback) => fallback).map((e) => e.ref)).size;
+    if (drawn !== exam.facts.items) {
+      errors.push(`${exam.id}: a mock exam has ${drawn} questions, not ${exam.facts.items}`);
+      break;
+    }
   }
 
   const all = exam.quizSections.flatMap((s) => s.questions);

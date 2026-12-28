@@ -28,7 +28,7 @@ npm run preview          # Preview production build locally
 - `src/data/exams/overviews.js` — The 4 exams without study content yet (facts, domains, weights)
 - `src/data/shared/` — Content not tied to one exam: glossary, projects, learnings
 - `src/storage/` — localStorage access, progress migrations, export/import
-- `src/utils/` — `examPath` (exam URL prefix) and `examProgress` (completion numbers)
+- `src/utils/` — `examPath` (exam URL prefix), `examProgress` (completion numbers) and `mockExam` (mock exam logic)
 - `docs/plan/` — Multi-exam update plan and research notes
 - `public/images/playbook/` — Architect's Playbook pages as images (p1-p10)
 
@@ -48,7 +48,9 @@ Exam pages get their content from `useExam()`, never from an import of one exam'
 
 **Quiz data** (`quiz/s1.js` to `quiz/s6.js`, collected in `quizSections.js`): one section per scenario with 15 or more questions, 93 in total. Section ids are the scenario ids. Question: `id, topic, domain, task, relatedTasks, text, options, correct, explanation, wrongExplanations` (one for every wrong option). `npm run check:quiz` checks this.
 
-**Progress tracking** uses localStorage, one key per exam: `claude-prep:progress:<examId>` = `{ version, items }`. Item keys: `task:d1:1.1`, `scenario:s1:0`, `plan:<item id>`, `practice:1`, `quiz:s1:best`. `claude-prep:settings` is `{ lastExam }`, used by the "Continue" card on the home page. `useProgress(examId)` (default: the exam of the current page) provides `getStatus(key, fallback)`, `setStatus(key, value)`, `toggleChecked(key)`, `resetAll()`; `resetAll` clears only that exam. The home page exports and imports the progress of all exams as one JSON file (`ProgressTransfer.jsx`).
+**Mock exam** (`src/utils/mockExam.js`, no React in it): uses the quiz questions; `hasMock(exam)` is true when there are at least `facts.items` of them. With `scenarios` it draws `facts.scenariosDrawn` of them, else it draws by domain weight. Unseen questions, and scenarios with the most of them, come first. A question is named by its ref, `s1:3` (section id, question id), so do not renumber questions. The running attempt is `mock:current` with a fixed `endsAt`; finished ones are in `mock:history` with their results. The 100-1000 score is always labelled as an estimate.
+
+**Progress tracking** uses localStorage, one key per exam: `claude-prep:progress:<examId>` = `{ version, items }`. Item keys: `task:d1:1.1`, `scenario:s1:0`, `plan:<item id>`, `practice:1`, `quiz:s1:best`, `seen:s1:3`, `mock:current`, `mock:history`. `claude-prep:settings` is `{ lastExam }`, used by the "Continue" card on the home page. `useProgress(examId)` (default: the exam of the current page) provides `getStatus(key, fallback)`, `setStatus(key, value)`, `updateItems(change)` (several keys at once), `toggleChecked(key)`, `resetAll()`; `resetAll` clears only that exam. The home page exports and imports the progress of all exams as one JSON file (`ProgressTransfer.jsx`).
 
 **When a stored key changes** (renamed or removed task, plan item, quiz section), append a migration for that exam in `src/storage/migrations.js`. Never edit a released one. Study-plan item ids must stay stable. Scenario checklist keys are index-based, so add new checklist items at the end. The old `ccaf-progress` key is migrated once and kept as a backup.
 
@@ -62,7 +64,10 @@ Exam pages get their content from `useExam()`, never from an import of one exam'
 - `MyProjectDetail.jsx` — serves `/my-projects/dx-plugins`, `/my-projects/aem-mcp`, `/my-projects/ki-bundestag`
 - `CheatsheetPage.jsx` — serves `/cheatsheets/patterns`, `/cheatsheets/configs`, `/cheatsheets/matrix`, `/cheatsheets/tips` (renders different layouts per id)
 - `QuizLanding.jsx` — serves `/practice-quiz` (section picker with best scores)
-- `QuizQuestion.jsx` — serves `/practice-quiz/:sectionId` (quiz flow: intro → questions → results with accordion review)
+- `QuizQuestion.jsx` — serves `/practice-quiz/:sectionId` (quiz flow in `QuizRunner`: intro → questions → results with accordion review)
+- `MockExam.jsx` — serves `/mock` (start page with history, or the running exam in `MockRunner`)
+- `MockResults.jsx` — serves `/mock/results/:attemptId`
+- `MockDrill.jsx` — serves `/mock/drill?domains=d1,d3` (weak-area drill in `QuizRunner`)
 
 ### Component Library
 

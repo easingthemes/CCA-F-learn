@@ -1,5 +1,6 @@
 import { exams, getCheatsheets, getStudyDomains } from '../data/exams';
 import { examPath } from '../utils/examPath';
+import { hasMock } from '../utils/mockExam';
 
 const GLOBAL_ITEMS = [
   { label: 'My Projects', path: '/my-projects' },
@@ -36,6 +37,7 @@ export function getNavItems(exam) {
       children: [
         exam.questions && { label: 'Practice Questions', path: to('/practice') },
         exam.quizSections && { label: 'Practice Quiz', path: to('/practice-quiz') },
+        hasMock(exam) && { label: 'Mock Exam', path: to('/mock') },
       ].filter(Boolean),
     },
     {

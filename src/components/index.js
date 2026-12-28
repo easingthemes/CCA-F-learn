@@ -15,3 +15,7 @@ export { default as QuestionCard } from './QuestionCard';
 export { default as ExamLink } from './ExamLink';
 export { default as ExamNotes } from './ExamNotes';
 export { default as QuizExplanation } from './QuizExplanation';
+export { default as QuestionReview } from './QuestionReview';
+export { default as QuizRunner } from './QuizRunner';
+export { default as ScenarioContext } from './ScenarioContext';
+export { default as MockRunner } from './MockRunner';
