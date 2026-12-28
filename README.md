@@ -1,10 +1,10 @@
-# Claude Certified Architect – Foundations (CCAR-F) Exam Prep
+# Claude Certification Exam Prep
 
 > **Disclaimer:** This is an independent, unofficial study aid. It is not affiliated with, endorsed by, or sponsored by Anthropic, PBC. "Claude", "Anthropic", and "CCAR-F" are trademarks of Anthropic, PBC. Practice quiz questions are independently authored and do not reproduce official exam content.
 
-Interactive study dashboard for the CCAR-F certification exam.
+Interactive study dashboard for the 5 Claude certification exams. Claude Certified Architect – Foundations (CCAR-F) has full study content. CCAR-P, CCDV-F, CCDV-P and CCAO-F have an overview with facts, domain weights and the official guide.
 
-## Exam Overview
+## CCAR-F Overview
 
 - **Format:** Multiple choice (1 correct + 3 distractors), no penalty for guessing
 - **Scoring:** 100–1000 scaled score, **720 to pass**
@@ -42,6 +42,7 @@ Open `http://localhost:5173` in your browser.
 
 ## What's Inside
 
+- **Home** — All 5 exams with progress, a comparison table, and export/import of your progress as JSON
 - **Dashboard** — Study plan progress, domain readiness cards, resource links
 - **5 Domain pages** — Task statements with knowledge points, skills, anti-patterns, project implementation examples, and embedded Architect's Playbook diagrams
 - **6 Scenario pages** — Real-world scenario analysis with key concepts and study checklists

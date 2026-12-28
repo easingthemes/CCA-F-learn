@@ -355,7 +355,3 @@ export const scenarios = [
     ],
   },
 ];
-
-export function getScenario(id) {
-  return scenarios.find((s) => s.id === id);
-}

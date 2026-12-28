@@ -12,7 +12,9 @@ import {
   Box,
   Chip,
 } from '@mui/material';
-import { cheatsheets } from '../data/exams/ccar-f/cheatsheets';
+import { findById, getCheatsheets } from '../data/exams';
+import { useExam } from '../hooks/useExam';
+import { examPath } from '../utils/examPath';
 import {
   PageHero,
   Section,
@@ -37,7 +39,7 @@ function groupBy(arr, key) {
 // ---------------------------------------------------------------------------
 // Patterns view
 // ---------------------------------------------------------------------------
-function PatternsView() {
+function PatternsView({ cheatsheets }) {
   const grouped = groupBy(cheatsheets.patterns, 'domain');
 
   return (
@@ -89,7 +91,7 @@ function PatternsView() {
 // ---------------------------------------------------------------------------
 // Configs view
 // ---------------------------------------------------------------------------
-function ConfigsView() {
+function ConfigsView({ cheatsheets }) {
   const grouped = groupBy(cheatsheets.configs, 'category');
 
   return (
@@ -131,7 +133,7 @@ function ConfigsView() {
 // ---------------------------------------------------------------------------
 // Matrix view
 // ---------------------------------------------------------------------------
-function MatrixView() {
+function MatrixView({ cheatsheets }) {
   const { constraints, domains, cells, hierarchyOfConstraints, productionBlueprint } =
     cheatsheets.matrix;
 
@@ -274,7 +276,7 @@ function MatrixView() {
 // ---------------------------------------------------------------------------
 // Tips view
 // ---------------------------------------------------------------------------
-function TipsView() {
+function TipsView({ cheatsheets }) {
   return (
     <>
       <PageHero title="Community Tips" />
@@ -305,13 +307,16 @@ function TipsView() {
 // ---------------------------------------------------------------------------
 // Main export
 // ---------------------------------------------------------------------------
+const VIEWS = { patterns: PatternsView, configs: ConfigsView, matrix: MatrixView, tips: TipsView };
+
 export default function CheatsheetPage() {
   const { id } = useParams();
+  const exam = useExam();
 
-  if (id === 'patterns') return <PatternsView />;
-  if (id === 'configs') return <ConfigsView />;
-  if (id === 'matrix') return <MatrixView />;
-  if (id === 'tips') return <TipsView />;
+  if (!findById(getCheatsheets(exam), id)) {
+    return <Navigate to={examPath(exam.id, '/')} replace />;
+  }
 
-  return <Navigate to="/" replace />;
+  const View = VIEWS[id];
+  return <View cheatsheets={exam.cheatsheets} />;
 }

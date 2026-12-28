@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-CCAR-F (Claude Certified Architect – Foundations) exam preparation dashboard. React SPA with all exam content, quiz, and progress tracking.
+Preparation dashboard for the 5 Claude certification exams. React SPA with exam content, quiz, and progress tracking. Only CCAR-F (Claude Certified Architect – Foundations) has study content; the other 4 have an overview page.
 
-## Exam Structure
+## CCAR-F Exam Structure
 
 - 5 domains: Agentic Architecture (27%), Tool Design & MCP (18%), Claude Code Config (20%), Prompt Engineering (20%), Context Management (15%)
 - 6 scenarios, 4 randomly presented per exam. Pass score: 720/1000
@@ -22,11 +22,12 @@ npm run preview          # Preview production build locally
 
 ## Repository Layout
 
-- `src/data/exams/index.js` — Registry of the 5 exams: `exams`, `getExam(id)`, `DEFAULT_EXAM_ID`
+- `src/data/exams/index.js` — Registry of the 5 exams: `exams`, `getExam(id)`, `DEFAULT_EXAM_ID`, and lookup helpers
 - `src/data/exams/ccar-f/` — CCAR-F content: domains, scenarios, study plan, practice questions, quiz sections, cheatsheets, resources
 - `src/data/exams/overviews.js` — The 4 exams without study content yet (facts, domains, weights)
 - `src/data/shared/` — Content not tied to one exam: glossary, projects, learnings
-- `src/storage/` — localStorage access and progress migrations
+- `src/storage/` — localStorage access, progress migrations, export/import
+- `src/utils/` — `examPath` (exam URL prefix) and `examProgress` (completion numbers)
 - `docs/plan/` — Multi-exam update plan and research notes
 - `public/images/playbook/` — Architect's Playbook pages as images (p1-p10)
 
@@ -36,19 +37,25 @@ npm run preview          # Preview production build locally
 
 ### Data Flow
 
-Pages import content directly from the files in `src/data/exams/ccar-f/` and `src/data/shared/` — no API calls, no markdown parsing. Lookup helpers sit next to their data (`getDomain`, `getScenario`, `getQuizSection`, `getProject`, `getLearning`).
+Exam pages get their content from `useExam()`, never from an import of one exam's files. Look up entries with `findById(exam.scenarios, id)`. Shared content (`getProject`, `getLearning`, glossary) is imported from `src/data/shared/`. No API calls.
 
-**Exam shape:** `id, code, name, status ('ready' | 'overview'), guide {version, checked}, facts {items, scored, minutes, pass, price}, domains`; optional `scenarios, studyPlan, questions, quizSections, cheatsheets`.
+**Routes** (`App.jsx`): `/` (exam picker), `/exams/:examId/...` (inside `ExamLayout`, which provides the exam; unknown exam goes to `/`), and the global `/my-projects` and `/glossary`. Old URLs without an exam redirect to `/exams/ccar-f/...`.
+
+**Links:** use `ExamLink` for exam content. Data and pages keep short paths like `/domains/d3`; `ExamLink` adds the prefix of the current exam (or of its `examId` prop). `/` means the exam's dashboard. Global paths and http links pass through.
+
+**Exam shape:** `id, code, role, level, name, status ('ready' | 'overview'), guide {version, checked, url}, facts {items, scored, minutes, pass, price}, domains`; optional `facts.itemType, facts.scenariosDrawn, scenarios, studyPlan, keyDocsPerPhase, questions, quizSections, cheatsheets, resources`. A `ready` exam needs `studyPlan` and `resources`. The nav and pages hide parts that an exam does not have.
 
 **Quiz data** (`quizSections.js`): 4 sections with 59 independently authored questions. Section ids are the scenario ids (`s1`, `s2`, `s3`, `s5`; no `s4` and `s6` yet).
 
-**Progress tracking** uses localStorage, one key per exam: `claude-prep:progress:<examId>` = `{ version, items }`. Item keys: `task:d1:1.1`, `scenario:s1:0`, `plan:<item id>`, `practice:1`, `quiz:s1:best`. `claude-prep:settings` is for `{ lastExam }` (not used by the UI yet). `useProgress(examId)` (default: CCAR-F) provides `getStatus(key, fallback)`, `setStatus(key, value)`, `toggleChecked(key)`, `resetAll()`; `resetAll` clears only that exam.
+**Progress tracking** uses localStorage, one key per exam: `claude-prep:progress:<examId>` = `{ version, items }`. Item keys: `task:d1:1.1`, `scenario:s1:0`, `plan:<item id>`, `practice:1`, `quiz:s1:best`. `claude-prep:settings` is `{ lastExam }`, used by the "Continue" card on the home page. `useProgress(examId)` (default: the exam of the current page) provides `getStatus(key, fallback)`, `setStatus(key, value)`, `toggleChecked(key)`, `resetAll()`; `resetAll` clears only that exam. The home page exports and imports the progress of all exams as one JSON file (`ProgressTransfer.jsx`).
 
 **When a stored key changes** (renamed or removed task, plan item, quiz section), append a migration for that exam in `src/storage/migrations.js`. Never edit a released one. Study-plan item ids must stay stable. Scenario checklist keys are index-based, so add new checklist items at the end. The old `ccaf-progress` key is migrated once and kept as a backup.
 
 ### Page Types
 
-**Parameterized pages** use `useParams()` + data lookup:
+`Home.jsx` is the exam picker. `Dashboard.jsx` shows the study dashboard, or `ExamOverview.jsx` if the exam is not `ready`.
+
+**Parameterized pages** use `useParams()` + data lookup. Paths without `/my-projects` are under `/exams/:examId`:
 - `DomainPage.jsx` — serves `/domains/d1` through `/domains/d5`
 - `ScenarioPage.jsx` — serves `/scenarios/s1` through `/scenarios/s6`
 - `MyProjectDetail.jsx` — serves `/my-projects/dx-plugins`, `/my-projects/aem-mcp`, `/my-projects/ki-bundestag`
@@ -58,7 +65,7 @@ Pages import content directly from the files in `src/data/exams/ccar-f/` and `sr
 
 ### Component Library
 
-16 files in `src/components/` (14 barrel-exported from `index.js`, plus `Layout.jsx` and `index.js`). Key patterns:
+Components in `src/components/`, most of them exported from `index.js`. Key patterns:
 - **Page structure:** `PageHero` → `SectionHeading` (full-width band) → `Section` (content wrapper) — repeat for visual rhythm
 - **Content:** `ContentCard` (icon + title + body + tags, supports `horizontal` mode), `HighlightBox` (alert/callout), `CommandBlock` (monospace code display)
 - **Flow:** `FlowSteps` (horizontal step diagram), `PipelineBlock` (command + steps)
@@ -81,11 +88,11 @@ Defined in `src/theme/theme.js`. Key colors: `primary.main: '#2d308d'` (indigo),
 
 ### Navigation
 
-`Layout.jsx` has a `navItems` array defining all navigation. Desktop uses hover dropdowns (`NavDropdown`), mobile uses a drawer.
+`navItems.js` builds the navigation from the exam data. `Layout.jsx` renders it: desktop uses dropdowns (`NavDropdown`) and an exam switcher, mobile uses a drawer with the switcher on top. Footer, side badge and tab title come from the exam too.
 
 ### Cross-References
 
-Domain task statements have `quizRefs` arrays linking to quiz questions that test that concept. Quiz questions have `studyAreaLink` fields pointing back to domain task anchors (`/domains/dN#task-N.N`). DomainPage.jsx renders "Tested In Quiz" sections and has scroll-to-anchor behavior.
+Domain task statements have `quizRefs` arrays linking to quiz questions that test that concept. Quiz questions have `studyAreaLink` fields pointing back to domain task anchors (`/domains/dN#task-N.N`, short form for `ExamLink`). DomainPage.jsx renders "Tested In Quiz" sections and has scroll-to-anchor behavior.
 
 ### Playbook Images
 

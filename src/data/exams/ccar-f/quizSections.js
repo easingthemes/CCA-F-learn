@@ -1644,29 +1644,3 @@ export const quizSections = [
     ],
   },
 ];
-
-export function getQuizSection(id) {
-  return quizSections.find((s) => s.id === id);
-}
-
-export function getAllQuizStats(getStatus) {
-  let totalScore = 0,
-    totalQuestions = 0,
-    sectionsCompleted = 0;
-  quizSections.forEach((s) => {
-    const best = getStatus(`quiz:${s.id}:best`, null);
-    if (best) {
-      totalScore += best.score;
-      totalQuestions += best.total;
-      sectionsCompleted++;
-    } else {
-      totalQuestions += s.questions.length;
-    }
-  });
-  return {
-    totalScore,
-    totalQuestions,
-    sectionsCompleted,
-    totalSections: quizSections.length,
-  };
-}

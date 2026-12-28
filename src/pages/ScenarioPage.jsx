@@ -1,4 +1,4 @@
-import { useParams, Link as RouterLink } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -7,19 +7,21 @@ import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import MuiLink from '@mui/material/Link';
 
-import { getDomain } from '../data/exams/ccar-f/domains';
-import { getScenario } from '../data/exams/ccar-f/scenarios';
+import { findById } from '../data/exams';
 import {
   PageHero,
   Section,
   SectionHeading,
   ContentCard,
+  ExamLink,
 } from '../components';
+import { useExam } from '../hooks/useExam';
 import { useProgress } from '../hooks/useProgress';
 
 export default function ScenarioPage() {
   const { id } = useParams();
-  const scenario = getScenario(id);
+  const exam = useExam();
+  const scenario = findById(exam.scenarios, id);
   const { getStatus, toggleChecked } = useProgress();
 
   if (!scenario) {
@@ -28,8 +30,8 @@ export default function ScenarioPage() {
         <Typography variant="h2" sx={{ mb: 2 }}>
           Scenario not found
         </Typography>
-        <MuiLink component={RouterLink} to="/">
-          Back to Home
+        <MuiLink component={ExamLink} to="/">
+          Back to Dashboard
         </MuiLink>
       </Box>
     );
@@ -57,12 +59,12 @@ export default function ScenarioPage() {
       <Section>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
           {scenario.domains.map((domainId) => {
-            const domain = getDomain(domainId);
+            const domain = findById(exam.domains, domainId);
             if (!domain) return null;
             return (
               <MuiLink
                 key={domainId}
-                component={RouterLink}
+                component={ExamLink}
                 to={`/domains/${domain.id}`}
                 underline="none"
               >

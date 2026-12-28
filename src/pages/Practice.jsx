@@ -2,13 +2,13 @@ import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
-import { domains } from '../data/exams/ccar-f/domains';
-import { questions } from '../data/exams/ccar-f/questions';
 import { PageHero, QuestionCard } from '../components';
+import { useExam } from '../hooks/useExam';
 import { useProgress } from '../hooks/useProgress';
 
 export default function Practice() {
   const [activeFilter, setActiveFilter] = useState('all');
+  const { domains, questions } = useExam();
   const { getStatus } = useProgress();
 
   const answered = questions.filter((q) => getStatus(`practice:${q.id}`)).length;

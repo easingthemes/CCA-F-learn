@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useParams, Link as RouterLink, useLocation } from 'react-router-dom';
+import { useParams, useLocation } from 'react-router-dom';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -16,7 +16,7 @@ import Paper from '@mui/material/Paper';
 
 import Chip from '@mui/material/Chip';
 
-import { getDomain } from '../data/exams/ccar-f/domains';
+import { findById, getStudyDomains } from '../data/exams';
 import {
   PageHero,
   Section,
@@ -24,7 +24,9 @@ import {
   ContentCard,
   HighlightBox,
   ImageLightbox,
+  ExamLink,
 } from '../components';
+import { useExam } from '../hooks/useExam';
 import { useProgress } from '../hooks/useProgress';
 
 // Map project name prefixes (as used in myProjectRefs strings) to project IDs
@@ -48,7 +50,7 @@ function extractProjectKey(ref) {
 
 export default function DomainPage() {
   const { id } = useParams();
-  const domain = getDomain(id);
+  const domain = findById(getStudyDomains(useExam()), id);
   const { getStatus, setStatus } = useProgress();
   const { hash } = useLocation();
 
@@ -65,8 +67,8 @@ export default function DomainPage() {
         <Typography variant="h2" sx={{ mb: 2 }}>
           Domain not found
         </Typography>
-        <MuiLink component={RouterLink} to="/">
-          Back to Home
+        <MuiLink component={ExamLink} to="/">
+          Back to Dashboard
         </MuiLink>
       </Box>
     );
@@ -101,7 +103,7 @@ export default function DomainPage() {
             </Typography>
             {uniqueProjectIds.map((projectId) => (
               <Box key={projectId} sx={{ mb: 0.5 }}>
-                <MuiLink component={RouterLink} to={`/my-projects/${projectId}`}>
+                <MuiLink component={ExamLink} to={`/my-projects/${projectId}`}>
                   {projectId}
                 </MuiLink>
               </Box>
@@ -242,7 +244,7 @@ export default function DomainPage() {
                       <li key={i}>
                         {projectId ? (
                           <MuiLink
-                            component={RouterLink}
+                            component={ExamLink}
                             to={`/my-projects/${projectId}`}
                           >
                             {projectName}
@@ -264,7 +266,7 @@ export default function DomainPage() {
                 <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
                   {ts.quizRefs.map((ref, i) => (
                     <li key={i}>
-                      <MuiLink component={RouterLink} to={`/practice-quiz/${ref.section}`}>
+                      <MuiLink component={ExamLink} to={`/practice-quiz/${ref.section}`}>
                         {ref.label}
                       </MuiLink>
                     </li>
