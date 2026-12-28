@@ -128,7 +128,7 @@
 |------|-------|------------------|----------------|
 | 5.1 | Conversation context | KI-Bundestag era summaries + case facts, AEM MCP verbosity levels | S1:Q10, S3:Q2, S3:Q11, S3:Q15, S4:Q7 |
 | 5.2 | Escalation and ambiguity | - | S1:Q11, S1:Q14, S1:Q15 |
-| 5.3 | Error propagation across agents | AEM MCP structured errors, KI-Bundestag circuit breaker | S3:Q5, S3:Q7, S3:Q12 |
+| 5.3 | Error propagation across agents | AEM MCP structured errors, KI-Bundestag circuit breaker | S3:Q5, S3:Q12, S3:Q14 |
 | 5.4 | Large codebase exploration | DX Plugins spec files between skills | S2:Q15, S4:Q13 |
 | 5.5 | Human review and calibration | KI-Bundestag vote overrides (no calibration on labeled data) | S6:Q12, S6:Q13, S6:Q14 |
 | 5.6 | Provenance and uncertainty | - | S3:Q10, S6:Q15 |
@@ -160,13 +160,13 @@ Each question counts once, for its main task.
 
 | Domain | S1 | S2 | S3 | S4 | S5 | S6 | Total |
 |--------|----|----|----|----|----|----|-------|
-| D1: Agentic Architecture | 5 | 0 | 3 | 4 | 0 | 0 | 12 |
-| D2: Tool Design & MCP | 3 | 1 | 5 | 6 | 0 | 0 | 15 |
+| D1: Agentic Architecture | 6 | 0 | 5 | 4 | 0 | 0 | 15 |
+| D2: Tool Design & MCP | 2 | 1 | 4 | 6 | 0 | 0 | 13 |
 | D3: Claude Code Config | 0 | 13 | 0 | 3 | 7 | 0 | 23 |
 | D4: Prompt Engineering | 3 | 0 | 0 | 0 | 11 | 11 | 25 |
-| D5: Context Management | 4 | 1 | 7 | 2 | 0 | 4 | 18 |
+| D5: Context Management | 4 | 1 | 6 | 2 | 0 | 4 | 17 |
 
-D1 has the highest exam weight (27%) but the fewest questions.
+D1 has the highest exam weight (27%) but only 15 questions.
 
 ### Study Materials Included
 

@@ -76,36 +76,36 @@ export const s3 = {
     },
     {
       id: 3,
-      topic: 'Scoped tool for simple citation checks',
-      domain: 'd2',
-      task: '2.3',
+      topic: 'Start independent subagents in one response',
+      domain: 'd1',
+      task: '1.3',
       relatedTasks: ['1.2'],
-      text: 'Latency analysis shows that the report generation subagent frequently pauses to request citation verification from the coordinator, which forwards the request to the document analysis subagent and returns the result. This round-trip pattern occurs an average of 8 times per report, adding 35% to total generation time. Closer examination reveals that 85% of these verification requests are straightforward bibliographic lookups (confirming author names, publication dates, DOI numbers), while 15% involve substantive cross-referencing across multiple sources. What is the most effective way to reduce this overhead while preserving accuracy?',
+      text: 'For a market report, the coordinator needs data about five countries. The five searches do not depend on each other. The trace shows: one Task call for the first country, the result, then one Task call for the second country, and so on. The research takes 15 minutes, 3 for each country. How do you make it faster without losing depth?',
       options: [
         {
           letter: 'A',
-          text: 'Provide the report generation subagent with a scoped check_citation tool that handles simple bibliographic lookups directly, while substantive cross-referencing requests continue routing through the coordinator to the document analysis subagent.',
+          text: 'Give one subagent all five countries, so that only one Task call is needed',
         },
         {
           letter: 'B',
-          text: 'Have the document analysis subagent pre-generate an exhaustive citation index during its analysis phase, anticipating every reference the report generation subagent might need to verify.',
+          text: 'Limit each subagent to one minute of search time',
         },
         {
           letter: 'C',
-          text: 'Batch all citation verifications: have the report generation subagent collect every needed verification into a single list, return it to the coordinator at the end, and then regenerate the report once all verifications come back.',
+          text: 'Let each subagent start the subagent for the next country before it begins',
         },
         {
           letter: 'D',
-          text: 'Give the report generation subagent full access to the document analysis subagent\'s tool suite so it can perform any verification independently without coordinator involvement.',
+          text: 'Let the coordinator send all five Task calls in one response',
         },
       ],
-      correct: 'A',
+      correct: 'D',
       explanation:
-        'Providing a scoped citation-checking tool eliminates the round-trip overhead for the 85% of verifications that are simple lookups, while preserving the coordinator-mediated path for the 15% requiring substantive cross-referencing. This follows the principle of least privilege by keeping the report generation agent focused on its core responsibility with only the minimal additional capability needed.',
+        'Several Task calls in one response run in parallel. The five searches are independent, so the total time gets close to the time of the slowest one, and each country keeps its own subagent.',
       wrongExplanations: {
-        B: 'Pre-generating an exhaustive citation index relies on predicting which references the report generation subagent will need to verify, which is inherently speculative. This wastes processing time building an index that may not match actual verification needs, and cannot anticipate references that emerge only during the report drafting process.',
-        C: 'Batching keeps the detour through the coordinator and forces a second version of the report. Later sections may also build on facts that are not checked yet.',
-        D: 'The full tool suite gives the report agent far more than it needs. It could start to analyze documents itself, and tool choice gets less reliable.',
+        A: 'One subagent works through the countries one after the other, and all results share one context. It is not faster, and the depth can suffer.',
+        B: 'It is faster only because each country gets less research. The calls still wait for each other.',
+        C: 'The coordinator loses control over the work, the errors and the context that each subagent gets.',
       },
     },
     {
@@ -211,36 +211,36 @@ export const s3 = {
     },
     {
       id: 7,
-      topic: 'Structured error with partial results',
-      domain: 'd5',
-      task: '5.3',
-      relatedTasks: ['2.2'],
-      text: 'The document analysis subagent encounters a rate limit from a third-party API while retrieving supplementary metadata for academic papers. You need to design how this failure information reaches the coordinator so it can decide on next steps. Which error propagation approach best enables intelligent recovery?',
+      topic: 'Choose the subagents by the question',
+      domain: 'd1',
+      task: '1.2',
+      relatedTasks: ['1.6'],
+      text: 'Each question goes through the same path: web search, document analysis, synthesis, report. This is good for large topics. But 60% of the questions are short, such as "In which year was this standard published?" They also take four minutes and cost as much as a report. What should you change?',
       options: [
         {
           letter: 'A',
-          text: 'Let the rate-limit exception bubble up unhandled to a global error handler that logs the failure and terminates the research pipeline.',
+          text: 'The coordinator first judges the question, and starts only the subagents that it needs',
         },
         {
           letter: 'B',
-          text: 'Return a structured error payload to the coordinator containing the failure type (rate limit), the affected query parameters, any metadata already retrieved, and suggested recovery options such as waiting or using cached data.',
+          text: 'All four subagents get a smaller model, so that each question costs less',
         },
         {
           letter: 'C',
-          text: 'Implement an internal retry loop with increasing delays within the subagent, and only return a generic "metadata unavailable" status after all retries fail.',
+          text: 'The report subagent writes shorter reports when the question is short',
         },
         {
           letter: 'D',
-          text: 'Catch the rate-limit error inside the subagent and return the papers without metadata, marking them as fully processed.',
+          text: 'A cache stores all finished reports for the case that a question comes again',
         },
       ],
-      correct: 'B',
+      correct: 'A',
       explanation:
-        'Returning a structured error payload — including the failure type, affected queries, partial results, and suggested alternatives — gives the coordinator the full picture needed for intelligent recovery. It can decide whether to wait and retry, use cached metadata, or proceed without it, all based on concrete information rather than guesswork.',
+        'The coordinator should decide from the question which subagents are useful. A simple fact may need one search, and a large topic still gets the full path.',
       wrongExplanations: {
-        A: 'A missing piece of supplementary metadata is a small problem. Ending the whole pipeline throws away good results.',
-        C: 'Local retries are fine, but the final status says nothing. The coordinator does not learn the cause, the affected papers or what was already retrieved.',
-        D: '"Fully processed" is not true here. The coordinator believes that the metadata does not exist and will never try again.',
+        B: 'It is cheaper, but short questions still go through four steps, and the large topics lose quality.',
+        C: 'The report is only the last step. The time and cost of the three steps before it stay the same.',
+        D: 'A cache helps only when the same question comes again. A new short question still takes the full path.',
       },
     },
     {
@@ -444,35 +444,36 @@ export const s3 = {
     },
     {
       id: 14,
-      topic: 'Task decomposition that is too narrow',
+      topic: 'Check the draft for gaps and search again',
       domain: 'd1',
       task: '1.2',
-      text: 'After running the system on the topic "global supply chain disruptions," you find that each subagent performs well individually: the web search agent retrieves relevant news stories, the document analysis agent accurately processes trade reports, and the synthesis agent produces coherent output. Yet the final report focuses exclusively on semiconductor shortages, entirely omitting disruptions in agriculture, pharmaceuticals, and energy. Reviewing the coordinator\'s logs, you see it decomposed the topic into: "chip manufacturing delays," "GPU supply constraints," and "semiconductor fab capacity." What is the most likely root cause?',
+      relatedTasks: ['5.3'],
+      text: 'The coordinator divides topics well, and each subagent delivers. Still, some reports have thin sections, because a first search found little on one subtopic. The synthesis agent writes this section with two weak sources, and the report goes to the user. Nobody notices the gap before the user does. What should the coordinator do?',
       options: [
         {
           letter: 'A',
-          text: 'The web search agent\'s search terms are biased toward technology topics and need broadening to cover other supply chain sectors.',
+          text: 'Start every search subagent twice, and use the longer result',
         },
         {
           letter: 'B',
-          text: 'The document analysis agent is discarding sources about non-technology supply chains because its relevance scoring is calibrated too narrowly.',
+          text: 'Remove sections with less than three sources from the report',
         },
         {
           letter: 'C',
-          text: 'The coordinator agent decomposed the broad topic into overly narrow subtasks focused on a single sector, so the subagents never received assignments covering other disrupted industries.',
+          text: 'Check the draft for gaps, send targeted new searches, and run the synthesis again',
         },
         {
           letter: 'D',
-          text: 'The synthesis agent lacks guidelines for detecting when the findings it receives represent only a subset of the topic\'s full scope.',
+          text: 'Ask the user after each report which sections need more sources',
         },
       ],
       correct: 'C',
       explanation:
-        'The coordinator broke "global supply chain disruptions" into three semiconductor-specific subtasks, completely omitting agriculture, pharmaceuticals, and energy. Each subagent correctly executed its assigned task — the problem lies upstream in the coordinator\'s task decomposition, which was too narrow to cover the breadth of the research topic.',
+        'The coordinator can compare the draft with the goal and see which parts are weak. It then sends focused queries only for these parts and repeats the synthesis until the coverage is good enough.',
       wrongExplanations: {
-        A: 'The search agent found good material for the subtasks that it got. Wider search terms can not cover sectors that were never assigned.',
-        B: 'The logs show no other sectors in the assignments, so there was nothing to discard. The document agent worked inside its task.',
-        D: 'A gap check in the synthesis would help to notice the problem. It is not the cause, because the gap already exists in the coordinator\'s plan.',
+        A: 'It doubles the cost for all subtopics, and the same query will probably find the same weak sources again.',
+        B: 'The gap becomes invisible and the report less complete. The user does not learn that a subtopic is missing.',
+        D: 'The user must do the quality check. The system has all the information to find the thin sections itself.',
       },
     },
     {

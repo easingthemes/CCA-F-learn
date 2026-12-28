@@ -240,35 +240,36 @@ export const s5 = {
     },
     {
       id: 8,
-      topic: '-p for non-interactive runs',
+      topic: 'Document test standards and fixtures in CLAUDE.md',
       domain: 'd3',
       task: '3.6',
-      text: 'A GitHub Actions step runs claude "Review this diff for potential regressions" but the job never completes. The runner logs show Claude Code is waiting for user input. How do you fix this for an automated pipeline?',
+      relatedTasks: ['3.1'],
+      text: 'A CI job uses claude -p to write tests for changed files. The tests run, but developers delete most of them. They check simple getters, and they build their own test customers, although the repository has a folder with shared fixtures. The prompt of the job says only "Write useful tests for the changed files." What improves the tests most?',
       options: [
         {
           letter: 'A',
-          text: 'Use the -p flag: claude -p "Review this diff for potential regressions"',
+          text: 'Let the job write twice as many tests, and keep those that raise the coverage',
         },
         {
           letter: 'B',
-          text: 'Export CLAUDE_HEADLESS=true before the command',
+          text: 'Run the job with --max-turns 3, so that Claude writes only the most important tests',
         },
         {
           letter: 'C',
-          text: 'Pipe /dev/null into stdin: claude "Review this diff for potential regressions" < /dev/null',
+          text: 'Describe in CLAUDE.md what a valuable test is, and which fixtures exist',
         },
         {
           letter: 'D',
-          text: 'Append --batch: claude --batch "Review this diff for potential regressions"',
+          text: 'Let developers rate each test, and send the ratings to the team every month',
         },
       ],
-      correct: 'A',
+      correct: 'C',
       explanation:
-        'The `-p` (or `--print`) flag is the documented method for running Claude Code non-interactively. It processes the prompt, writes the result to stdout, and exits immediately—exactly what CI runners need.',
+        'Claude does not know what the team values and which fixtures exist. CLAUDE.md gives this project context to each run in CI, so the tests can follow the standards and use the shared data.',
       wrongExplanations: {
-        B: 'Claude Code has no CLAUDE_HEADLESS variable. The command would still start an interactive session.',
-        C: 'An empty stdin is a shell workaround, not the way to select non-interactive mode. The documented switch is -p.',
-        D: 'The claude command has no --batch flag. The name mixes this up with the Message Batches API.',
+        A: 'Tests of getters also raise the coverage. More tests of the same kind mean more work for the developers.',
+        B: 'A turn limit stops long runs. It does not tell Claude which tests are important.',
+        D: 'The ratings never reach Claude, so the next run makes the same mistakes.',
       },
     },
     {
@@ -440,69 +441,70 @@ export const s5 = {
     },
     {
       id: 14,
-      topic: 'Blocking check real-time, nightly report as batch',
+      topic: 'Examples for a judgment that rules do not cover',
       domain: 'd4',
-      task: '4.5',
-      text: 'Your team pays for real-time Claude calls across two workflows: (1) a required status check that blocks merging until it passes, and (2) a code-quality trends report generated each night for the Monday morning standup. A lead suggests moving both to the Message Batches API to save 50%. What is the right call?',
+      task: '4.2',
+      relatedTasks: ['4.1'],
+      text: 'The review prompt says: "Report a missing null check only if the value can really be null." The rule is right, but the results vary. Claude reports values that a validator in the same file already checked, and it misses values from an external API. Longer versions of the rule did not help. What do you try next?',
       options: [
         {
           letter: 'A',
-          text: 'Move both workflows to batch processing and poll for results in each.',
+          text: 'Remove null checks from the review, because they cannot be judged automatically',
         },
         {
           letter: 'B',
-          text: 'Move both to batch processing but fall back to real-time calls if a batch exceeds a timeout.',
+          text: 'Tell Claude to report only cases in which it is at least 90% sure',
         },
         {
           letter: 'C',
-          text: 'Keep real-time calls for both to ensure consistent behavior.',
+          text: 'Add a few code examples of both kinds, each with the reason for the decision',
         },
         {
           letter: 'D',
-          text: 'Move only the nightly trends report to batch processing; keep the required status check on real-time calls.',
+          text: 'Add a list of all functions in the repository that can return null',
         },
       ],
-      correct: 'D',
+      correct: 'C',
       explanation:
-        'The batch API can take up to 24 hours with no latency guarantee, which is fine for a nightly report no one reads until morning but unacceptable for a status check that blocks developers from merging. Matching each workflow to the API that fits its latency needs is the correct strategy.',
+        'The border is a matter of judgment, and more text did not make it clearer. Examples of real problems and of acceptable code, with the reason, show how to decide, and Claude can apply this to new code.',
       wrongExplanations: {
-        A: 'Polling only asks whether the batch is ready. The blocking check can still take hours.',
-        B: 'The fallback starts only after the developer has already waited for the timeout. It adds complexity, and you may pay for both calls.',
-        C: 'Batch and real-time requests use the same models. The nightly report would pay double for no benefit.',
+        A: 'The missed values from the external API are real bugs. Removing the category gives up the useful findings too.',
+        B: 'Claude is already sure about wrong findings. A confidence limit does not explain where the border is.',
+        D: 'The list is long and gets old with each commit. It also does not show when a value was already checked.',
       },
     },
     {
       id: 15,
-      topic: 'Per-file passes plus a cross-file pass',
+      topic: 'Add a pass for problems between files',
       domain: 'd4',
       task: '4.6',
-      relatedTasks: ['1.6', '3.6'],
-      text: 'A PR touches 16 files across the order-processing module. A single-pass review of all files together yields uneven results: thorough feedback on some files, shallow comments on others, missed bugs, and contradictory advice—calling a pattern dangerous in one file while endorsing the same pattern elsewhere. How should you restructure the review?',
+      relatedTasks: ['1.6'],
+      text: 'Your review job starts one Claude call for each changed file, and the comments are detailed. Last week, a pull request changed the unit of a duration from seconds to milliseconds in one file. Another changed file still passed seconds. Both files looked right alone, and the review found nothing. What is missing?',
       options: [
         {
           letter: 'A',
-          text: 'Break the review into per-file passes for local issues, then add a separate cross-file pass that examines data flow and integration concerns.',
+          text: 'A second call for each file, so that every file is checked twice',
         },
         {
           letter: 'B',
-          text: 'Run three independent full-PR reviews and surface only findings that appear in at least two of the three.',
+          text: 'A separate pass that gets the changes of all files and checks how they work together',
         },
         {
           letter: 'C',
-          text: 'Require developers to submit PRs of no more than 4 files so the single-pass review stays within its effective range.',
+          text: 'A stronger model for the calls, because it knows more about time units',
         },
         {
           letter: 'D',
-          text: 'Upgrade to a larger model with a bigger context window so all 16 files receive adequate attention in one pass.',
+          text: 'A longer list of bug types in the prompt of each call',
         },
       ],
-      correct: 'A',
+      correct: 'B',
       explanation:
-        'Per-file passes eliminate attention dilution, ensuring each file gets consistent, thorough analysis. A dedicated cross-file pass then catches integration issues like data-flow dependencies, covering both local and systemic review quality.',
+        'The error exists only between the two files, so no call that sees one file can find it. A second kind of pass looks at the data flow across all changes, and the passes per file keep their depth.',
       wrongExplanations: {
-        B: 'Bugs that a full review finds only sometimes would be voted out. Each of the three runs also has the same attention problem.',
-        C: 'This moves the work to the developers and splits changes that belong together. The review system itself does not get better.',
-        D: 'The files already fit into the context. A larger window does not make the model look at each file with the same care.',
+        A: 'The second call sees the same single file. It can repeat the check, but the other file is still missing.',
+        C: 'The model cannot find a conflict with a file that is not in its input.',
+        D: '"Wrong unit" in the list does not help, because each file is correct when you look at it alone.',
       },
     },
     {

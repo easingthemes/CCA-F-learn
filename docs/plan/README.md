@@ -144,12 +144,12 @@ If candidates report items with more answers, the quiz, mock and check script ne
 
 ## Later (not part of any step)
 
-- [ ] CCAR-F has 93 quiz questions and a mock uses 60, so a second mock has at least 27 repeats. D1 has only 12 questions for 27% weight. Add new ones, D1 first.
+- [ ] CCAR-F has 93 quiz questions and a mock uses 60, so a second mock has at least 27 repeats. D1 has only 15 questions for 27% weight. Add new ones, D1 first.
 - [ ] CCDV-F has 92 quiz questions and a mock uses 70, so a second mock has at least 48 repeats. Add new ones in all domains.
 - [ ] Playbook images: the images are public. Decide on a clearer source credit and a note that the MIT license covers only this repo's own code and content.
 - [ ] `learningsData.js` explains `disable-model-invocation: true` as "coordinator never writes code". It only stops Claude from invoking the skill by itself.
 - [ ] Small layout bugs: glossary is 30 px too wide on mobile, and the fixed side badge sits outside the screen.
 - [ ] Community Tips cheatsheet and the two Production Blueprint cards show only titles: `CheatsheetPage` passes `body`, but `ContentCard` renders `children`.
 - [ ] Domain pages link to `/my-projects/moltbook`, but this project is no longer in `projects.js`.
-- [ ] Several older quiz questions are close to the sample questions in the exam guide (same setup and options, other words): s1 Q2, Q12, Q14; s2 Q2, Q12; s3 Q3, Q7, Q14; s5 Q8, Q14, Q15. Write new ones to keep the "independently authored" rule.
-- [ ] In the older quiz sections the correct option is the longest one in about two of three questions, and the letters are uneven (s1: 8 x C, s5: 9 x A). Shorten options or mix the order.
+- [x] 12 older quiz questions were close to the sample questions in the exam guide: s1 Q2, Q12, Q14; s2 Q1, Q2, Q12; s3 Q3, Q7, Q14; s5 Q8, Q14, Q15. They are replaced by new ones under the same ids, with a storage migration.
+- [ ] In the older quiz sections the correct option is the longest one in about two of three questions, and the letters are uneven (s1: 6 x C, s5: 7 x A). Shorten options or mix the order.
