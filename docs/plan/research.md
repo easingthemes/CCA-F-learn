@@ -49,7 +49,7 @@ Domain 5 tasks in the guide: 5.1 conversation context, 5.2 escalation and ambigu
 
 ## App audit
 
-E = `src/data/examData.js`, Q = `src/data/quizData.js`, at commit `69dcedb`. Compared with current docs by a research agent; E:1469 and Q:1068 were also checked by hand in the code. Confirm each item in the docs before editing.
+E = `src/data/examData.js`, Q = `src/data/quizData.js`, at commit `69dcedb`. Compared with current docs by a research agent; E:1469 and Q:1068 were also checked by hand in the code. Confirm each item in the docs before editing. Step 2 split both files into `src/data/exams/ccar-f/` and `src/data/shared/`; search by text.
 
 ### Fix now (step 1)
 

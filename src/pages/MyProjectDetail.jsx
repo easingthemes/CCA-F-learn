@@ -5,8 +5,9 @@ import Chip from '@mui/material/Chip';
 import Box from '@mui/material/Box';
 import MuiLink from '@mui/material/Link';
 
-import { getProject, getDomain } from '../data/examData';
-import { getLearningsByProject } from '../data/learningsData';
+import { getDomain } from '../data/exams/ccar-f/domains';
+import { getProject } from '../data/shared/projects';
+import { getLearningsByProject } from '../data/shared/learnings';
 import {
   PageHero,
   Section,

@@ -13,7 +13,8 @@ import Box from '@mui/material/Box';
 import CardActionArea from '@mui/material/CardActionArea';
 import MuiLink from '@mui/material/Link';
 
-import { myProjects, getDomain } from '../data/examData';
+import { getDomain } from '../data/exams/ccar-f/domains';
+import { myProjects } from '../data/shared/projects';
 import { PageHero, Section, SectionHeading, ContentCard } from '../components';
 
 export default function MyProjectsOverview() {

@@ -16,7 +16,7 @@ import Paper from '@mui/material/Paper';
 
 import Chip from '@mui/material/Chip';
 
-import { getDomain } from '../data/examData';
+import { getDomain } from '../data/exams/ccar-f/domains';
 import {
   PageHero,
   Section,

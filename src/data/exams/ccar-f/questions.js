@@ -1,0 +1,98 @@
+export const questions = [
+  {
+    id: 'q1',
+    domain: 'd1',
+    question: 'Your customer support agent occasionally processes refunds over $500 despite system prompt instructions saying "NEVER process refunds over $500." What is the most reliable solution?',
+    options: [
+      { letter: 'A', text: 'Add more emphatic language to the system prompt', correct: false },
+      { letter: 'B', text: 'Implement a PreToolUse hook that blocks process_refund when amount > $500', correct: true },
+      { letter: 'C', text: 'Add a self-review step where the agent checks its own work', correct: false },
+      { letter: 'D', text: 'Lower the temperature to 0', correct: false },
+    ],
+    explanation: 'A PreToolUse hook runs before the tool and can deny the call, so enforcement is deterministic. PostToolUse is too late: the refund is already processed. Prompts (even emphatic ones) have a ~3% failure rate.',
+  },
+  {
+    id: 'q2',
+    domain: 'd1',
+    question: 'When implementing an agentic loop, what should determine whether to continue or terminate the loop?',
+    options: [
+      { letter: 'A', text: 'Check if the assistant\'s text contains phrases like "I\'m done"', correct: false },
+      { letter: 'B', text: 'Set a maximum of 10 iterations', correct: false },
+      { letter: 'C', text: 'Inspect stop_reason — continue when "tool_use", terminate when "end_turn"', correct: true },
+      { letter: 'D', text: 'Parse the model\'s response for a completion keyword', correct: false },
+    ],
+    explanation: 'The stop_reason field is the reliable, programmatic signal. Natural language parsing and arbitrary caps are anti-patterns.',
+  },
+  {
+    id: 'q3',
+    domain: 'd2',
+    question: 'Your agent has access to 18 tools but frequently selects the wrong one. What is the most effective fix?',
+    options: [
+      { letter: 'A', text: 'Add "Please choose the correct tool" to the system prompt', correct: false },
+      { letter: 'B', text: 'Restrict each agent to 4-5 role-specific tools', correct: true },
+      { letter: 'C', text: 'Increase the model\'s temperature for more creative tool selection', correct: false },
+      { letter: 'D', text: 'Add detailed descriptions to all 18 tools', correct: false },
+    ],
+    explanation: 'Too many tools degrades selection reliability. Scoped tool access is the architectural fix.',
+  },
+  {
+    id: 'q4',
+    domain: 'd2',
+    question: 'An MCP tool fails due to a timeout. What should the tool return?',
+    options: [
+      { letter: 'A', text: 'Throw an exception', correct: false },
+      { letter: 'B', text: 'Return an empty string', correct: false },
+      { letter: 'C', text: 'Return {isError: true, errorCategory: "transient", isRetryable: true}', correct: true },
+      { letter: 'D', text: 'Return the string "Error: timeout"', correct: false },
+    ],
+    explanation: 'Structured error metadata enables the agent to make appropriate recovery decisions.',
+  },
+  {
+    id: 'q5',
+    domain: 'd3',
+    question: 'A new team member isn\'t receiving project-specific instructions from CLAUDE.md. Where should you check first?',
+    options: [
+      { letter: 'A', text: 'The instructions might be in ~/.claude/CLAUDE.md (user-level, not shared)', correct: true },
+      { letter: 'B', text: 'The project might be missing a package.json', correct: false },
+      { letter: 'C', text: 'Claude Code might need to be reinstalled', correct: false },
+      { letter: 'D', text: 'The CLAUDE.md file might be too large', correct: false },
+    ],
+    explanation: 'User-level CLAUDE.md is personal and not shared via version control. Project-level (.claude/CLAUDE.md or root) is the correct location for team instructions.',
+  },
+  {
+    id: 'q6',
+    domain: 'd4',
+    question: 'Your extraction pipeline sometimes fabricates values for fields not present in the source document. What\'s the best fix?',
+    options: [
+      { letter: 'A', text: 'Lower the temperature to 0', correct: false },
+      { letter: 'B', text: 'Add explicit "return null if not directly stated" instructions AND make schema fields optional/nullable', correct: true },
+      { letter: 'C', text: 'Add more training examples', correct: false },
+      { letter: 'D', text: 'Increase max_tokens', correct: false },
+    ],
+    explanation: 'Explicit null handling instructions combined with nullable schema fields prevents the model from fabricating values to satisfy required fields.',
+  },
+  {
+    id: 'q7',
+    domain: 'd4',
+    question: 'You want to ensure metadata extraction always runs before DOI enrichment in your pipeline. What\'s the most reliable approach?',
+    options: [
+      { letter: 'A', text: 'Include "extract metadata first" in the system prompt', correct: false },
+      { letter: 'B', text: 'Set tool_choice: {"type": "tool", "name": "extract_metadata"} for the first API call', correct: true },
+      { letter: 'C', text: 'Put the metadata tool first in the tools array', correct: false },
+      { letter: 'D', text: 'Use a lower temperature', correct: false },
+    ],
+    explanation: 'Forced tool choice guarantees execution order. Prompt instructions and tool ordering are not deterministic.',
+  },
+  {
+    id: 'q8',
+    domain: 'd5',
+    question: 'After resuming an async customer support session 4 hours later, the agent states outdated order status. What\'s the fix?',
+    options: [
+      { letter: 'A', text: 'Always start fresh sessions', correct: false },
+      { letter: 'B', text: 'Programmatically remove previous tool_use/tool_result pairs, keeping only the human/assistant text', correct: true },
+      { letter: 'C', text: 'Add "check for latest status" to the system prompt', correct: false },
+      { letter: 'D', text: 'Set a session timeout of 1 hour', correct: false },
+    ],
+    explanation: 'Filtering stale tool results forces the agent to re-fetch current data while preserving conversation context. Remove each tool_use with its tool_result: the API rejects a tool_use without a matching result.',
+  },
+];

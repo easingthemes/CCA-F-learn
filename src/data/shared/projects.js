@@ -2,7 +2,7 @@ const DX = 'https://github.com/easingthemes/dx-aem-flow';
 const AEM = 'https://github.com/easingthemes/aem-mcp-server';
 const KI = 'https://github.com/easingthemes/ki-bundestag';
 
-const myProjects = [
+export const myProjects = [
   // ---------------------------------------------------------------------------
   // DX Plugin System
   // ---------------------------------------------------------------------------
@@ -330,4 +330,6 @@ const myProjects = [
   },
 ];
 
-export default myProjects;
+export function getProject(id) {
+  return myProjects.find((p) => p.id === id);
+}

@@ -12,7 +12,7 @@ import {
   Box,
   Chip,
 } from '@mui/material';
-import { cheatsheets } from '../data/examData';
+import { cheatsheets } from '../data/exams/ccar-f/cheatsheets';
 import {
   PageHero,
   Section,

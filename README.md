@@ -53,7 +53,7 @@ Open `http://localhost:5173` in your browser.
 ## Key Features
 
 - **Bidirectional cross-references** — Quiz questions link to domain task statements; domain pages link back to relevant quiz questions
-- **Progress tracking** — localStorage-based progress for study plan, domain reviews, quiz best scores
+- **Progress tracking** — localStorage-based progress, stored per exam, for study plan, domain reviews, quiz best scores
 - **Playbook diagrams** — All 10 pages from the Architect's Playbook embedded as clickable images with lightbox zoom
 - **Source links** — Each project section links directly to implementation files on GitHub
 

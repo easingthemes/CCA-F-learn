@@ -1,6 +1,6 @@
 const KI = "https://github.com/easingthemes/ki-bundestag";
 
-const learnings = [
+export const learnings = [
   {
     id: '01-agentic-architecture',
     projectId: 'ki-bundestag',
@@ -3551,6 +3551,5 @@ Autonomous agents need multiple safety layers.
   },
 ];
 
-export default learnings;
 export function getLearning(id) { return learnings.find(l => l.id === id); }
 export function getLearningsByProject(projectId) { return learnings.filter(l => l.projectId === projectId); }

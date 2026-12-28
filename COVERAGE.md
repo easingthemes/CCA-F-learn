@@ -127,20 +127,20 @@
 
 | Section | Questions | Primary Domains | Focus |
 |---------|-----------|----------------|-------|
-| S1: CI Integration | 15 | D3, D4 | Batch API, structured output, severity calibration, multi-pass review |
-| S2: Support Agent | 15 | D2, D5 | Tool descriptions, error handling, escalation, human-in-the-loop |
-| S3: Code Generation | 15 | D3 (9/15!) | CLAUDE.md, rules, skills, hooks, plan mode |
-| S4: Multi-Agent Research | 14 | D2, D5 | Tool constraints, error propagation, context pruning, coverage annotations |
+| S1: Support Agent | 15 | D2, D5 | Tool descriptions, error handling, escalation, human-in-the-loop |
+| S2: Code Generation | 15 | D3 (9/15!) | CLAUDE.md, rules, skills, hooks, plan mode |
+| S3: Multi-Agent Research | 14 | D2, D5 | Tool constraints, error propagation, context pruning, coverage annotations |
+| S5: CI Integration | 15 | D3, D4 | Batch API, structured output, severity calibration, multi-pass review |
 
 ### Quiz Questions by Domain
 
-| Domain | S1 | S2 | S3 | S4 | Total |
+| Domain | S1 | S2 | S3 | S5 | Total |
 |--------|----|----|----|----|-------|
-| D1: Agentic Architecture | 2 | 3 | 2 | 3 | 10 |
-| D2: Tool Design & MCP | 3 | 5 | 2 | 4 | 14 |
-| D3: Claude Code Config | 3 | 2 | 9 | 0 | 14 |
-| D4: Prompt Engineering | 5 | 2 | 2 | 2 | 11 |
-| D5: Context Management | 2 | 3 | 0 | 5 | 10 |
+| D1: Agentic Architecture | 3 | 2 | 3 | 2 | 10 |
+| D2: Tool Design & MCP | 5 | 2 | 4 | 3 | 14 |
+| D3: Claude Code Config | 2 | 9 | 0 | 3 | 14 |
+| D4: Prompt Engineering | 2 | 2 | 2 | 5 | 11 |
+| D5: Context Management | 3 | 0 | 5 | 2 | 10 |
 
 ### Study Materials Included
 
@@ -172,7 +172,7 @@
 
 1. **D4 — Multi-instance review framing**: DX has separate reviewer subagent (dx-step-verify → dx-code-reviewer), which is the right architecture — be ready to articulate *why* self-review fails (retained reasoning context = confirmation bias)
 2. **Practice more scenarios** — 59 questions is decent but tight for a 720/1000 pass score. The exam randomly picks 4 of 6 scenarios, so no topic can be skipped
-3. **Articulate the "why"** — S3 is D3-heavy (9/15 questions) and your DX Plugin project covers it well, but exam tests judgment and trade-offs, not just knowledge of configs
+3. **Articulate the "why"** — S2 is D3-heavy (9/15 questions) and your DX Plugin project covers it well, but exam tests judgment and trade-offs, not just knowledge of configs
 4. **Focus on high-impact patterns** — Prompt failure rate ~3% justifying hooks over prompts, 90%+ confidence threshold for automation, lost-in-the-middle effect, token budgeting with priority-based slicing
 
 ---
