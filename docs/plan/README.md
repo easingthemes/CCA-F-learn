@@ -10,7 +10,7 @@ Merge the previous step first, because new sessions start from `main`.
 |---|---|---|---|---|
 | 1 | Fix wrong answers, exam facts, links | S | - | done |
 | 2 | Data split, per-exam storage, migration | M | 1 | done |
-| 3 | Routes, nav, home page with all 5 exams | L | 2 | todo |
+| 3 | Routes, nav, home page with all 5 exams | L | 2 | done |
 | 4 | CCAR-F study content to guide v1.2 | L | 3 | todo |
 | 5 | CCAR-F quiz: missing scenarios, explanations | L | 4 | todo |
 | 6 | Mock exam and per-domain results | M | 5 | todo |
@@ -69,16 +69,16 @@ Done when: a browser with old progress shows the same ticks and scores after the
 
 ## Step 3 - Routes, nav, home (L)
 
-- [ ] Routes: `/` (exam picker), `/exams/:examId/...` (dashboard, domains, scenarios, practice, practice-quiz, cheatsheets), global `/my-projects` and `/glossary`.
-- [ ] `ExamLayout` + `useExam()`. Unknown exam goes to `/`. Pages stop importing exam data directly.
-- [ ] `ExamLink` adds the exam prefix, so data keeps short links like `/domains/d3`. Global paths and http links pass through.
-- [ ] Redirect old URLs to `/exams/ccar-f/...`, keeping the `#task-` hash. Old quiz URLs use the new section ids since step 2; `/practice-quiz/s4` has no section until step 5.
-- [ ] Home: "Continue" card, 5 exam cards grouped by role with progress, comparison table. No automatic redirect.
-- [ ] Data for the 4 other exams with status `overview`: official guide link. Facts, domains and weights are already in `src/data/exams/overviews.js`.
-- [ ] Nav built from exam data. Home: Exams, My Projects, Glossary. Exam: exam switcher, Dashboard, Domains, Scenarios, Practice, Cheatsheets, More (My Projects, Glossary). Hide what an exam does not have.
-- [ ] Mobile drawer has the exam switcher on top. Footer, badge and tab title come from the exam.
-- [ ] My Projects domain links go to CCAR-F.
-- [ ] Export/import progress as JSON.
+- [x] Routes: `/` (exam picker), `/exams/:examId/...` (dashboard, domains, scenarios, practice, practice-quiz, cheatsheets), global `/my-projects` and `/glossary`.
+- [x] `ExamLayout` + `useExam()`. Unknown exam goes to `/`. Pages stop importing exam data directly.
+- [x] `ExamLink` adds the exam prefix, so data keeps short links like `/domains/d3`. Global paths and http links pass through.
+- [x] Redirect old URLs to `/exams/ccar-f/...`, keeping the `#task-` hash. Old quiz URLs use the new section ids since step 2; `/practice-quiz/s4` has no section until step 5.
+- [x] Home: "Continue" card, 5 exam cards grouped by role with progress, comparison table. No automatic redirect.
+- [x] Data for the 4 other exams with status `overview`: official guide link. Facts, domains and weights are already in `src/data/exams/overviews.js`.
+- [x] Nav built from exam data. Home: Exams, My Projects, Glossary. Exam: exam switcher, Dashboard, Domains, Scenarios, Practice, Cheatsheets, More (My Projects, Glossary). Hide what an exam does not have.
+- [x] Mobile drawer has the exam switcher on top. Footer, badge and tab title come from the exam.
+- [x] My Projects domain links go to CCAR-F.
+- [x] Export/import progress as JSON.
 
 Done when: all 5 exams open, old bookmarks work, deep links work on refresh, and the nav fits at 900 px.
 
@@ -128,3 +128,5 @@ Read the current official guide first and check its version. The guide has named
 - [ ] Playbook images: the images are public. Decide on a clearer source credit and a note that the MIT license covers only this repo's own code and content.
 - [ ] `learningsData.js` explains `disable-model-invocation: true` as "coordinator never writes code". It only stops Claude from invoking the skill by itself.
 - [ ] Small layout bugs: glossary is 30 px too wide on mobile, and the fixed side badge sits outside the screen.
+- [ ] Community Tips cheatsheet and the two Production Blueprint cards show only titles: `CheatsheetPage` passes `body`, but `ContentCard` renders `children`.
+- [ ] Domain pages link to `/my-projects/moltbook`, but this project is no longer in `projects.js`.

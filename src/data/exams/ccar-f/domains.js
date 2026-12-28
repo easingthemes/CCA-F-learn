@@ -834,7 +834,3 @@ export const domains = [
     ],
   },
 ];
-
-export function getDomain(id) {
-  return domains.find((d) => d.id === id);
-}

@@ -12,3 +12,4 @@ export { default as FlowSteps } from './FlowSteps';
 export { default as PipelineBlock } from './PipelineBlock';
 export { default as ProgressBar } from './ProgressBar';
 export { default as QuestionCard } from './QuestionCard';
+export { default as ExamLink } from './ExamLink';

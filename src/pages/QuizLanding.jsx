@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
@@ -6,9 +5,10 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardActionArea from '@mui/material/CardActionArea';
 
-import { PageHero, Section } from '../components';
+import { PageHero, Section, ExamLink } from '../components';
+import { useExam } from '../hooks/useExam';
 import { useProgress } from '../hooks/useProgress';
-import { quizSections, getAllQuizStats } from '../data/exams/ccar-f/quizSections';
+import { quizStats } from '../utils/examProgress';
 
 // ─── sub-components ─────────────────────────────────────────────────────────
 
@@ -26,7 +26,7 @@ function SectionCard({ section, getStatus }) {
       }}
     >
       <CardActionArea
-        component={Link}
+        component={ExamLink}
         to={`/practice-quiz/${section.id}`}
         sx={{ height: '100%', alignItems: 'flex-start' }}
       >
@@ -68,7 +68,7 @@ function SectionCard({ section, getStatus }) {
 }
 
 function StatsBar({ getStatus }) {
-  const stats = getAllQuizStats(getStatus);
+  const stats = quizStats(useExam(), getStatus);
   const accuracy =
     stats.sectionsCompleted > 0
       ? `${Math.round((stats.totalScore / stats.totalQuestions) * 100)}%`
@@ -111,16 +111,16 @@ function StatsBar({ getStatus }) {
 
 // ─── main page ───────────────────────────────────────────────────────────────
 
-const questionCount = quizSections.reduce((sum, s) => sum + s.questions.length, 0);
-
 export default function QuizLanding() {
+  const { code, quizSections } = useExam();
   const { getStatus } = useProgress();
+  const questionCount = quizSections.reduce((sum, s) => sum + s.questions.length, 0);
 
   return (
     <>
       <PageHero
         title="Practice Quiz"
-        subtitle={`CCAR-F Study Questions · ${quizSections.length} Scenarios · ${questionCount} Questions`}
+        subtitle={`${code} Study Questions · ${quizSections.length} Scenarios · ${questionCount} Questions`}
       />
 
       <Section sx={{ py: { xs: 4, md: 6 } }}>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
@@ -9,12 +9,14 @@ import Accordion from '@mui/material/Accordion';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { getQuizSection } from '../data/exams/ccar-f/quizSections';
+import { ExamLink } from '../components';
+import { findById } from '../data/exams';
+import { useExam } from '../hooks/useExam';
 import { useProgress } from '../hooks/useProgress';
 
 export default function QuizQuestion() {
   const { sectionId } = useParams();
-  const section = getQuizSection(sectionId);
+  const section = findById(useExam().quizSections, sectionId);
 
   const { getStatus, setStatus } = useProgress();
 
@@ -36,7 +38,7 @@ export default function QuizQuestion() {
     return (
       <Box sx={{ p: 4, textAlign: 'center' }}>
         <Typography variant="h2">Section not found</Typography>
-        <MuiLink component={Link} to="/practice-quiz">
+        <MuiLink component={ExamLink} to="/practice-quiz">
           Back to Practice Quiz
         </MuiLink>
       </Box>
@@ -308,7 +310,7 @@ export default function QuizQuestion() {
                   {q.studyArea && (
                     <Typography
                       {...(q.studyAreaLink
-                        ? { component: Link, to: q.studyAreaLink }
+                        ? { component: ExamLink, to: q.studyAreaLink }
                         : {})}
                       sx={{
                         mt: 1,
@@ -329,7 +331,7 @@ export default function QuizQuestion() {
 
         {/* Action buttons */}
         <Box sx={{ display: 'flex', gap: 2 }}>
-          <Button variant="contained" component={Link} to="/practice-quiz">
+          <Button variant="contained" component={ExamLink} to="/practice-quiz">
             Back to Sections
           </Button>
           <Button
@@ -520,7 +522,7 @@ export default function QuizQuestion() {
             {question.studyArea && (
               <Typography
                 {...(question.studyAreaLink
-                  ? { component: Link, to: question.studyAreaLink }
+                  ? { component: ExamLink, to: question.studyAreaLink }
                   : {})}
                 sx={{
                   mt: 2,

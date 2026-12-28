@@ -5,7 +5,7 @@ import Chip from '@mui/material/Chip';
 import Box from '@mui/material/Box';
 import MuiLink from '@mui/material/Link';
 
-import { getDomain } from '../data/exams/ccar-f/domains';
+import { DEFAULT_EXAM_ID, findById, getExam } from '../data/exams';
 import { getProject } from '../data/shared/projects';
 import { getLearningsByProject } from '../data/shared/learnings';
 import {
@@ -15,7 +15,11 @@ import {
   ContentCard,
   HighlightBox,
   CommandBlock,
+  ExamLink,
 } from '../components';
+
+// `domains` in the project data are ids of this exam.
+const { domains } = getExam(DEFAULT_EXAM_ID);
 
 export default function MyProjectDetail() {
   const { id } = useParams();
@@ -47,12 +51,13 @@ export default function MyProjectDetail() {
       <Section>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
           {project.domains.map((domainId) => {
-            const domain = getDomain(domainId);
+            const domain = findById(domains, domainId);
             if (!domain) return null;
             return (
               <MuiLink
                 key={domainId}
-                component={RouterLink}
+                component={ExamLink}
+                examId={DEFAULT_EXAM_ID}
                 to={`/domains/${domain.id}`}
                 underline="none"
               >

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
@@ -13,84 +12,27 @@ import IconButton from '@mui/material/IconButton';
 
 import Button from '@mui/material/Button';
 
-import { domains, getDomain } from '../data/exams/ccar-f/domains';
-import { scenarios, getScenario } from '../data/exams/ccar-f/scenarios';
-import { studyPlan, keyDocsPerPhase } from '../data/exams/ccar-f/studyPlan';
-import { resources } from '../data/exams/ccar-f/resources';
+import { findById, getStudyDomains } from '../data/exams';
 import MuiLink from '@mui/material/Link';
-import { PageHero, Section, SectionHeading, ProgressBar } from '../components';
+import { PageHero, Section, SectionHeading, ProgressBar, ExamLink } from '../components';
+import { useExam } from '../hooks/useExam';
 import { useProgress } from '../hooks/useProgress';
-
-// ─── helpers ────────────────────────────────────────────────────────────────
-
-/** Check if a study-plan item's linked page (scenario or domain) is fully completed */
-function isLinkedContentDone(item, getStatus) {
-  if (!item.link) return false;
-  // Scenario link: /scenarios/s1
-  const scenarioMatch = item.link.match(/^\/scenarios\/(s\d+)$/);
-  if (scenarioMatch) {
-    const scenario = getScenario(scenarioMatch[1]);
-    if (scenario && scenario.checklist && scenario.checklist.length > 0) {
-      return scenario.checklist.every((_, i) =>
-        getStatus(`scenario:${scenario.id}:${i}`, false)
-      );
-    }
-    return false;
-  }
-  // Domain link: /domains/d1
-  const domainMatch = item.link.match(/^\/domains\/(d\d+)$/);
-  if (domainMatch) {
-    const domain = domains.find((d) => d.id === domainMatch[1]);
-    if (domain && domain.taskStatements.length > 0) {
-      return domain.taskStatements.every((ts) =>
-        getStatus(`task:${domain.id}:${ts.id}`, false)
-      );
-    }
-    return false;
-  }
-  return false;
-}
-
-function domainCompletion(domain, getStatus) {
-  const total = domain.taskStatements.length;
-  if (total === 0) return { pct: 0, total, reviewed: 0 };
-  const reviewed = domain.taskStatements.filter((ts) =>
-    getStatus(`task:${domain.id}:${ts.id}`, false)
-  ).length;
-  return { pct: Math.round((reviewed / total) * 100), total, reviewed };
-}
-
-function computePhaseCompletion(phase, getStatus) {
-  const allItemsDone = phase.steps.flatMap((step) =>
-    step.items.map((item) => getStatus(`plan:${item.id}`, false) || isLinkedContentDone(item, getStatus))
-  );
-  const total = allItemsDone.length;
-  const doneCount = allItemsDone.filter(Boolean).length;
-  const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
-  let status = 'pending';
-  if (doneCount === total) status = 'completed';
-  else if (doneCount > 0) status = 'in_progress';
-  return { status, pct, doneCount, total };
-}
-
-function computePhaseStatus(phase, getStatus) {
-  return computePhaseCompletion(phase, getStatus).status;
-}
-
-function phaseSegmentBg(phase) {
-  if (phase.status === 'completed') return '#4caf50';
-  if (phase.status === 'in_progress') return 'linear-gradient(90deg, #36C0CF 60%, rgba(255,255,255,0.15) 100%)';
-  return 'rgba(255,255,255,0.15)';
-}
+import {
+  domainCompletion,
+  isPlanItemDone,
+  phaseCompletion,
+  planCompletion,
+  scenarioCompletion,
+  taskCompletion,
+} from '../utils/examProgress';
+import ExamOverview from './ExamOverview';
 
 // ─── sub-components ─────────────────────────────────────────────────────────
 
 function PhaseProgressBar({ getStatus }) {
-  const phases = studyPlan.phases;
-  const phaseData = phases.map((phase) => computePhaseCompletion(phase, getStatus));
-  const totalItems = phaseData.reduce((sum, p) => sum + p.total, 0);
-  const totalDone = phaseData.reduce((sum, p) => sum + p.doneCount, 0);
-  const overallPct = totalItems > 0 ? Math.round((totalDone / totalItems) * 100) : 0;
+  const exam = useExam();
+  const phases = exam.studyPlan.phases;
+  const plan = planCompletion(exam, getStatus);
 
   return (
     <Box sx={{ bgcolor: 'primary.dark', color: '#fff', py: { xs: 4, md: 5 }, px: { xs: 2, md: 3 } }}>
@@ -100,12 +42,12 @@ function PhaseProgressBar({ getStatus }) {
             Study Plan Progress
           </Typography>
           <Typography variant="caption" sx={{ color: '#36C0CF', fontWeight: 700, fontSize: '0.85rem' }}>
-            {overallPct}% ({totalDone}/{totalItems})
+            {plan.pct}% ({plan.done}/{plan.total})
           </Typography>
         </Box>
         <Box sx={{ display: 'flex', gap: 0.5, mb: 1.5 }}>
           {phases.map((phase, idx) => {
-            const { status, pct } = phaseData[idx];
+            const { status, pct } = plan.phases[idx];
             return (
               <Box
                 key={phase.id}
@@ -132,7 +74,7 @@ function PhaseProgressBar({ getStatus }) {
         </Box>
         <Box sx={{ display: 'flex', gap: 0.5 }}>
           {phases.map((phase, idx) => {
-            const { status, pct, doneCount, total } = phaseData[idx];
+            const { status, pct, doneCount, total } = plan.phases[idx];
             return (
               <Box key={phase.id} sx={{ flex: 1, minWidth: 0 }}>
                 <Typography
@@ -175,7 +117,8 @@ function PhaseProgressBar({ getStatus }) {
 
 function PhasePanel({ phase, defaultOpen, getStatus, toggleChecked }) {
   const [open, setOpen] = useState(defaultOpen);
-  const status = computePhaseStatus(phase, getStatus);
+  const exam = useExam();
+  const { status } = phaseCompletion(exam, phase, getStatus);
   const isCurrent = status === 'in_progress';
   const isDone = status === 'completed';
 
@@ -230,7 +173,7 @@ function PhasePanel({ phase, defaultOpen, getStatus, toggleChecked }) {
               {/* Key Docs per step (Phase 2) */}
               {(() => {
                 const stepKey = step.name.match(/Step (\d+\.\d+)/)?.[1];
-                const docs = stepKey && keyDocsPerPhase[stepKey];
+                const docs = stepKey && exam.keyDocsPerPhase?.[stepKey];
                 return docs ? (
                   <Box sx={{ mb: 0.5, pl: 0.5 }}>
                     {docs.map((doc) => (
@@ -244,7 +187,7 @@ function PhasePanel({ phase, defaultOpen, getStatus, toggleChecked }) {
               <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none' }}>
                 {step.items.map((item, i) => {
                   const key = `plan:${item.id}`;
-                  const done = getStatus(key, false) || isLinkedContentDone(item, getStatus);
+                  const done = isPlanItemDone(exam, item, getStatus);
                   return (
                   <Box
                     key={item.id}
@@ -268,8 +211,8 @@ function PhasePanel({ phase, defaultOpen, getStatus, toggleChecked }) {
                     {item.link ? (
                       <Typography
                         variant="body2"
-                        component={item.link.startsWith('http') ? 'a' : Link}
-                        {...(item.link.startsWith('http') ? { href: item.link, target: '_blank', rel: 'noopener' } : { to: item.link })}
+                        component={ExamLink}
+                        to={item.link}
                         sx={{
                           flex: 1,
                           color: done ? 'text.secondary' : 'secondary.dark',
@@ -309,16 +252,17 @@ function PhasePanel({ phase, defaultOpen, getStatus, toggleChecked }) {
 }
 
 function StudyPlanSection({ getStatus, toggleChecked }) {
+  const exam = useExam();
   return (
     <>
       <Typography variant="h2" sx={{ mb: 2, fontSize: '1.25rem', fontWeight: 700 }}>
         Study Plan
       </Typography>
-      {studyPlan.phases.map((phase) => (
+      {exam.studyPlan.phases.map((phase) => (
         <PhasePanel
           key={phase.id}
           phase={phase}
-          defaultOpen={computePhaseStatus(phase, getStatus) === 'in_progress'}
+          defaultOpen={phaseCompletion(exam, phase, getStatus).status === 'in_progress'}
           getStatus={getStatus}
           toggleChecked={toggleChecked}
         />
@@ -328,6 +272,7 @@ function StudyPlanSection({ getStatus, toggleChecked }) {
 }
 
 function DomainReadinessGrid({ getStatus }) {
+  const domains = getStudyDomains(useExam());
   return (
     <Grid container spacing={2}>
       {domains.map((d) => {
@@ -342,7 +287,7 @@ function DomainReadinessGrid({ getStatus }) {
                 '&:hover': { boxShadow: `0 4px 20px ${d.color}44` },
               }}
             >
-              <CardActionArea component={Link} to={`/domains/${d.id}`} sx={{ height: '100%' }}>
+              <CardActionArea component={ExamLink} to={`/domains/${d.id}`} sx={{ height: '100%' }}>
                 <CardContent sx={{ p: 2, '&:last-child': { pb: 2 }, textAlign: 'center' }}>
                   <Typography
                     variant="h2"
@@ -378,21 +323,13 @@ function DomainReadinessGrid({ getStatus }) {
   );
 }
 
-function scenarioCompletion(scenario, getStatus) {
-  const total = scenario.checklist ? scenario.checklist.length : 0;
-  if (total === 0) return { pct: 0, total, checked: 0 };
-  const checked = scenario.checklist.filter((_, i) =>
-    getStatus(`scenario:${scenario.id}:${i}`, false)
-  ).length;
-  return { pct: Math.round((checked / total) * 100), total, checked };
-}
-
 function ScenarioGrid({ getStatus }) {
+  const { domains, facts, scenarios } = useExam();
   return (
     <>
       <SectionHeading
         title="Scenarios"
-        subtitle="4 of 6 randomly selected on the exam"
+        subtitle={`${facts.scenariosDrawn} of ${scenarios.length} randomly selected on the exam`}
         badge="Exam Format"
         align="left"
         bg="alt"
@@ -404,7 +341,7 @@ function ScenarioGrid({ getStatus }) {
             return (
               <Grid key={s.id} size={{ xs: 12, sm: 6, md: 4 }}>
                 <Card sx={{ height: '100%', '&:hover': { boxShadow: 6 }, transition: 'box-shadow 0.2s' }}>
-                  <CardActionArea component={Link} to={`/scenarios/${s.id}`} sx={{ height: '100%', alignItems: 'flex-start' }}>
+                  <CardActionArea component={ExamLink} to={`/scenarios/${s.id}`} sx={{ height: '100%', alignItems: 'flex-start' }}>
                     <CardContent sx={{ p: 2.5, '&:last-child': { pb: 2.5 } }}>
                       <Typography variant="h3" sx={{ fontWeight: 700, mb: 1, fontSize: '0.95rem' }}>
                         {s.name}
@@ -415,7 +352,7 @@ function ScenarioGrid({ getStatus }) {
                       </Typography>
                       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                         {s.domains.map((dId) => {
-                          const domain = getDomain(dId);
+                          const domain = findById(domains, dId);
                           return domain ? (
                             <Chip
                               key={dId}
@@ -446,12 +383,14 @@ function ScenarioGrid({ getStatus }) {
 
 const quickLinks = [
   {
+    field: 'questions',
     to: '/practice',
     emoji: '📝',
     title: 'Practice Questions',
     desc: 'Scenario-based multiple choice drills',
   },
   {
+    field: 'cheatsheets',
     to: '/cheatsheets/patterns',
     emoji: '⚡',
     title: 'Cheatsheets',
@@ -466,9 +405,10 @@ const quickLinks = [
 ];
 
 function QuickLinks() {
+  const exam = useExam();
   return (
     <Grid container spacing={2}>
-      {quickLinks.map((link) => (
+      {quickLinks.filter(({ field }) => !field || exam[field]).map((link) => (
         <Grid key={link.to} size={{ xs: 12, sm: 6, md: 3 }}>
           <Card
             sx={{
@@ -477,7 +417,7 @@ function QuickLinks() {
               transition: 'box-shadow 0.2s, transform 0.2s',
             }}
           >
-            <CardActionArea component={Link} to={link.to} sx={{ height: '100%' }}>
+            <CardActionArea component={ExamLink} to={link.to} sx={{ height: '100%' }}>
               <CardContent sx={{ p: 3, '&:last-child': { pb: 3 } }}>
                 <Typography sx={{ fontSize: '2rem', mb: 1 }}>{link.emoji}</Typography>
                 <Typography variant="h3" sx={{ fontWeight: 700, mb: 0.5, fontSize: '1rem' }}>
@@ -498,21 +438,29 @@ function QuickLinks() {
 // ─── main page ───────────────────────────────────────────────────────────────
 
 export default function Dashboard() {
-  const { getStatus, toggleChecked, resetAll } = useProgress();
+  const exam = useExam();
+  return exam.status === 'ready' ? <StudyDashboard exam={exam} /> : <ExamOverview exam={exam} />;
+}
 
-  const reviewedCount = domains.reduce((sum, d) =>
-    sum + d.taskStatements.filter((ts) => getStatus(`task:${d.id}:${ts.id}`, false)).length, 0
-  );
-  const totalCount = domains.reduce((sum, d) => sum + d.taskStatements.length, 0);
-  const stats = { reviewed: reviewedCount, total: totalCount };
+function StudyDashboard({ exam }) {
+  const { getStatus, toggleChecked, resetAll } = useProgress();
+  const { facts, resources, scenarios } = exam;
+  const stats = taskCompletion(exam, getStatus);
+  const subtitle = [
+    exam.name,
+    `${facts.minutes} minutes`,
+    `${facts.pass}/1000 to pass`,
+    facts.itemType,
+    scenarios && `${facts.scenariosDrawn} of ${scenarios.length} scenarios on exam`,
+  ].filter(Boolean).join(' · ');
 
   return (
     <>
       {/* 1. Hero */}
       <Box sx={{ position: 'relative' }}>
         <PageHero
-          title="CCAR-F Exam Prep"
-          subtitle="Claude Certified Architect – Foundations · 120 minutes · 720/1000 to pass · Multiple choice · 4 of 6 scenarios on exam"
+          title={`${exam.code} Exam Prep`}
+          subtitle={subtitle}
         />
         {/* Overall task counter */}
         <Box
@@ -554,7 +502,7 @@ export default function Dashboard() {
       </Section>
 
       {/* 4 + 5. Scenarios */}
-      <ScenarioGrid getStatus={getStatus} />
+      {scenarios && <ScenarioGrid getStatus={getStatus} />}
 
       {/* 6. Quick links */}
       <SectionHeading title="Quick Links" align="left" bg="default" />
@@ -578,7 +526,7 @@ export default function Dashboard() {
               </Typography>
               {group.items.map((link) => (
                 <Box key={link.url} sx={{ mb: 0.5 }}>
-                  <MuiLink href={link.url} target="_blank" rel="noopener noreferrer" sx={{ fontSize: '0.85rem' }}>
+                  <MuiLink component={ExamLink} to={link.url} sx={{ fontSize: '0.85rem' }}>
                     {link.title}
                   </MuiLink>
                 </Box>
@@ -605,13 +553,13 @@ export default function Dashboard() {
           color="error"
           variant="text"
           onClick={() => {
-            if (window.confirm('Reset all progress? This cannot be undone.')) {
+            if (window.confirm(`Reset all ${exam.code} progress? This cannot be undone.`)) {
               resetAll();
             }
           }}
           sx={{ fontSize: '0.75rem', opacity: 0.4, '&:hover': { opacity: 1 } }}
         >
-          Reset All Progress
+          Reset {exam.code} Progress
         </Button>
       </Section>
     </>

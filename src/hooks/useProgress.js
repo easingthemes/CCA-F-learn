@@ -1,9 +1,11 @@
 import { useState, useCallback, useContext, useEffect, useMemo, createContext, createElement } from 'react';
-import { exams, DEFAULT_EXAM_ID } from '../data/exams';
+import { exams } from '../data/exams';
+import { ExamContext } from './useExam';
 import {
   loadProgress,
   updateProgress,
   resetProgress,
+  importRecords,
   subscribeToOtherTabs,
 } from '../storage/progressStorage';
 
@@ -30,20 +32,38 @@ export function ProgressProvider({ children }) {
     setRecords((prev) => ({ ...prev, [examId]: record }));
   }, []);
 
-  const value = useMemo(() => ({ records, setRecord }), [records, setRecord]);
+  const replaceRecords = useCallback((newRecords) => {
+    const imported = importRecords(newRecords);
+    setRecords((prev) => ({ ...prev, ...imported }));
+  }, []);
+
+  const value = useMemo(
+    () => ({ records, setRecord, replaceRecords }),
+    [records, setRecord, replaceRecords]
+  );
 
   return createElement(ProgressContext.Provider, { value }, children);
 }
 
 const EMPTY = {};
 
-/** Progress of one exam. Without an id: the current exam (always CCAR-F for now). */
-export function useProgress(examId = DEFAULT_EXAM_ID) {
+/** Progress of all exams: `records` by exam id, and `replaceRecords(records)` for the import. */
+export function useAllProgress() {
   const ctx = useContext(ProgressContext);
   if (!ctx) {
     throw new Error('useProgress must be used within a ProgressProvider');
   }
-  const { records, setRecord } = ctx;
+  return ctx;
+}
+
+/** Progress of one exam. Without an id: the exam of the current page. */
+export function useProgress(id) {
+  const currentExam = useContext(ExamContext);
+  const { records, setRecord } = useAllProgress();
+  const examId = id ?? currentExam?.id;
+  if (!examId) {
+    throw new Error('useProgress needs an exam id outside of an exam page');
+  }
   const progress = records[examId]?.items ?? EMPTY;
 
   const getStatus = useCallback(

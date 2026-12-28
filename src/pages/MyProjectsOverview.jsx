@@ -13,9 +13,12 @@ import Box from '@mui/material/Box';
 import CardActionArea from '@mui/material/CardActionArea';
 import MuiLink from '@mui/material/Link';
 
-import { getDomain } from '../data/exams/ccar-f/domains';
+import { DEFAULT_EXAM_ID, findById, getExam } from '../data/exams';
 import { myProjects } from '../data/shared/projects';
 import { PageHero, Section, SectionHeading, ContentCard } from '../components';
+
+// `domains` in the project data are ids of this exam.
+const { code, domains } = getExam(DEFAULT_EXAM_ID);
 
 export default function MyProjectsOverview() {
   return (
@@ -23,7 +26,7 @@ export default function MyProjectsOverview() {
       {/* 1. PageHero */}
       <PageHero
         title="My Projects"
-        subtitle="Real implementations mapped to exam domains"
+        subtitle={`Real implementations mapped to ${code} exam domains`}
       />
 
       {/* 2. Domain Mapping Table */}
@@ -54,7 +57,7 @@ export default function MyProjectsOverview() {
                   <TableCell>
                     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                       {project.domains.map((domainId) => {
-                        const domain = getDomain(domainId);
+                        const domain = findById(domains, domainId);
                         if (!domain) return null;
                         return (
                           <Chip
@@ -83,7 +86,7 @@ export default function MyProjectsOverview() {
         <Grid container spacing={3} columns={12}>
           {myProjects.map((project) => {
             const tags = project.domains.map((domainId) => {
-              const domain = getDomain(domainId);
+              const domain = findById(domains, domainId);
               return domain ? { label: domain.name } : null;
             }).filter(Boolean);
 
