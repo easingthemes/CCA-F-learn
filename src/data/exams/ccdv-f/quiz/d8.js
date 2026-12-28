@@ -1,0 +1,207 @@
+export const d8 = {
+  id: 'd8',
+  title: 'Tools and MCP',
+  shortTitle: 'Tools & MCP',
+  context:
+    'Design tools and MCP servers, and choose between built-in tools, custom tools, Skills and MCP.',
+  color: '#6d4c41',
+  questions: [
+    {
+      id: 1,
+      topic: 'Too many tools',
+      domain: 'd8',
+      task: '8.1',
+      relatedTasks: ['5.3', '6.1'],
+      text: 'An assistant has 90 tools from several systems. The definitions fill 40,000 tokens in each request, and Claude often picks a similar but wrong tool. Every tool is needed sometimes. What helps most?',
+      options: [
+        { letter: 'A', text: 'Prompt caching for the definitions' },
+        { letter: 'B', text: 'Tool search: load most definitions only when needed' },
+        { letter: 'C', text: 'A list of all 90 tools with short hints in the system prompt' },
+        { letter: 'D', text: 'One tool "run_action" with a free text field for the action' },
+      ],
+      correct: 'B',
+      explanation:
+        'With defer_loading, Claude searches for the right tool and sees only a few definitions. The most used tools stay loaded all the time.',
+      wrongExplanations: {
+        A: 'This makes the tokens cheaper, but the choice between 90 tools stays as hard as before.',
+        C: 'This adds even more tokens, and Claude still has to choose between 90 loaded tools.',
+        D: 'Then Claude has no schema and no description for the real actions. Errors move into the free text.',
+      },
+    },
+    {
+      id: 2,
+      topic: 'Error that stops the search',
+      domain: 'd8',
+      task: '8.1',
+      relatedTasks: ['1.3'],
+      text: 'A user asks for a salary that they may not see. The tool get_salary returns "Failed". Claude then tries three other tools to find the number. How should the tool answer?',
+      options: [
+        { letter: 'A', text: 'is_error with "This user has no right to see salaries. Do not try other tools"' },
+        { letter: 'B', text: 'The full stack trace of the permission check, so that Claude can analyze it' },
+        { letter: 'C', text: 'An exception that ends the agent loop' },
+        { letter: 'D', text: 'An empty result, so that Claude does not know that the salary exists' },
+      ],
+      correct: 'A',
+      explanation:
+        'Claude learns the reason and what to do next. "Failed" looks like a technical problem, so it searches for another way.',
+      wrongExplanations: {
+        B: 'This is long, can contain internal details and still does not say what to do.',
+        C: 'The user gets no answer, although Claude could simply explain the situation.',
+        D: 'Empty looks like "no data found". Claude may go on searching or tell the user something wrong.',
+      },
+    },
+    {
+      id: 3,
+      topic: 'Repeatable write tool',
+      domain: 'd8',
+      task: '8.1',
+      relatedTasks: ['2.4'],
+      text: 'The tool create_payment sometimes has a timeout after the bank has already accepted the payment. The agent loop calls it again, and customers pay twice. What is the best change to the tool?',
+      options: [
+        { letter: 'A', text: 'Return "success" after each timeout, so that nobody repeats the call' },
+        { letter: 'B', text: 'Write in the description that the tool must be called only once' },
+        { letter: 'C', text: 'Send an idempotency key, so that a repeated call creates no second payment' },
+        { letter: 'D', text: 'Raise the timeout to ten minutes, so that the answer always arrives' },
+      ],
+      correct: 'C',
+      explanation:
+        'The same key means "the same payment". The second call returns the first result, no matter who repeats it.',
+      wrongExplanations: {
+        A: 'Payments that really failed would then be reported as paid.',
+        B: 'Claude cannot know if the first call worked, and your loop can repeat the call too.',
+        D: 'This makes it less common, but the connection can still break after the payment.',
+      },
+    },
+    {
+      id: 4,
+      topic: 'Debug output in stdio',
+      domain: 'd8',
+      task: '8.2',
+      text: 'A local MCP server over stdio worked fine. After a developer added print("called") to one tool, the client reports invalid messages and loses the connection. What is the fix?',
+      options: [
+        { letter: 'A', text: 'Return the debug text as part of the tool result' },
+        { letter: 'B', text: 'Write the debug text to stderr, and keep stdout only for MCP messages' },
+        { letter: 'C', text: 'Raise the timeout of the client, because print makes the tool slower' },
+        { letter: 'D', text: 'Format the debug text as JSON, so that the client can read it' },
+      ],
+      correct: 'B',
+      explanation:
+        'On stdio, stdout is the channel for MCP messages. Any other text there breaks the protocol.',
+      wrongExplanations: {
+        A: 'The connection would work, but the text fills the context of Claude for no reason.',
+        C: 'The problem is wrong data in the channel, not time.',
+        D: 'It is still not a valid MCP message, so the client cannot use it.',
+      },
+    },
+    {
+      id: 5,
+      topic: 'Transport for a shared server',
+      domain: 'd8',
+      task: '8.2',
+      relatedTasks: ['7.3'],
+      text: 'An MCP server for the ticket system will be used by 300 employees from different clients. Everyone must log in with their own account, and updates should happen in one place. Which setup fits?',
+      options: [
+        { letter: 'A', text: 'HTTP+SSE, because it is the standard for servers with many users' },
+        { letter: 'B', text: 'Streamable HTTP without login, reachable only at a secret URL' },
+        { letter: 'C', text: 'stdio, with a token in an environment variable on each laptop' },
+        { letter: 'D', text: 'Streamable HTTP on a company server, where each user logs in with OAuth' },
+      ],
+      correct: 'D',
+      explanation:
+        'One server serves many clients, each user has an own login, and one deployment updates it for all.',
+      wrongExplanations: {
+        A: 'This older transport is deprecated. New servers should use Streamable HTTP.',
+        B: 'A URL can be shared or found in a log, and the server would not know who the user is.',
+        C: 'This starts 300 local copies. Each one must be installed and updated alone.',
+      },
+    },
+    {
+      id: 6,
+      topic: 'Connector and private server',
+      domain: 'd8',
+      task: '8.2',
+      relatedTasks: ['2.1'],
+      text: 'Your backend uses the MCP connector of the Messages API. It works with a public MCP server, but not with the one in your private network. Opening the private server to the internet is not allowed. What should you do?',
+      options: [
+        { letter: 'A', text: 'Add the private server to .mcp.json in the repository of the backend' },
+        { letter: 'B', text: 'Run your own MCP client in the backend, and pass the tools to Claude' },
+        { letter: 'C', text: "Send the user's token in the request, so that the connector may enter the network" },
+        { letter: 'D', text: 'Change the private server to stdio, because the connector can start it locally' },
+      ],
+      correct: 'B',
+      explanation:
+        'With the connector, Anthropic calls the server, so it must be public. A client in your backend can reach the private server.',
+      wrongExplanations: {
+        A: 'This file is read by Claude Code and the Agent SDK, not by a Messages API request.',
+        C: 'A token is for the login. It does not create a network connection.',
+        D: 'The connector runs at Anthropic. It works only with servers that it can reach over HTTPS.',
+      },
+    },
+    {
+      id: 7,
+      topic: 'Resource or tool',
+      domain: 'd8',
+      task: '8.2',
+      relatedTasks: ['8.3'],
+      text: 'Your MCP server offers a database schema as a document. Users of the client want to pick it and attach it to a conversation themselves. Claude should not have to decide to load it. Which MCP part is made for this?',
+      options: [
+        { letter: 'A', text: 'A prompt' },
+        { letter: 'B', text: 'A longer server instruction text' },
+        { letter: 'C', text: 'A tool without parameters' },
+        { letter: 'D', text: 'A resource' },
+      ],
+      correct: 'D',
+      explanation:
+        'Resources are data that the application or the user selects. In Claude Code, for example, you attach one with @.',
+      wrongExplanations: {
+        A: 'A prompt is a template for a request that the user starts. It is not made for offering documents as data.',
+        B: 'This text would go to the client each time, also when nobody needs the schema.',
+        C: 'A tool is called when the model decides it. Here the user should decide.',
+      },
+    },
+    {
+      id: 8,
+      topic: 'Knowledge or connection',
+      domain: 'd8',
+      task: '8.3',
+      relatedTasks: ['3.2'],
+      text: 'A team wants Claude to write incident reports in its own way: a fixed structure, tone rules and two good examples. No system has to be called. The text is long and is needed about once a week. What fits best?',
+      options: [
+        { letter: 'A', text: 'A custom tool with the complete rules in its description' },
+        { letter: 'B', text: 'A section in CLAUDE.md' },
+        { letter: 'C', text: 'A Skill with the rules and the examples' },
+        { letter: 'D', text: 'An MCP server with a tool write_report' },
+      ],
+      correct: 'C',
+      explanation:
+        'This is knowledge about how to do something. Claude sees only the short description until a report is needed, and the team can change the text itself.',
+      wrongExplanations: {
+        A: 'The description is sent with each request, also when nobody writes a report.',
+        B: 'It would load in each session, although it is needed only once a week.',
+        D: 'There is no system to connect. The server would only be a complicated way to store a text.',
+      },
+    },
+    {
+      id: 9,
+      topic: 'Logic for one service',
+      domain: 'd8',
+      task: '8.3',
+      relatedTasks: ['8.2'],
+      text: 'A checkout service calls Claude through the Messages API. Claude needs a price calculation that exists as a function in the same service. No other app uses it, and the checkout team maintains it. How should Claude get it?',
+      options: [
+        { letter: 'A', text: 'As a custom tool in the requests of the service' },
+        { letter: 'B', text: 'As a Skill that explains the price rules to Claude' },
+        { letter: 'C', text: 'As code for the code execution tool, which Claude writes new each time' },
+        { letter: 'D', text: 'As a remote MCP server that the checkout team hosts' },
+      ],
+      correct: 'A',
+      explanation:
+        'The function, its owner and its only user are in the same place. The service runs the call directly in its own code.',
+      wrongExplanations: {
+        B: 'Then Claude would calculate the price itself from a text. The existing function is exact.',
+        C: 'The calculation would be written again and could differ. It also runs outside the service.',
+        D: 'This is useful when several clients share something. Here it only adds a network step and one more system.',
+      },
+    },
+  ],
+};

@@ -2,6 +2,7 @@
 import process from 'node:process';
 import { createServer } from 'vite';
 
+/** For a section of an exam with scenarios. */
 const MIN_QUESTIONS = 15;
 const LETTERS = 'ABCD';
 
@@ -27,7 +28,7 @@ for (const exam of exams.filter((e) => e.quizSections)) {
   }
 
   for (const section of exam.quizSections) {
-    if (section.questions.length < MIN_QUESTIONS) {
+    if (exam.scenarios && section.questions.length < MIN_QUESTIONS) {
       errors.push(`${exam.id} ${section.id}: only ${section.questions.length} questions`);
     }
     section.questions.forEach((q, index) => {
@@ -56,11 +57,27 @@ for (const exam of exams.filter((e) => e.quizSections)) {
     if (getTaskQuestions(exam, task).length === 0) errors.push(`${exam.id}: no question for task ${task}`);
   }
 
+  // Without scenarios the mock draws by domain weight, so each domain needs enough questions for its share.
+  for (const { id, weight } of exam.scenarios ? [] : exam.domains) {
+    const share = Math.ceil((exam.facts.items * weight) / 100);
+    const count = exam.quizSections.flatMap((s) => s.questions).filter((q) => q.domain === id).length;
+    if (count < share) errors.push(`${exam.id} ${id}: ${count} questions, but a mock needs ${share}`);
+  }
+
   // The draw is random, so try it several times.
   for (let i = 0; hasMock(exam) && i < 50; i++) {
-    const drawn = new Set(drawMock(exam, (key, fallback) => fallback).map((e) => e.ref)).size;
+    const mock = drawMock(exam, (key, fallback) => fallback);
+    const drawn = new Set(mock.map((e) => e.ref)).size;
     if (drawn !== exam.facts.items) {
       errors.push(`${exam.id}: a mock exam has ${drawn} questions, not ${exam.facts.items}`);
+      break;
+    }
+    const wrong = exam.scenarios ? undefined : exam.domains.find(({ id, weight }) => {
+      const count = mock.filter((e) => e.question.domain === id).length;
+      return Math.abs(count - (exam.facts.items * weight) / 100) >= 1;
+    });
+    if (wrong) {
+      errors.push(`${exam.id} ${wrong.id}: a mock exam does not follow the domain weight`);
       break;
     }
   }

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Preparation dashboard for the 5 Claude certification exams. React SPA with exam content, quiz, and progress tracking. Only CCAR-F (Claude Certified Architect – Foundations) is complete. CCDV-F (Developer – Foundations) has all study content but no quiz yet, so it is still `overview`; the other 3 have only an overview page.
+Preparation dashboard for the 5 Claude certification exams. React SPA with exam content, quiz, and progress tracking. CCAR-F (Claude Certified Architect – Foundations) and CCDV-F (Developer – Foundations) are complete; the other 3 have only an overview page.
 
 ## CCAR-F Exam Structure
 
@@ -25,7 +25,7 @@ npm run preview          # Preview production build locally
 
 - `src/data/exams/index.js` — Registry of the 5 exams: `exams`, `getExam(id)`, `DEFAULT_EXAM_ID`, and lookup helpers
 - `src/data/exams/ccar-f/` — CCAR-F content: domains, scenarios, study plan, practice questions, quiz sections, cheatsheets, resources, exam notes
-- `src/data/exams/ccdv-f/` — CCDV-F content so far: domains (one file per domain), study plan, cheatsheets, resources, exam notes
+- `src/data/exams/ccdv-f/` — CCDV-F content: domains (one file per domain), study plan, quiz sections, cheatsheets, resources, exam notes
 - `src/data/exams/overviews.js` — The 3 exams without study content yet (facts, domains, weights)
 - `src/data/shared/` — Content not tied to one exam: glossary, projects, learnings
 - `src/storage/` — localStorage access, progress migrations, export/import
@@ -49,7 +49,7 @@ Exam pages get their content from `useExam()`, never from an import of one exam'
 
 **Task statement:** `id, title, knowledge, skills, antiPatterns`; optional `examNotes, myProjectRefs, summary, tables [{title, columns, rows}], examples [{label, code}], docs [{title, url}]`. An `overview` exam can already have domains with `taskStatements` and cheatsheets; the nav, the home card and `ExamOverview` then show them. Its `studyPlan` stays hidden until the exam is `ready`. CCDV-F task ids are our own, because its guide has named skills without numbers.
 
-**Quiz data** (`quiz/s1.js` to `quiz/s6.js`, collected in `quizSections.js`): one section per scenario with 15 or more questions, 93 in total. Section ids are the scenario ids. Question: `id, topic, domain, task, relatedTasks, text, options, correct, explanation, wrongExplanations` (one for every wrong option). `npm run check:quiz` checks this.
+**Quiz data** (files in `quiz/`, collected in `quizSections.js`): CCAR-F has one section per scenario with 15 or more questions (`s1` to `s6`, 93 in total), CCDV-F has one per domain (`d1` to `d8`, 92 in total). Section ids are the scenario or domain ids. In an exam without scenarios each domain needs enough questions for its share of a mock, and each question must work without the section context. Every question has one correct answer. Question: `id, topic, domain, task, relatedTasks, text, options, correct, explanation, wrongExplanations` (one for every wrong option). `npm run check:quiz` checks this.
 
 **Mock exam** (`src/utils/mockExam.js`, no React in it): uses the quiz questions; `hasMock(exam)` is true when there are at least `facts.items` of them. With `scenarios` it draws `facts.scenariosDrawn` of them, else it draws by domain weight. Unseen questions, and scenarios with the most of them, come first. A question is named by its ref, `s1:3` (section id, question id), so do not renumber questions. The running attempt is `mock:current` with a fixed `endsAt`; finished ones are in `mock:history` with their results. The 100-1000 score is always labelled as an estimate.
 
@@ -114,5 +114,5 @@ Each quiz question names its `domain` and `task`, plus optional `relatedTasks`. 
 ## Content Updates
 
 - **Study content:** Edit the file for the topic in `src/data/exams/<exam id>/`
-- **Quiz questions:** Edit `src/data/exams/ccar-f/quiz/<scenario id>.js` (add new questions at the end), then run `npm run check:quiz`
+- **Quiz questions:** Edit `src/data/exams/<exam id>/quiz/<section id>.js` (add new questions at the end), then run `npm run check:quiz`
 - **Projects, learnings, glossary:** Edit the files in `src/data/shared/`

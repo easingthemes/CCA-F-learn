@@ -12,7 +12,7 @@ import { quizStats } from '../utils/examProgress';
 
 // ─── sub-components ─────────────────────────────────────────────────────────
 
-function SectionCard({ section, getStatus }) {
+function SectionCard({ section, kind, getStatus }) {
   const best = getStatus(`quiz:${section.id}:best`, null);
   const scoreLabel = best ? `${best.score}/${best.total}` : 'Not attempted';
 
@@ -40,7 +40,7 @@ function SectionCard({ section, getStatus }) {
               lineHeight: 1.4,
             }}
           >
-            Scenario {section.id.replace('s', '')}
+            {kind} {section.id.slice(1)}
           </Typography>
           <Typography
             variant="h3"
@@ -112,7 +112,9 @@ function StatsBar({ getStatus }) {
 // ─── main page ───────────────────────────────────────────────────────────────
 
 export default function QuizLanding() {
-  const { code, quizSections } = useExam();
+  const { code, quizSections, scenarios } = useExam();
+  // One section per scenario, or per domain if the exam has no scenarios.
+  const kind = scenarios ? 'Scenario' : 'Domain';
   const { getStatus } = useProgress();
   const questionCount = quizSections.reduce((sum, s) => sum + s.questions.length, 0);
 
@@ -120,14 +122,14 @@ export default function QuizLanding() {
     <>
       <PageHero
         title="Practice Quiz"
-        subtitle={`${code} Study Questions · ${quizSections.length} Scenarios · ${questionCount} Questions`}
+        subtitle={`${code} Study Questions · ${quizSections.length} ${kind}s · ${questionCount} Questions`}
       />
 
       <Section sx={{ py: { xs: 4, md: 6 } }}>
         <Grid container spacing={2.5}>
           {quizSections.map((section) => (
             <Grid key={section.id} size={{ xs: 12, sm: 6, md: 4 }}>
-              <SectionCard section={section} getStatus={getStatus} />
+              <SectionCard section={section} kind={kind} getStatus={getStatus} />
             </Grid>
           ))}
         </Grid>

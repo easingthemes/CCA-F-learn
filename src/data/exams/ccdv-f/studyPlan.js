@@ -4,7 +4,7 @@ export const studyPlan = {
     {
       id: 1,
       name: 'Phase 1: Know the exam (Day 1)',
-      description: 'Read the official guide first. It lists 24 skills in 8 domains, and the questions are written from them.',
+      description: 'Read the official guide first. It lists 24 skills in 8 domains, and the questions are written from them. The guide has no task numbers, the ones here are from this app.',
       steps: [
         {
           name: 'Step 1.1: Guide and self-check',
@@ -130,7 +130,7 @@ export const studyPlan = {
             { id: 'dev-exam-system', name: 'Online exam: do the system test, and clear the desk (no phone, notes, second monitor or headphones)' },
             { id: 'dev-exam-reschedule', name: 'Change or cancel in time: 1 hour before an online exam, 48 hours before a test center exam' },
             { id: 'dev-exam-time', name: '70 questions in 120 minutes: about 1 minute 40 seconds each. 10 questions do not count, but you cannot see which' },
-            { id: 'dev-exam-select', name: 'Read how many responses to select. Each question says it' },
+            { id: 'dev-exam-select', name: 'Read how many responses to select. Each question says it. The questions in this app always have one right answer' },
             { id: 'dev-exam-retake', name: 'If you fail: wait 14, 30, then 90 days, at most 4 tries in 12 months, full fee each time' },
           ],
         },

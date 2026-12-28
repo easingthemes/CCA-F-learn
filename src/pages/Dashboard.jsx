@@ -279,7 +279,7 @@ function DomainReadinessGrid({ getStatus }) {
       {domains.map((d) => {
         const { pct, total, reviewed } = domainCompletion(d, getStatus);
         return (
-          <Grid key={d.id} size={{ xs: 6, sm: 4, md: 2.4 }}>
+          <Grid key={d.id} size={{ xs: 6, sm: 4, md: domains.length > 5 ? 3 : 2.4 }}>
             <Card
               sx={{
                 height: '100%',
@@ -308,7 +308,7 @@ function DomainReadinessGrid({ getStatus }) {
                       minHeight: 28,
                     }}
                   >
-                    {d.name.split(' ').slice(0, 3).join(' ')}
+                    {d.name}
                   </Typography>
                   <ProgressBar value={pct} color={d.color} sx={{ mb: 0.75 }} />
                   <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.65rem' }}>
@@ -384,6 +384,13 @@ function ScenarioGrid({ getStatus }) {
 
 const quickLinks = [
   {
+    show: (exam) => exam.quizSections,
+    to: '/practice-quiz',
+    emoji: '🎯',
+    title: 'Practice Quiz',
+    desc: 'Questions with an explanation for every option',
+  },
+  {
     show: hasMock,
     to: '/mock',
     emoji: '⏱️',
@@ -417,7 +424,7 @@ function QuickLinks() {
   return (
     <Grid container spacing={2}>
       {quickLinks.filter(({ show }) => !show || show(exam)).map((link) => (
-        <Grid key={link.to} size={{ xs: 12, sm: 6, md: 3 }}>
+        <Grid key={link.to} size={{ xs: 12, sm: 6, md: 'grow' }}>
           <Card
             sx={{
               height: '100%',

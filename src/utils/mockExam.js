@@ -72,26 +72,14 @@ function shuffle(list) {
 
 /** Splits `count` by weight, but gives no group more than its size. The rest goes to the other groups. */
 function allocate(groups, count) {
+  const weight = groups.reduce((sum, g) => sum + g.weight, 0);
   const shares = groups.map(() => 0);
-  let left = Math.min(count, groups.reduce((sum, g) => sum + g.size, 0));
-  while (left > 0) {
+  // One question at a time, always to the group that is furthest below its exact share.
+  const missing = (i) => (count * groups[i].weight) / weight - shares[i];
+  for (let n = 0; n < count; n++) {
     const open = groups.map((_, i) => i).filter((i) => shares[i] < groups[i].size);
-    const weight = open.reduce((sum, i) => sum + groups[i].weight, 0);
-    const exact = open.map((i) => ({ i, share: (left * groups[i].weight) / weight }));
-    const before = left;
-    for (const { i, share } of exact) {
-      const extra = Math.min(Math.floor(share), groups[i].size - shares[i]);
-      shares[i] += extra;
-      left -= extra;
-    }
-    // Only fractions are left: one each, the largest fraction first.
-    if (left === before) {
-      exact.sort((a, b) => b.share - a.share);
-      for (const { i } of exact.slice(0, left)) {
-        shares[i] += 1;
-        left -= 1;
-      }
-    }
+    if (open.length === 0) break;
+    shares[open.reduce((best, i) => (missing(i) > missing(best) ? i : best))] += 1;
   }
   return shares;
 }
