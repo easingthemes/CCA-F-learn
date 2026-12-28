@@ -4,9 +4,9 @@ export const studyPlan = {
   strategy: 'Theory -> Hands-on -> Scenarios -> Practice Questions',
   advantage: "You've already built production systems covering all 5 domains",
   decisionFramework: [
-    { need: 'Guaranteed compliance', solution: 'Hooks/application-layer intercepts (NOT prompts)' },
-    { need: 'Structured output', solution: 'tool_use + JSON schema (NOT text parsing)' },
-    { need: 'Execution ordering', solution: 'tool_choice forced selection (NOT prompt instructions)' },
+    { need: 'Guaranteed compliance', solution: 'Hooks, permission rules or application-layer intercepts (NOT prompts)' },
+    { need: 'Structured output', solution: 'tool_use + JSON schema (NOT text parsing); in practice add strict: true or use structured outputs' },
+    { need: 'Execution ordering', solution: 'tool_choice forced selection (NOT prompt instructions); the newest models reject it, so gate the order in code' },
     { need: 'Independent review', solution: 'Separate Claude instance (NOT self-review)' },
     { need: 'Consistency', solution: 'Few-shot examples (NOT detailed prose instructions)' },
     { need: 'Cost optimization', solution: 'Batch API for async (NOT real-time for everything)' },
@@ -40,9 +40,9 @@ export const studyPlan = {
           name: 'Step 1.1 — Complete Anthropic Academy Courses',
           items: [
             { id: 'course-claude-101', name: 'Course 1: Claude 101 — Core features, everyday usage', status: 'completed', link: 'https://anthropic.skilljar.com/claude-101' },
-            { id: 'course-claude-api', name: 'Course 2: Building with the Claude API — API setup, tool use, RAG, streaming, caching', status: 'in_progress', priority: 'priority', link: 'https://anthropic.skilljar.com/claude-with-the-anthropic-api', watchFor: 'You know tool use, structured output, multi-model via Vercel AI SDK. Watch for: formal API patterns (prompt caching API, extended thinking mode, RAG) that may differ from SDK abstractions.' },
+            { id: 'course-claude-api', name: 'Course 2: Building with the Claude API — API setup, tool use, RAG, streaming, caching', status: 'in_progress', priority: 'priority', link: 'https://anthropic.skilljar.com/claude-with-the-anthropic-api', watchFor: 'You know tool use, structured output, multi-model via Vercel AI SDK. Watch for: formal API patterns (thinking, RAG) that may differ from SDK abstractions. Prompt caching details and streaming are out of scope for the exam.' },
             { id: 'course-mcp-intro', name: 'Course 3: Introduction to MCP — Architecture, transports, tools/resources/prompts primitives', status: 'completed', link: 'https://anthropic.skilljar.com/introduction-to-model-context-protocol', watchFor: 'Key exam distinction: Tools = model-controlled (Claude decides when to call), Resources = application-controlled (app decides what to expose), Prompts = user-controlled (user selects a pre-built workflow).' },
-            { id: 'course-mcp-advanced', name: 'Course 4: MCP Advanced Topics — Sampling, roots, transport mechanisms, scaling', status: 'in_progress', priority: 'priority', link: 'https://anthropic.skilljar.com/model-context-protocol-advanced-topics', watchFor: 'You implemented stdio and HTTP transports + session management in MoltBook. Watch for: Sampling (server-initiated LLM calls), Roots (file access permissions), and formal transport selection criteria.' },
+            { id: 'course-mcp-advanced', name: 'Course 4: MCP Advanced Topics — Sampling, roots, transport mechanisms, scaling', status: 'in_progress', priority: 'priority', link: 'https://anthropic.skilljar.com/model-context-protocol-advanced-topics', watchFor: 'You implemented stdio and HTTP transports + session management in MoltBook. Watch for: formal transport selection criteria. Sampling and Roots are not in the exam guide and are deprecated since MCP spec 2026-07-28, so only know what they are.' },
             { id: 'course-claude-code', name: 'Course 5: Claude Code in Action — Tool use, context management, custom automation, GitHub', status: 'completed', link: 'https://anthropic.skilljar.com/claude-code-in-action' },
             { id: 'course-agent-skills', name: 'Course 6: Introduction to Agent Skills — SKILL.md, frontmatter, distribution, troubleshooting', status: 'in_progress', link: 'https://anthropic.skilljar.com/introduction-to-agent-skills' },
           ],
@@ -54,7 +54,7 @@ export const studyPlan = {
             { id: 'playbook-p2', name: 'p2 — Resilient Schemas: "other" + detail catch-all', status: 'pending', priority: 'review', link: '/cheatsheets/patterns' },
             { id: 'playbook-p3', name: 'p3 — Schema Redundancy: calculated_total vs stated_total', status: 'pending', priority: 'review', link: '/cheatsheets/patterns' },
             { id: 'playbook-p4', name: 'p4 — Limits of Retry: effective for format errors, ineffective for missing info', status: 'pending', priority: 'review', link: '/cheatsheets/patterns' },
-            { id: 'playbook-p5', name: 'p5 — Calibrating Human-in-the-Loop: 90% confidence threshold', status: 'pending', priority: 'review', link: '/domains/d5' },
+            { id: 'playbook-p5', name: 'p5 — Calibrating Human-in-the-Loop: confidence threshold (90% is an example)', status: 'pending', priority: 'review', link: '/domains/d5' },
             { id: 'playbook-p6', name: 'p6 — Zero-Tolerance Compliance: 3% prompt failure rate, use app-layer intercepts', status: 'pending', priority: 'review', link: '/domains/d1' },
             { id: 'playbook-p7', name: 'p7 — Graceful Tool Failure: isError: true sequence diagram', status: 'pending', priority: 'review', link: '/domains/d2' },
             { id: 'playbook-p8', name: 'p8 — Forcing Execution Order: tool_choice API code example', status: 'pending', priority: 'review', link: '/domains/d2' },
@@ -65,7 +65,7 @@ export const studyPlan = {
         {
           name: 'Step 1.3 — Read the Exam Guide Task Statements',
           items: [
-            { id: 'guide-read', name: 'Read Exam Guide PDF pages 4-17', status: 'pending' },
+            { id: 'guide-read', name: 'Read Exam Guide v1.2 PDF pages 3-24 and the appendix (in-scope and out-of-scope topics)', status: 'pending' },
             { id: 'guide-map-tasks', name: 'Map each task statement to Academy courses and Playbook pages', status: 'pending' },
           ],
         },
@@ -82,8 +82,8 @@ export const studyPlan = {
           items: [
             { id: 'd1-agentic-loop', name: 'Agentic loop lifecycle (stop_reason handling)', status: 'pending', priority: 'priority', link: '/domains/d1' },
             { id: 'd1-coordinator-subagent', name: 'Coordinator-subagent patterns (hub-and-spoke)', status: 'pending', priority: 'priority', link: '/domains/d1' },
-            { id: 'd1-subagent-context', name: 'Subagent spawning & context (Task tool, AgentDefinition)', status: 'pending', link: '/domains/d1' },
-            { id: 'd1-enforcement-hooks', name: 'Workflow enforcement & hooks (PostToolUse, prerequisite gates)', status: 'pending', priority: 'priority', link: '/domains/d1' },
+            { id: 'd1-subagent-context', name: 'Subagent spawning & context (Task tool, now called Agent; AgentDefinition)', status: 'pending', link: '/domains/d1' },
+            { id: 'd1-enforcement-hooks', name: 'Workflow enforcement & hooks (PreToolUse, PostToolUse, prerequisite gates)', status: 'pending', priority: 'priority', link: '/domains/d1' },
             { id: 'd1-task-decomposition', name: 'Task decomposition (prompt chaining vs adaptive)', status: 'pending', link: '/domains/d1' },
             { id: 'd1-sessions', name: 'Session management (--resume, fork_session)', status: 'pending', link: '/domains/d1' },
           ],
@@ -92,11 +92,13 @@ export const studyPlan = {
           name: 'Step 2.2 — Domain 3: Claude Code Configuration & Workflows (20%)',
           items: [
             { id: 'd3-claude-md', name: 'CLAUDE.md hierarchy (user/project/directory, @import)', status: 'pending', link: '/domains/d3' },
+            { id: 'd3-enforced-config', name: 'New in v1.2: CLAUDE.md vs permission rules vs hooks', status: 'pending', link: '/domains/d3#task-3.1' },
             { id: 'd3-commands-skills', name: 'Custom commands & skills (frontmatter, context: fork)', status: 'pending', link: '/domains/d3' },
             { id: 'd3-path-rules', name: 'Path-specific rules (.claude/rules/ with paths frontmatter)', status: 'pending', link: '/domains/d3' },
             { id: 'd3-plan-mode', name: 'Plan mode vs direct execution decisions', status: 'pending', link: '/domains/d3' },
             { id: 'd3-iterative-refinement', name: 'Iterative refinement (test-driven, interview pattern)', status: 'pending', link: '/domains/d3' },
             { id: 'd3-ci-cd', name: 'CI/CD integration (-p flag, --output-format json)', status: 'pending', link: '/domains/d3' },
+            { id: 'd3-ci-limits', name: 'New in v1.2: run limits, system prompt flags, REVIEW.md', status: 'pending', link: '/domains/d3#task-3.6' },
           ],
         },
         {
@@ -123,11 +125,12 @@ export const studyPlan = {
         {
           name: 'Step 2.5 — Domain 5: Context Management & Reliability (15%)',
           items: [
-            { id: 'd5-result-pruning', name: 'Tool result pruning (filter verbose API responses)', status: 'pending', link: '/domains/d5' },
-            { id: 'd5-prompt-caching', name: 'Prompt caching (80K+ tokens, stable prefix pattern)', status: 'pending', link: '/domains/d5' },
-            { id: 'd5-long-conversations', name: 'Long conversation strategies (scratchpad, stale result filtering)', status: 'pending', link: '/domains/d5' },
-            { id: 'd5-human-in-the-loop', name: 'Human-in-the-loop (90% confidence threshold, per-field validation)', status: 'pending', link: '/domains/d5' },
-            { id: 'd5-error-escalation', name: 'Error handling & escalation (structured errors, graceful degradation)', status: 'pending', link: '/domains/d5' },
+            { id: 'd5-conversation-context', name: 'Conversation context (case facts, trimming tool results, sliding windows)', status: 'pending', link: '/domains/d5#task-5.1' },
+            { id: 'd5-escalation', name: 'Escalation & ambiguity (when to hand over, when to ask)', status: 'pending', link: '/domains/d5#task-5.2' },
+            { id: 'd5-error-propagation', name: 'Error propagation across agents (structured context, partial results)', status: 'pending', link: '/domains/d5#task-5.3' },
+            { id: 'd5-large-codebase', name: 'Large codebases (scratchpad, subagents, manifests, /compact)', status: 'pending', link: '/domains/d5#task-5.4' },
+            { id: 'd5-human-in-the-loop', name: 'Human review & confidence calibration (labeled data, stratified sampling)', status: 'pending', link: '/domains/d5#task-5.5' },
+            { id: 'd5-provenance', name: 'Provenance & uncertainty (claim-source mappings, conflicts, dates)', status: 'pending', link: '/domains/d5#task-5.6' },
           ],
         },
       ],
@@ -232,6 +235,8 @@ export const keyDocsPerPhase = {
     { title: 'Claude Code Overview', url: 'https://code.claude.com/docs/en/overview' },
     { title: 'Claude Code Configuration', url: 'https://code.claude.com/docs/en/settings' },
     { title: 'Claude Code CLI Reference', url: 'https://code.claude.com/docs/en/cli-reference' },
+    { title: 'Permission Rules', url: 'https://code.claude.com/docs/en/permissions' },
+    { title: 'REVIEW.md', url: 'https://code.claude.com/docs/en/code-review-customize' },
   ],
   '2.3': [
     { title: 'Tool Use Guide', url: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview' },
@@ -244,7 +249,7 @@ export const keyDocsPerPhase = {
     { title: 'Claude Code MCP Integration', url: 'https://code.claude.com/docs/en/mcp' },
   ],
   '2.5': [
-    { title: 'Prompt Caching', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching' },
     { title: 'Context Window Guide', url: 'https://platform.claude.com/docs/en/build-with-claude/context-windows' },
+    { title: 'Context Window in Claude Code', url: 'https://code.claude.com/docs/en/context-window' },
   ],
 };

@@ -1,3 +1,5 @@
+import { examNotes } from './examNotes';
+
 export const scenarios = [
   // ---------------------------------------------------------------------------
   // S1: Customer Support Resolution Agent
@@ -5,6 +7,7 @@ export const scenarios = [
   {
     id: 's1',
     name: 'Customer Support Resolution Agent',
+    examNotes: [examNotes.stopReasons],
     domains: ['d1', 'd2', 'd5'],
     context: 'Building a customer support resolution agent using Claude Agent SDK. Handles high-ambiguity requests (returns, billing disputes, account issues) via MCP tools: get_customer, lookup_order, process_refund, escalate_to_human. Target: 80%+ first-contact resolution while knowing when to escalate.',
     keyConcepts: [
@@ -33,6 +36,15 @@ export const scenarios = [
         ],
       },
       {
+        title: 'Escalation vs Clarification',
+        points: [
+          'Escalate: customer asks for a human, policy is silent, or no progress is possible',
+          'Do not escalate because of an angry tone or a low self-reported confidence score',
+          'Frustrated customer with a simple issue: acknowledge, offer the fix, escalate if they ask again',
+          'Several matching customers: ask for another identifier',
+        ],
+      },
+      {
         title: 'Multi-Step Workflow Enforcement',
         points: [
           'Block process_refund until get_customer has returned verified customer ID',
@@ -46,6 +58,8 @@ export const scenarios = [
       { text: 'Practice structured handoff summary design', checked: false },
       { text: 'Understand context pruning strategies for long support sessions', checked: false },
       { text: 'Know the agentic loop lifecycle (stop_reason handling)', checked: false },
+      { text: 'Several matching customers: ask for another identifier, do not guess', checked: false },
+      { text: 'Case facts block that survives summaries and sliding windows', checked: false },
     ],
   },
 
@@ -55,6 +69,7 @@ export const scenarios = [
   {
     id: 's2',
     name: 'Code Generation with Claude Code',
+    examNotes: [examNotes.memoryCommand, examNotes.allowedTools, examNotes.argumentHint],
     domains: ['d3', 'd5'],
     context: 'Using Claude Code to accelerate software development. Team uses it for code generation, refactoring, debugging, and documentation. Need to integrate into development workflow with custom slash commands, CLAUDE.md configurations, and plan mode vs direct execution decisions.',
     keyConcepts: [
@@ -73,6 +88,14 @@ export const scenarios = [
           '.claude/commands/ (project, shared via VCS) vs ~/.claude/commands/ (personal)',
           'Skills with frontmatter: context: fork, allowed-tools, argument-hint',
           'context: fork isolates verbose output from main session',
+        ],
+      },
+      {
+        title: 'Guidance vs Enforcement (new in v1.2)',
+        points: [
+          'Preference -> CLAUDE.md',
+          'Prohibition -> permission deny rule in settings',
+          'Must run every time -> hook',
         ],
       },
       {
@@ -98,6 +121,7 @@ export const scenarios = [
       { text: 'When to use plan mode vs direct execution (clear decision criteria)', checked: false },
       { text: 'Custom commands vs skills (when to use each)', checked: false },
       { text: 'Iterative refinement techniques (test-driven, interview pattern)', checked: false },
+      { text: 'CLAUDE.md vs permission rules vs hooks (preference, prohibition, must run every time)', checked: false },
     ],
   },
 
@@ -107,6 +131,7 @@ export const scenarios = [
   {
     id: 's3',
     name: 'Multi-Agent Research System',
+    examNotes: [examNotes.agentTool],
     domains: ['d1', 'd2', 'd5'],
     context: 'Building a multi-agent research system using Claude Agent SDK. A coordinator delegates to specialized subagents: web search, document analysis, synthesis, and report generation. System produces comprehensive, cited reports.',
     keyConcepts: [
@@ -145,10 +170,19 @@ export const scenarios = [
         ],
       },
       {
+        title: 'Errors & Provenance',
+        points: [
+          'Failed source: return failure type, attempted query, partial results and alternatives',
+          'Access failure (maybe retry) is not the same as a valid empty result',
+          'Conflicting numbers from good sources: keep both, with source and date',
+          'Final report marks well-supported findings, contested findings and coverage gaps',
+        ],
+      },
+      {
         title: 'Parallelization & Caching',
         points: [
           'Parallel subagents for independent data (e.g., 12 legal precedents)',
-          'Prompt caching on synthesis subagent with 80K+ accumulated findings',
+          'Prompt caching helps when a large prefix repeats (the exam only expects you to know it exists)',
           'Reduces latency from 180s (sequential) to ~30s (parallel)',
         ],
       },
@@ -159,7 +193,9 @@ export const scenarios = [
       { text: 'Goal-oriented vs procedural delegation trade-offs', checked: false },
       { text: 'Shared vector store pattern for multi-agent state', checked: false },
       { text: 'Parallelization strategies and when to apply', checked: false },
-      { text: 'Prompt caching for synthesis operations', checked: false },
+      { text: 'Prompt caching: know that it exists (details are out of scope)', checked: false },
+      { text: 'Error propagation: structured context, local recovery, partial results', checked: false },
+      { text: 'Provenance: claim-source mappings, conflicting values, dates', checked: false },
     ],
   },
 
@@ -169,6 +205,7 @@ export const scenarios = [
   {
     id: 's4',
     name: 'Developer Productivity with Claude',
+    examNotes: [examNotes.searchTools, examNotes.mcpScopes],
     domains: ['d2', 'd3', 'd1'],
     context: 'Building developer productivity tools using Claude Agent SDK. Agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate, and automate repetitive tasks. Uses built-in tools (Read, Write, Bash, Grep, Glob) and integrates with MCP servers.',
     keyConcepts: [
@@ -214,6 +251,7 @@ export const scenarios = [
       { text: 'MCP tool specificity patterns (splitting broad tools)', checked: false },
       { text: 'Scratchpad pattern for extended exploration sessions', checked: false },
       { text: 'Session resumption strategies (when to resume vs start fresh)', checked: false },
+      { text: 'Crash recovery with state manifests, and when to use /compact', checked: false },
     ],
   },
 
@@ -233,6 +271,14 @@ export const scenarios = [
           '--output-format json + --json-schema: machine-parseable structured findings',
           'Session context isolation: generator session should NOT review its own code (biased)',
           'Use independent Claude instance for review',
+        ],
+      },
+      {
+        title: 'Run Limits & Review Instructions (new in v1.2)',
+        points: [
+          '--max-turns and --max-budget-usd: Claude Code stops a runaway run itself',
+          '--append-system-prompt adds to the default prompt; --system-prompt replaces it',
+          'REVIEW.md: what the code review flags and skips; CLAUDE.md: context for every task',
         ],
       },
       {
@@ -275,6 +321,8 @@ export const scenarios = [
       { text: 'Explicit review criteria design (categories, severity levels, examples)', checked: false },
       { text: 'Multi-pass review architecture (per-file + integration pass)', checked: false },
       { text: 'Feedback loop design for reducing false positives', checked: false },
+      { text: 'Run limits (--max-turns, --max-budget-usd) and system prompt flags', checked: false },
+      { text: 'REVIEW.md vs CLAUDE.md for review instructions', checked: false },
     ],
   },
 
@@ -284,6 +332,7 @@ export const scenarios = [
   {
     id: 's6',
     name: 'Structured Data Extraction',
+    examNotes: [examNotes.strictSchema, examNotes.forcedToolChoice],
     domains: ['d4', 'd5'],
     context: 'Building a structured data extraction system using Claude. Extracts information from unstructured documents, validates output with JSON schemas, maintains high accuracy. Must handle edge cases gracefully and integrate with downstream systems.',
     keyConcepts: [
@@ -325,6 +374,15 @@ export const scenarios = [
         ],
       },
       {
+        title: 'Human Review & Calibration',
+        points: [
+          '97% overall accuracy can hide a bad document type or field: measure per segment',
+          'Field-level confidence scores, with thresholds set on a labeled validation set',
+          'Stratified random samples of high-confidence results find new error patterns',
+          'Send low-confidence and contradictory documents to reviewers first',
+        ],
+      },
+      {
         title: 'Batch Processing',
         points: [
           'Batch API: 50% cost savings, 24-hour window, no latency SLA',
@@ -352,6 +410,7 @@ export const scenarios = [
       { text: 'Retry effectiveness: format errors (yes) vs missing info (no)', checked: false },
       { text: 'Batch API constraints and cost optimization', checked: false },
       { text: 'Null handling and hallucination prevention techniques', checked: false },
+      { text: 'Human review: field-level confidence, labeled validation set, stratified sampling', checked: false },
     ],
   },
 ];

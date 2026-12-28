@@ -82,7 +82,7 @@ E = `src/data/examData.js`, Q = `src/data/quizData.js`, at commit `69dcedb`. Com
 | E:75, 1814, 1878 | MCP Sampling and Roots | Deprecated in spec 2026-07-28 |
 | E:1849-1856 | Older model family and context sizes | See the models overview in the docs |
 
-Guide wording for these comes partly from an unofficial copy. Confirm it in the v1.2 PDF.
+Step 4 checked these against the v1.2 PDF and the docs on 2026-12-28. They are now in `src/data/exams/ccar-f/examNotes.js` and the glossary. The guide does not mention MCP Sampling, Roots, `pause_turn` or context sizes.
 
 ### Links
 

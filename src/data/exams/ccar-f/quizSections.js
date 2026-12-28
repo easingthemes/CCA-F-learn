@@ -293,6 +293,9 @@ export const quizSections = [
         correct: 'D',
         explanation:
           'A persistent "case facts" block that lives outside the summarized history ensures critical transactional details remain reliably available in every prompt, regardless of how aggressively earlier turns are compressed. This addresses the root cause: summarization is inherently lossy for precise numerical details and commitments.',
+        studyArea:
+          'Customer Support Resolution Agent — review Conversation Context concepts in the exam study guide.',
+        studyAreaLink: '/domains/d5#task-5.1',
       },
       {
         id: 11,
@@ -318,6 +321,9 @@ export const quizSections = [
         correct: 'D',
         explanation:
           'Asking the customer for a disambiguating identifier is the most reliable resolution because the customer has definitive knowledge of their own identity. A single additional conversational turn is a small cost to eliminate the 18% error rate caused by heuristic-based guessing among multiple matches.',
+        studyArea:
+          'Customer Support Resolution Agent — review Ambiguity Resolution concepts in the exam study guide.',
+        studyAreaLink: '/domains/d5#task-5.2',
       },
       {
         id: 12,
@@ -399,6 +405,9 @@ export const quizSections = [
         correct: 'C',
         explanation:
           'Explicit escalation criteria with few-shot examples directly address the core problem: the agent lacks clear decision boundaries between cases it should handle and cases it should escalate. This is the most proportionate and effective first intervention, requiring no additional infrastructure while teaching the agent precisely where the line is.',
+        studyArea:
+          'Customer Support Resolution Agent — review Escalation Criteria concepts in the exam study guide.',
+        studyAreaLink: '/domains/d5#task-5.2',
       },
       {
         id: 15,
@@ -1042,6 +1051,9 @@ export const quizSections = [
         correct: 'B',
         explanation:
           'Returning a structured error payload — including the failure type, affected queries, partial results, and suggested alternatives — gives the coordinator the full picture needed for intelligent recovery. It can decide whether to wait and retry, use cached metadata, or proceed without it, all based on concrete information rather than guesswork.',
+        studyArea:
+          'Multi-Agent Research System — review Error Propagation concepts in the exam study guide.',
+        studyAreaLink: '/domains/d5#task-5.3',
       },
       {
         id: 8,
@@ -1123,6 +1135,9 @@ export const quizSections = [
         correct: 'C',
         explanation:
           'This approach respects separation of concerns: the document analysis agent finishes its primary job without blocking, preserves both conflicting data points with clear source attribution, and appropriately defers the reconciliation decision to the coordinator, which has the broader research context needed to determine how to handle the disagreement.',
+        studyArea:
+          'Multi-Agent Research System — review Information Provenance concepts in the exam study guide.',
+        studyAreaLink: '/domains/d5#task-5.6',
       },
       {
         id: 11,
@@ -1148,6 +1163,9 @@ export const quizSections = [
         correct: 'D',
         explanation:
           'Prepending an executive summary leverages the primacy effect by placing the most critical findings in the position the model attends to most reliably. Adding clearly labeled section dividers throughout the body helps the model navigate and attend to middle-section content, directly counteracting the "lost in the middle" phenomenon without discarding any information.',
+        studyArea:
+          'Multi-Agent Research System — review Conversation Context concepts in the exam study guide.',
+        studyAreaLink: '/domains/d5#task-5.1',
       },
       {
         id: 12,
@@ -1173,6 +1191,9 @@ export const quizSections = [
         correct: 'B',
         explanation:
           'Producing output with coverage annotations embodies graceful degradation with transparency. The synthesis agent delivers maximum value from the data that is available while clearly communicating which areas have gaps due to inaccessible sources, enabling downstream consumers to make informed judgments about confidence levels and data completeness.',
+        studyArea:
+          'Multi-Agent Research System — review Coverage Annotation concepts in the exam study guide.',
+        studyAreaLink: '/domains/d5#task-5.3',
       },
       {
         id: 13,
@@ -1415,7 +1436,7 @@ export const quizSections = [
         },
         studyArea:
           'Claude Code for Continuous Integration — review Context Provision Methods concepts in the exam study guide.',
-        studyAreaLink: '/domains/d5#task-5.1',
+        studyAreaLink: '/domains/d3#task-3.6',
       },
       {
         id: 8,
@@ -1590,6 +1611,9 @@ export const quizSections = [
         correct: 'A',
         explanation:
           'Including prior findings in context lets Claude intelligently distinguish fixed issues from persisting ones, maintaining full analysis depth while eliminating redundant comments on already-resolved code.',
+        studyArea:
+          'Claude Code for Continuous Integration — review CI Context concepts in the exam study guide.',
+        studyAreaLink: '/domains/d3#task-3.6',
       },
       {
         id: 14,

@@ -81,7 +81,7 @@ export const questions = [
       { letter: 'C', text: 'Put the metadata tool first in the tools array', correct: false },
       { letter: 'D', text: 'Use a lower temperature', correct: false },
     ],
-    explanation: 'Forced tool choice guarantees execution order. Prompt instructions and tool ordering are not deterministic.',
+    explanation: 'Forced tool choice guarantees execution order. Prompt instructions and tool ordering are not deterministic. In practice, the newest models reject forced tool choice with a 400 error; there your code must control the order.',
   },
   {
     id: 'q8',

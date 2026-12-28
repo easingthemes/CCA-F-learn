@@ -14,6 +14,7 @@ import {
   SectionHeading,
   ContentCard,
   ExamLink,
+  ExamNotes,
 } from '../components';
 import { useExam } from '../hooks/useExam';
 import { useProgress } from '../hooks/useProgress';
@@ -94,6 +95,7 @@ export default function ScenarioPage() {
             </Grid>
           ))}
         </Grid>
+        <ExamNotes notes={scenario.examNotes} />
       </Section>
 
       {/* 5. Study Checklist */}

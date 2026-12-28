@@ -98,10 +98,20 @@ function renameKeys(items, names) {
   );
 }
 
+// Domain 5 got the task statements of exam guide v1.2. Only human review (5.4, now 5.5) kept its topic.
+function moveToGuide12(items) {
+  const removed = /^(task:d5:|plan:d5-(result-pruning|prompt-caching|long-conversations|error-escalation)$)/;
+  const next = Object.fromEntries(Object.entries(items).filter(([key]) => !removed.test(key)));
+  if ('task:d5:5.4' in items) next['task:d5:5.5'] = items['task:d5:5.4'];
+  return next;
+}
+
 const MIGRATIONS = {
   'ccar-f': [
     // 0 -> 1: index-based plan keys to item ids, quiz sections to scenario ids
     (items) => renameKeys(items, { ...PLAN_KEYS, ...QUIZ_KEYS }),
+    // 1 -> 2: Domain 5 task statements of guide v1.2
+    moveToGuide12,
   ],
 };
 

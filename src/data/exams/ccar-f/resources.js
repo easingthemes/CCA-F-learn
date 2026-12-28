@@ -9,12 +9,15 @@ export const resources = {
     { title: 'Tool Use', url: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview' },
     { title: 'Prompt Engineering', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview' },
     { title: 'Batch Processing', url: 'https://platform.claude.com/docs/en/build-with-claude/batch-processing' },
-    { title: 'Prompt Caching', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching' },
+    { title: 'Prompt Caching (background only, details are out of scope)', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching' },
     { title: 'Context Windows', url: 'https://platform.claude.com/docs/en/build-with-claude/context-windows' },
     { title: 'Agent SDK', url: 'https://code.claude.com/docs/en/agent-sdk/overview' },
     { title: 'Claude Code', url: 'https://code.claude.com/docs/en/overview' },
     { title: 'Claude Code Configuration', url: 'https://code.claude.com/docs/en/settings' },
     { title: 'Claude Code CLI Reference', url: 'https://code.claude.com/docs/en/cli-reference' },
+    { title: 'Claude Code Permission Rules', url: 'https://code.claude.com/docs/en/permissions' },
+    { title: 'Claude Code Hooks', url: 'https://code.claude.com/docs/en/hooks' },
+    { title: 'Code Review: REVIEW.md', url: 'https://code.claude.com/docs/en/code-review-customize' },
     { title: 'Claude Code MCP Integration', url: 'https://code.claude.com/docs/en/mcp' },
     { title: 'Structured Outputs', url: 'https://platform.claude.com/docs/en/build-with-claude/structured-outputs' },
     { title: 'MCP Specification', url: 'https://modelcontextprotocol.io/specification/latest' },
@@ -36,10 +39,4 @@ export const resources = {
     'Claude with Amazon Bedrock (cloud-specific deployment)',
     "Claude with Google Cloud's Vertex AI (cloud-specific deployment)",
   ],
-};
-
-export const courseWatchFors = {
-  'Course 2': 'KI Project uses callAI() with Vercel AI SDK wrapping Claude API. You know tool use, structured output, multi-model. Watch for: formal API patterns (prompt caching API, extended thinking mode, RAG) that may differ from SDK abstractions you used.',
-  'Course 3': 'Key exam distinction: Tools = model-controlled (Claude decides when to call), Resources = application-controlled (app decides what to expose), Prompts = user-controlled (user selects a pre-built workflow).',
-  'Course 4': 'You implemented both stdio and HTTP transports in your MCP servers, plus session management in MoltBook. Watch for: Sampling (server-initiated LLM calls), Roots (file access permissions), and formal transport selection criteria — these may have concepts beyond what you implemented.',
 };

@@ -15,7 +15,7 @@ export const ccarF = {
   status: 'ready',
   guide: {
     version: '1.2',
-    checked: '2026-12-27',
+    checked: '2026-12-28',
     url: 'https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf',
   },
   facts: {
