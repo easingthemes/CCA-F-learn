@@ -71,23 +71,25 @@ export function useProgress(id) {
     [progress]
   );
 
-  const setStatus = useCallback(
-    (key, value) => {
-      setRecord(examId, updateProgress(examId, (items) => ({ ...items, [key]: value })));
-    },
+  /** For changes of several keys at once. `change` gets the latest stored items and returns the new ones. */
+  const updateItems = useCallback(
+    (change) => setRecord(examId, updateProgress(examId, change)),
     [examId, setRecord]
   );
 
+  const setStatus = useCallback(
+    (key, value) => updateItems((items) => ({ ...items, [key]: value })),
+    [updateItems]
+  );
+
   const toggleChecked = useCallback(
-    (key) => {
-      setRecord(examId, updateProgress(examId, (items) => ({ ...items, [key]: !items[key] })));
-    },
-    [examId, setRecord]
+    (key) => updateItems((items) => ({ ...items, [key]: !items[key] })),
+    [updateItems]
   );
 
   const resetAll = useCallback(() => {
     setRecord(examId, resetProgress(examId));
   }, [examId, setRecord]);
 
-  return { progress, getStatus, setStatus, toggleChecked, resetAll };
+  return { progress, getStatus, setStatus, updateItems, toggleChecked, resetAll };
 }

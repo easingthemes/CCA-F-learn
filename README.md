@@ -48,6 +48,7 @@ Open `http://localhost:5173` in your browser.
 - **Exam vs. Practice notes** — Where the exam guide and the current Claude docs differ, both versions are shown
 - **6 Scenario pages** — Real-world scenario analysis with key concepts and study checklists
 - **Practice Quiz** — 93 practice questions across all 6 scenarios with immediate feedback, score tracking, and an explanation for every option
+- **Mock Exam** — 60 questions from 4 random scenarios in 120 minutes, with flags, results by domain, a drill for weak areas, and a history
 - **Practice Questions** — 8 hand-crafted conceptual questions with domain tags
 - **Cheatsheets** — Patterns vs anti-patterns, key configs & flags, reference matrix, community tips
 - **My Projects** — 3 real-world projects mapped to exam domains with implementation examples
@@ -55,7 +56,7 @@ Open `http://localhost:5173` in your browser.
 ## Key Features
 
 - **Bidirectional cross-references** — Quiz questions link to domain task statements; domain pages link back to relevant quiz questions
-- **Progress tracking** — localStorage-based progress, stored per exam, for study plan, domain reviews, quiz best scores
+- **Progress tracking** — localStorage-based progress, stored per exam, for study plan, domain reviews, quiz best scores, mock exams
 - **Playbook diagrams** — All 10 pages from the Architect's Playbook embedded as clickable images with lightbox zoom
 - **Source links** — Each project section links directly to implementation files on GitHub
 

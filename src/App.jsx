@@ -8,6 +8,7 @@ import { DEFAULT_EXAM_ID } from './data/exams';
 import { useExam } from './hooks/useExam';
 import { ProgressProvider } from './hooks/useProgress';
 import { examPath } from './utils/examPath';
+import { hasMock } from './utils/mockExam';
 import Home from './pages/Home';
 import Dashboard from './pages/Dashboard';
 import DomainPage from './pages/DomainPage';
@@ -18,6 +19,9 @@ import MyProjectDetail from './pages/MyProjectDetail';
 import CheatsheetPage from './pages/CheatsheetPage';
 import QuizLanding from './pages/QuizLanding';
 import QuizQuestion from './pages/QuizQuestion';
+import MockExam from './pages/MockExam';
+import MockResults from './pages/MockResults';
+import MockDrill from './pages/MockDrill';
 import LearningPage from './pages/LearningPage';
 import Glossary from './pages/Glossary';
 
@@ -36,6 +40,10 @@ function ToDashboard() {
 /** Opens the child routes only if the exam has this content, else goes to its dashboard. */
 function RequireContent({ field }) {
   return useExam()[field] ? <Outlet /> : <ToDashboard />;
+}
+
+function RequireMock() {
+  return hasMock(useExam()) ? <Outlet /> : <ToDashboard />;
 }
 
 export default function App() {
@@ -63,6 +71,11 @@ export default function App() {
               <Route element={<RequireContent field="quizSections" />}>
                 <Route path="practice-quiz" element={<QuizLanding />} />
                 <Route path="practice-quiz/:sectionId" element={<QuizQuestion />} />
+              </Route>
+              <Route path="mock" element={<RequireMock />}>
+                <Route index element={<MockExam />} />
+                <Route path="results/:attemptId" element={<MockResults />} />
+                <Route path="drill" element={<MockDrill />} />
               </Route>
               <Route path="cheatsheets/:id" element={<CheatsheetPage />} />
               <Route path="*" element={<ToDashboard />} />

@@ -187,8 +187,8 @@ export const studyPlan = {
         {
           name: 'Step 4.3 — Timed Self-Test',
           items: [
-            { id: 'self-test-simulate', name: 'Simulate exam conditions (no notes, no Claude)', status: 'pending' },
-            { id: 'self-test-timed', name: 'Time yourself', status: 'pending' },
+            { id: 'self-test-simulate', name: 'Simulate exam conditions (no notes, no Claude)', status: 'pending', link: '/mock' },
+            { id: 'self-test-timed', name: 'Time yourself', status: 'pending', link: '/mock' },
             { id: 'self-test-review', name: 'Review wrong answers against domain notes', status: 'pending' },
           ],
         },

@@ -25,6 +25,7 @@ import {
   scenarioCompletion,
   taskCompletion,
 } from '../utils/examProgress';
+import { hasMock } from '../utils/mockExam';
 import ExamOverview from './ExamOverview';
 
 // ─── sub-components ─────────────────────────────────────────────────────────
@@ -383,14 +384,21 @@ function ScenarioGrid({ getStatus }) {
 
 const quickLinks = [
   {
-    field: 'questions',
+    show: hasMock,
+    to: '/mock',
+    emoji: '⏱️',
+    title: 'Mock Exam',
+    desc: 'Timed exam with results by domain',
+  },
+  {
+    show: (exam) => exam.questions,
     to: '/practice',
     emoji: '📝',
     title: 'Practice Questions',
     desc: 'Scenario-based multiple choice drills',
   },
   {
-    field: 'cheatsheets',
+    show: (exam) => exam.cheatsheets,
     to: '/cheatsheets/patterns',
     emoji: '⚡',
     title: 'Cheatsheets',
@@ -408,7 +416,7 @@ function QuickLinks() {
   const exam = useExam();
   return (
     <Grid container spacing={2}>
-      {quickLinks.filter(({ field }) => !field || exam[field]).map((link) => (
+      {quickLinks.filter(({ show }) => !show || show(exam)).map((link) => (
         <Grid key={link.to} size={{ xs: 12, sm: 6, md: 3 }}>
           <Card
             sx={{

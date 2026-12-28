@@ -13,7 +13,7 @@ Merge the previous step first, because new sessions start from `main`.
 | 3 | Routes, nav, home page with all 5 exams | L | 2 | done |
 | 4 | CCAR-F study content to guide v1.2 | L | 3 | done |
 | 5 | CCAR-F quiz: missing scenarios, explanations | L | 4 | done |
-| 6 | Mock exam and per-domain results | M | 5 | todo |
+| 6 | Mock exam and per-domain results | M | 5 | done |
 | 7 | CCDV-F study content, domains 1-4 | L | 3 | todo |
 | 8 | CCDV-F study content, domains 5-8 | L | 7 | todo |
 | 9 | CCDV-F quiz and mock | L | 6, 8 | todo |
@@ -109,11 +109,14 @@ Done when: 6 sections of 15 or more, and a script confirms every question has a 
 
 ## Step 6 - Mock exam (M)
 
-- [ ] `/exams/:examId/mock`: item count and time from `facts`, no feedback until the end, flag and review, survives a refresh.
-- [ ] CCAR-F draws 4 of 6 scenarios. Exams without scenarios draw by domain weight.
-- [ ] Results: percent correct by domain, weak-area drill, history.
-- [ ] Label the 720-style score as an estimate; no official conversion is published.
-- [ ] Mark repeated questions, because reused pools inflate scores.
+- [x] `/exams/:examId/mock`: item count and time from `facts`, no feedback until the end, flag and review, survives a refresh.
+- [x] CCAR-F draws 4 of 6 scenarios. Exams without scenarios draw by domain weight.
+- [x] Results: percent correct by domain, weak-area drill, history.
+- [x] Label the 720-style score as an estimate; no official conversion is published.
+- [x] Mark repeated questions, because reused pools inflate scores.
+
+The logic is in `src/utils/mockExam.js`. The mock turns on by itself when an exam has at least `facts.items` quiz questions.
+For exams without scenarios, `quizSections` can be split in any way: the mock draws by each question's `domain`.
 
 Done when: a full mock can be started, refreshed, finished and reviewed, and the timer ends it at zero.
 
@@ -127,6 +130,7 @@ Read the current official guide first and check its version. The guide has named
 
 ## Later (not part of any step)
 
+- [ ] CCAR-F has 93 quiz questions and a mock uses 60, so a second mock has at least 27 repeats. D1 has only 12 questions for 27% weight. Add new ones, D1 first.
 - [ ] Playbook images: the images are public. Decide on a clearer source credit and a note that the MIT license covers only this repo's own code and content.
 - [ ] `learningsData.js` explains `disable-model-invocation: true` as "coordinator never writes code". It only stops Claude from invoking the skill by itself.
 - [ ] Small layout bugs: glossary is 30 px too wide on mobile, and the fixed side badge sits outside the screen.
