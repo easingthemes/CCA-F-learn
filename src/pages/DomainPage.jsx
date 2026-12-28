@@ -21,7 +21,9 @@ import {
   PageHero,
   Section,
   SectionHeading,
+  CommandBlock,
   ContentCard,
+  DataTable,
   HighlightBox,
   ImageLightbox,
   ExamLink,
@@ -141,6 +143,11 @@ export default function DomainPage() {
                 mb: 2,
               }}
             />
+            {ts.summary && (
+              <Typography variant="body1" sx={{ mb: 3 }}>
+                {ts.summary}
+              </Typography>
+            )}
             <Grid container spacing={3} columns={12}>
               <Grid size={{ xs: 12, md: 6 }}>
                 <ContentCard
@@ -167,6 +174,14 @@ export default function DomainPage() {
                 </ContentCard>
               </Grid>
             </Grid>
+
+            {ts.tables?.map((table) => <DataTable key={table.title} {...table} />)}
+
+            {ts.examples?.map(({ label, code }) => (
+              <Box key={label} sx={{ mt: 3 }}>
+                <CommandBlock label={label} scroll>{code}</CommandBlock>
+              </Box>
+            ))}
 
             {/* Anti-Patterns */}
             {ts.antiPatterns && ts.antiPatterns.length > 0 && (
@@ -264,6 +279,18 @@ export default function DomainPage() {
                       </li>
                     );
                   })}
+                </ul>
+              </HighlightBox>
+            )}
+
+            {ts.docs && (
+              <HighlightBox title="Official Docs">
+                <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
+                  {ts.docs.map(({ title, url }) => (
+                    <li key={url}>
+                      <MuiLink href={url} target="_blank" rel="noopener noreferrer">{title}</MuiLink>
+                    </li>
+                  ))}
                 </ul>
               </HighlightBox>
             )}

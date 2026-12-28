@@ -1,5 +1,6 @@
 import { ccarF } from './ccar-f';
-import { ccarP, ccdvF, ccdvP, ccaoF } from './overviews';
+import { ccdvF } from './ccdv-f';
+import { ccarP, ccdvP, ccaoF } from './overviews';
 
 /** The exam that old URLs without an exam and the My Projects mapping belong to. */
 export const DEFAULT_EXAM_ID = 'ccar-f';

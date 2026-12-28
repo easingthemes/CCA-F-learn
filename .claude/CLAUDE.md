@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Preparation dashboard for the 5 Claude certification exams. React SPA with exam content, quiz, and progress tracking. Only CCAR-F (Claude Certified Architect – Foundations) has study content; the other 4 have an overview page.
+Preparation dashboard for the 5 Claude certification exams. React SPA with exam content, quiz, and progress tracking. Only CCAR-F (Claude Certified Architect – Foundations) is complete. CCDV-F (Developer – Foundations) has study content for domains 1-4 and is still `overview`; the other 3 have only an overview page.
 
 ## CCAR-F Exam Structure
 
@@ -25,7 +25,8 @@ npm run preview          # Preview production build locally
 
 - `src/data/exams/index.js` — Registry of the 5 exams: `exams`, `getExam(id)`, `DEFAULT_EXAM_ID`, and lookup helpers
 - `src/data/exams/ccar-f/` — CCAR-F content: domains, scenarios, study plan, practice questions, quiz sections, cheatsheets, resources, exam notes
-- `src/data/exams/overviews.js` — The 4 exams without study content yet (facts, domains, weights)
+- `src/data/exams/ccdv-f/` — CCDV-F content so far: domains (one file per domain) and exam notes
+- `src/data/exams/overviews.js` — The 3 exams without study content yet (facts, domains, weights)
 - `src/data/shared/` — Content not tied to one exam: glossary, projects, learnings
 - `src/storage/` — localStorage access, progress migrations, export/import
 - `src/utils/` — `examPath` (exam URL prefix), `examProgress` (completion numbers) and `mockExam` (mock exam logic)
@@ -45,6 +46,8 @@ Exam pages get their content from `useExam()`, never from an import of one exam'
 **Links:** use `ExamLink` for exam content. Data and pages keep short paths like `/domains/d3`; `ExamLink` adds the prefix of the current exam (or of its `examId` prop). `/` means the exam's dashboard. Global paths and http links pass through.
 
 **Exam shape:** `id, code, role, level, name, status ('ready' | 'overview'), guide {version, checked, url}, facts {items, scored, minutes, pass, price}, domains`; optional `facts.itemType, facts.scenariosDrawn, scenarios, studyPlan, keyDocsPerPhase, questions, quizSections, cheatsheets, resources`. A `ready` exam needs `studyPlan` and `resources`. The nav and pages hide parts that an exam does not have.
+
+**Task statement:** `id, title, knowledge, skills, antiPatterns`; optional `examNotes, myProjectRefs, summary, tables [{title, columns, rows}], examples [{label, code}], docs [{title, url}]`. An `overview` exam can already have some domains with `taskStatements`; the nav, the home card and `ExamOverview` then show them. CCDV-F task ids are our own, because its guide has named skills without numbers.
 
 **Quiz data** (`quiz/s1.js` to `quiz/s6.js`, collected in `quizSections.js`): one section per scenario with 15 or more questions, 93 in total. Section ids are the scenario ids. Question: `id, topic, domain, task, relatedTasks, text, options, correct, explanation, wrongExplanations` (one for every wrong option). `npm run check:quiz` checks this.
 
@@ -73,7 +76,7 @@ Exam pages get their content from `useExam()`, never from an import of one exam'
 
 Components in `src/components/`, most of them exported from `index.js`. Key patterns:
 - **Page structure:** `PageHero` → `SectionHeading` (full-width band) → `Section` (content wrapper) — repeat for visual rhythm
-- **Content:** `ContentCard` (icon + title + body + tags, supports `horizontal` mode), `HighlightBox` (alert/callout), `CommandBlock` (monospace code display)
+- **Content:** `ContentCard` (icon + title + body + tags, supports `horizontal` mode), `HighlightBox` (alert/callout), `CommandBlock` (monospace code display, `scroll` for longer code), `DataTable` (text table that scrolls on mobile)
 - **Flow:** `FlowSteps` (horizontal step diagram), `PipelineBlock` (command + steps)
 - **Interactive:** `QuestionCard` (quiz with answer reveal, persists to localStorage), `ProgressBar` (labeled LinearProgress)
 
@@ -102,7 +105,7 @@ Each quiz question names its `domain` and `task`, plus optional `relatedTasks`. 
 
 ### Exam vs. Practice Notes
 
-`src/data/exams/ccar-f/examNotes.js` holds the points where the exam guide and current docs differ: `{ topic, exam, today, url }`. Task statements and scenarios list the ones they need in `examNotes: [examNotes.agentTool]`; the configs cheatsheet shows all. The `ExamNotes` component renders them.
+`examNotes.js` in the exam's folder holds the points where the exam guide and current docs differ: `{ topic, exam, today, url }`. Task statements and scenarios list the ones they need in `examNotes: [examNotes.agentTool]`; the configs cheatsheet shows all. The `ExamNotes` component renders them.
 
 ### Playbook Images
 
@@ -110,6 +113,6 @@ Each quiz question names its `domain` and `task`, plus optional `relatedTasks`. 
 
 ## Content Updates
 
-- **Study content:** Edit the file for the topic in `src/data/exams/ccar-f/`
+- **Study content:** Edit the file for the topic in `src/data/exams/<exam id>/`
 - **Quiz questions:** Edit `src/data/exams/ccar-f/quiz/<scenario id>.js` (add new questions at the end), then run `npm run check:quiz`
 - **Projects, learnings, glossary:** Edit the files in `src/data/shared/`
