@@ -12,7 +12,7 @@ Merge the previous step first, because new sessions start from `main`.
 | 2 | Data split, per-exam storage, migration | M | 1 | done |
 | 3 | Routes, nav, home page with all 5 exams | L | 2 | done |
 | 4 | CCAR-F study content to guide v1.2 | L | 3 | done |
-| 5 | CCAR-F quiz: missing scenarios, explanations | L | 4 | todo |
+| 5 | CCAR-F quiz: missing scenarios, explanations | L | 4 | done |
 | 6 | Mock exam and per-domain results | M | 5 | todo |
 | 7 | CCDV-F study content, domains 1-4 | L | 3 | todo |
 | 8 | CCDV-F study content, domains 5-8 | L | 7 | todo |
@@ -95,13 +95,15 @@ Done when: 30 task statements match the guide's numbering, and no link points to
 
 ## Step 5 - CCAR-F quiz (L)
 
-- [ ] New sections: s4 Developer Productivity and s6 Structured Data Extraction, 15 questions each. Bring s3 from 14 to 15.
-- [ ] Questions for the v1.2 topics (3.1, 3.6, 5.1), and for task 5.5, which has none.
-- [ ] `domain` and `task` on every question. Only 24 of 59 have a domain link now.
-- [ ] Explain every wrong option. No question has all of them now.
-- [ ] Sharpen s2 Q3 and Q4 (old section id): similar stems, different best answers.
+- [x] New sections: s4 Developer Productivity and s6 Structured Data Extraction, 15 questions each. Bring s3 from 14 to 15.
+- [x] Questions for the v1.2 topics (3.1, 3.6, 5.1), and for task 5.5, which has none.
+- [x] `domain` and `task` on every question. Only 24 of 59 have a domain link now.
+- [x] Explain every wrong option. No question has all of them now.
+- [x] Sharpen s2 Q3 and Q4 (old section id): similar stems, different best answers.
 
 If it is too much for one session, do the new sections first and the explanations in a second one.
+
+`npm run check:quiz` is the script. Task pages list their questions from `task` and `relatedTasks`; the old `quizRefs` and `studyAreaLink` fields are gone.
 
 Done when: 6 sections of 15 or more, and a script confirms every question has a domain, a task and all explanations.
 
@@ -130,3 +132,5 @@ Read the current official guide first and check its version. The guide has named
 - [ ] Small layout bugs: glossary is 30 px too wide on mobile, and the fixed side badge sits outside the screen.
 - [ ] Community Tips cheatsheet and the two Production Blueprint cards show only titles: `CheatsheetPage` passes `body`, but `ContentCard` renders `children`.
 - [ ] Domain pages link to `/my-projects/moltbook`, but this project is no longer in `projects.js`.
+- [ ] Several older quiz questions are close to the sample questions in the exam guide (same setup and options, other words): s1 Q2, Q12, Q14; s2 Q2, Q12; s3 Q3, Q7, Q14; s5 Q8, Q14, Q15. Write new ones to keep the "independently authored" rule.
+- [ ] In the older quiz sections the correct option is the longest one in about two of three questions, and the letters are uneven (s1: 8 x C, s5: 9 x A). Shorten options or mix the order.

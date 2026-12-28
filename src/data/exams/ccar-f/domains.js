@@ -61,11 +61,6 @@ export const domains = [
           'DX Plugins: dx-req-all, dx-step-all, dx-bug-all coordinator skills',
           'KI-Bundestag: Haiku (daily ops) + Sonnet (synthesis) + Grok (alternative) model tiering',
         ],
-        quizRefs: [
-          { section: 's1', question: 4, label: 'S1:Q4 — Complex request decomposition and parallel investigation' },
-          { section: 's3', question: 2, label: 'S3:Q2 — Reducing synthesis agent token input from 155K to 50K' },
-          { section: 's3', question: 8, label: 'S3:Q8 — Coordinator delegation to specialized subagents' },
-        ],
       },
       {
         id: '1.3',
@@ -117,9 +112,6 @@ export const domains = [
           'DX Plugins: PreToolUse hook blocks commits on main/master, enforces feature/* naming',
           'DX Plugins: Stop hook blocks exit if plan steps abandoned or secrets detected',
         ],
-        quizRefs: [
-          { section: 's1', question: 15, label: 'S1:Q15 — When to escalate: policy gaps vs available data' },
-        ],
       },
       {
         id: '1.5',
@@ -140,9 +132,6 @@ export const domains = [
           'DX Plugins: 8 hooks across 4 types — SessionStart, PreToolUse, PostToolUse, Stop — with three profiles (minimal/standard/strict)',
           'DX Plugins: PostToolUse validates plugin.json edits, prevents corruption',
           'KI-Bundestag: provider circuit breaker with TTL (hooks-equivalent for rate limits)',
-        ],
-        quizRefs: [
-          { section: 's1', question: 9, label: 'S1:Q9 — PostToolUse hook for data format normalization' },
         ],
       },
       {
@@ -233,12 +222,6 @@ export const domains = [
           'AEM MCP: 51 tools across 10 categories with tool annotations (group, readOnly, complexity) for intelligent agent selection',
           'AEM MCP: 4 MCP resources for upfront catalog discovery (components, sites, templates, workflow models) — resources vs tools distinction',
         ],
-        quizRefs: [
-          { section: 's1', question: 1, label: 'S1:Q1 — get_customer vs lookup_order tool selection' },
-          { section: 's1', question: 6, label: 'S1:Q6 — Keyword steering in system prompts' },
-          { section: 's1', question: 8, label: 'S1:Q8 — Few-shot for ambiguous tool selection' },
-          { section: 's1', question: 12, label: 'S1:Q12 — Expanding minimal tool descriptions' },
-        ],
       },
       {
         id: '2.2',
@@ -267,12 +250,6 @@ export const domains = [
           'AEM MCP: isError: true in MCP response (correct pattern), never throws to crash agent',
           'MoltBook MCP: layered error handling (MCP level, tool level, API level)',
         ],
-        quizRefs: [
-          { section: 's3', question: 1, label: 'S3:Q1 — Local error recovery vs coordinator escalation' },
-          { section: 's3', question: 4, label: 'S3:Q4 — Error propagation with partial results' },
-          { section: 's3', question: 5, label: 'S3:Q5 — Timeout and failure metadata in error responses' },
-          { section: 's3', question: 7, label: 'S3:Q7 — Distinguishing temporary failures from capability limits' },
-        ],
       },
       {
         id: '2.3',
@@ -297,9 +274,6 @@ export const domains = [
         myProjectRefs: [
           'DX Plugins: executor agent gets only Read, Write, Edit, Bash, Glob, Grep (NO MCP, NO Task)',
           'DX Plugins: code reviewer (Opus) gets full tool access, file resolver (Haiku) gets minimal tools',
-        ],
-        quizRefs: [
-          { section: 's3', question: 3, label: 'S3:Q3 — Constraining agent tool access to prevent scope creep' },
         ],
       },
       {
@@ -327,9 +301,6 @@ export const domains = [
           'DX Plugins: ${AEM_INSTANCES} env var expansion, secrets in settings.local.json (gitignored)',
           'DX Plugins: full tool prefix naming (mcp__plugin_dx-dev-experience_figma__get_screenshot)',
           'MoltBook MCP: per-session API keys via AsyncLocalStorage, API key resolution chain (header -> env var)',
-        ],
-        quizRefs: [
-          { section: 's2', question: 4, label: 'S2:Q4 — MCP server with env var expansion for team credentials' },
         ],
       },
       {
@@ -420,12 +391,6 @@ export const domains = [
           'DX Plugins: 76 skills with YAML frontmatter (context: fork, allowed-tools, argument-hint) running across 10 AI platforms',
           'DX Plugins: three-layer override system (rules > config.yaml > plugin defaults), DOT digraph flow control for branching skills',
         ],
-        quizRefs: [
-          { section: 's2', question: 8, label: 'S2:Q8 — Personal vs project-scoped custom skills' },
-          { section: 's2', question: 11, label: 'S2:Q11 — On-demand skill vs always-loaded CLAUDE.md' },
-          { section: 's2', question: 12, label: 'S2:Q12 — Project-scoped .claude/commands/ directory' },
-          { section: 's2', question: 14, label: 'S2:Q14 — argument-hint, context: fork, allowed-tools frontmatter' },
-        ],
       },
       {
         id: '3.3',
@@ -496,9 +461,6 @@ export const domains = [
         ],
         antiPatterns: [],
         myProjectRefs: [],
-        quizRefs: [
-          { section: 's2', question: 5, label: 'S2:Q5 — Concrete input-output examples for iterative refinement' },
-        ],
       },
       {
         id: '3.6',
@@ -530,13 +492,6 @@ export const domains = [
         ],
         myProjectRefs: [
           'DX Plugins: dx-automation plugin (11 skills) runs Claude Code agents as ADO pipelines — fully autonomous 24/7 PR review, bug fixing, QA',
-        ],
-        quizRefs: [
-          { section: 's5', question: 6, label: 'S5:Q6 — --output-format json + --json-schema for CI' },
-          { section: 's5', question: 7, label: 'S5:Q7 — Existing tests in context to prevent duplicates' },
-          { section: 's5', question: 8, label: 'S5:Q8 — -p flag for non-interactive pipeline mode' },
-          { section: 's5', question: 13, label: 'S5:Q13 — Prior findings in context to avoid repeated comments' },
-          { section: 's5', question: 15, label: 'S5:Q15 — Multi-pass review: per-file + cross-file integration' },
         ],
       },
     ],
@@ -599,13 +554,6 @@ export const domains = [
         ],
         myProjectRefs: [
           'KI-Bundestag: system prompt with 20 numbered rules, impact constraint values, action type schemas with example values',
-        ],
-        quizRefs: [
-          { section: 's5', question: 2, label: 'S5:Q2 — Explicit criteria vs vague "check comments"' },
-          { section: 's5', question: 9, label: 'S5:Q9 — Few-shot examples for consistent actionable feedback' },
-          { section: 's5', question: 11, label: 'S5:Q11 — Inline reasoning to reduce investigation time' },
-          { section: 's5', question: 12, label: 'S5:Q12 — Severity calibration with concrete code examples' },
-          { section: 's1', question: 14, label: 'S1:Q14 — Escalation criteria with few-shot examples' },
         ],
       },
       {
@@ -684,12 +632,6 @@ export const domains = [
           'Real-time API for async/batch needs',
         ],
         myProjectRefs: [],
-        quizRefs: [
-          { section: 's5', question: 1, label: 'S5:Q1 — Batch vs sync API matching for CI tasks' },
-          { section: 's5', question: 4, label: 'S5:Q4 — Batch API cannot support iterative tool calling' },
-          { section: 's5', question: 5, label: 'S5:Q5 — Deep analysis ideal for batch processing' },
-          { section: 's5', question: 14, label: 'S5:Q14 — Pre-merge real-time vs overnight batch' },
-        ],
       },
       {
         id: '4.6',
@@ -712,10 +654,6 @@ export const domains = [
           'Self-review in same session',
         ],
         myProjectRefs: [],
-        quizRefs: [
-          { section: 's5', question: 10, label: 'S5:Q10 — Independent instance eliminates confirmation bias' },
-          { section: 's1', question: 13, label: 'S1:Q13 — Self-critique step for response completeness' },
-        ],
       },
     ],
     playbookRefs: [
@@ -765,11 +703,6 @@ export const domains = [
           'KI-Bundestag: era summaries plus case facts from the database, so exact values are never compressed',
           'AEM MCP: verbosity parameter (summary/standard/full) reduces token consumption',
         ],
-        quizRefs: [
-          { section: 's1', question: 10, label: 'S1:Q10 — Case facts that survive progressive summarization' },
-          { section: 's3', question: 2, label: 'S3:Q2 — Structured upstream output for a smaller synthesis input' },
-          { section: 's3', question: 11, label: 'S3:Q11 — Lost-in-the-middle: key findings summary placement' },
-        ],
       },
       {
         id: '5.2',
@@ -795,11 +728,6 @@ export const domains = [
           'Choosing the "most likely" customer record with a heuristic',
         ],
         myProjectRefs: [],
-        quizRefs: [
-          { section: 's1', question: 11, label: 'S1:Q11 — Several matching customers: ask for an identifier' },
-          { section: 's1', question: 14, label: 'S1:Q14 — Escalation criteria with few-shot examples' },
-          { section: 's1', question: 15, label: 'S1:Q15 — When to escalate: policy gaps vs available data' },
-        ],
       },
       {
         id: '5.3',
@@ -826,13 +754,6 @@ export const domains = [
           'AEM MCP: consistent response shape with structured errors (code, message, recoverable)',
           'KI-Bundestag: provider circuit breaker (per-provider rate limit tracking with TTL, graceful pause not crash)',
         ],
-        quizRefs: [
-          { section: 's3', question: 1, label: 'S3:Q1 — Local error recovery vs coordinator escalation' },
-          { section: 's3', question: 4, label: 'S3:Q4 — Access failures vs valid empty results' },
-          { section: 's3', question: 5, label: 'S3:Q5 — Failure details for a coordinator decision' },
-          { section: 's3', question: 7, label: 'S3:Q7 — Structured error payload with partial results' },
-          { section: 's3', question: 12, label: 'S3:Q12 — Coverage annotations for missing sources' },
-        ],
       },
       {
         id: '5.4',
@@ -858,9 +779,6 @@ export const domains = [
         ],
         myProjectRefs: [
           'DX Plugins: .ai/specs/<id>-<slug>/ files with fixed names, so each skill finds the output of the previous one',
-        ],
-        quizRefs: [
-          { section: 's2', question: 15, label: 'S2:Q15 — Explore subagent for verbose discovery' },
         ],
       },
       {
@@ -910,9 +828,6 @@ export const domains = [
           'Forcing all content into one format',
         ],
         myProjectRefs: [],
-        quizRefs: [
-          { section: 's3', question: 10, label: 'S3:Q10 — Conflicting projections from credible sources' },
-        ],
       },
     ],
     playbookRefs: [

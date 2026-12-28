@@ -9,7 +9,7 @@ import Accordion from '@mui/material/Accordion';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { ExamLink } from '../components';
+import { ExamLink, QuizExplanation } from '../components';
 import { findById } from '../data/exams';
 import { useExam } from '../hooks/useExam';
 import { useProgress } from '../hooks/useProgress';
@@ -69,7 +69,8 @@ export default function QuizQuestion() {
       const totalCount = questions.length;
       const timeStr = `${String(Math.floor(elapsed / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`;
       const existing = getStatus(`quiz:${sectionId}:best`, null);
-      if (!existing || correctCount > existing.score) {
+      // Compare the share, because a section can get new questions after the best score was saved.
+      if (!existing || correctCount / totalCount > existing.score / existing.total) {
         setStatus(`quiz:${sectionId}:best`, { score: correctCount, total: totalCount, time: timeStr });
       }
       setPhase('results');
@@ -213,12 +214,6 @@ export default function QuizQuestion() {
           {section.questions.map((q, idx) => {
             const answer = answers[idx];
             const isCorrect = answer?.isCorrect;
-            const selectedOption = q.options.find(
-              (o) => o.letter === answer?.selected
-            );
-            const correctOption = q.options.find(
-              (o) => o.letter === q.correct
-            );
             const truncated =
               q.text.length > 80 ? q.text.slice(0, 80) + '...' : q.text;
 
@@ -234,7 +229,7 @@ export default function QuizQuestion() {
               >
                 <AccordionSummary
                   expandIcon={<ExpandMoreIcon />}
-                  sx={{ px: 2 }}
+                  sx={{ px: 2, '& .MuiAccordionSummary-content': { minWidth: 0 } }}
                 >
                   <Box
                     sx={{
@@ -257,6 +252,7 @@ export default function QuizQuestion() {
                     <Typography
                       sx={{
                         flex: 1,
+                        minWidth: 0,
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         whiteSpace: 'nowrap',
@@ -280,49 +276,8 @@ export default function QuizQuestion() {
                   </Box>
                 </AccordionSummary>
                 <AccordionDetails sx={{ px: 2, pb: 2 }}>
-                  {!isCorrect && selectedOption && (
-                    <Box sx={{ mb: 2 }}>
-                      <Typography sx={{ fontWeight: 700, mb: 0.5 }}>
-                        Your answer ({answer.selected}): {selectedOption.text}
-                      </Typography>
-                      {q.wrongExplanations &&
-                        q.wrongExplanations[answer.selected] && (
-                          <Typography
-                            variant="body2"
-                            sx={{ color: 'text.secondary' }}
-                          >
-                            {q.wrongExplanations[answer.selected]}
-                          </Typography>
-                        )}
-                    </Box>
-                  )}
-                  <Box sx={{ mb: 1 }}>
-                    <Typography sx={{ fontWeight: 700, mb: 0.5 }}>
-                      Correct answer ({q.correct}): {correctOption?.text}
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      sx={{ color: 'text.secondary' }}
-                    >
-                      {q.explanation}
-                    </Typography>
-                  </Box>
-                  {q.studyArea && (
-                    <Typography
-                      {...(q.studyAreaLink
-                        ? { component: ExamLink, to: q.studyAreaLink }
-                        : {})}
-                      sx={{
-                        mt: 1,
-                        fontStyle: 'italic',
-                        fontSize: '0.8rem',
-                        color: q.studyAreaLink ? 'primary.main' : 'text.secondary',
-                        textDecoration: q.studyAreaLink ? 'underline' : 'none',
-                      }}
-                    >
-                      Study Area: {q.studyArea}
-                    </Typography>
-                  )}
+                  <Typography sx={{ mb: 2, whiteSpace: 'pre-line' }}>{q.text}</Typography>
+                  <QuizExplanation question={q} selected={answer?.selected} showOptions />
                 </AccordionDetails>
               </Accordion>
             );
@@ -499,42 +454,7 @@ export default function QuizQuestion() {
               </Typography>
             )}
 
-            {selected !== question.correct && (
-              <>
-                <Typography sx={{ mb: 1 }}>
-                  <strong>The correct answer is {question.correct}:</strong>{' '}
-                  {question.explanation}
-                </Typography>
-                {question.wrongExplanations &&
-                  question.wrongExplanations[selected] && (
-                    <Typography sx={{ mt: 1 }}>
-                      <strong>Your answer:</strong>{' '}
-                      {question.wrongExplanations[selected]}
-                    </Typography>
-                  )}
-              </>
-            )}
-
-            {selected === question.correct && (
-              <Typography>{question.explanation}</Typography>
-            )}
-
-            {question.studyArea && (
-              <Typography
-                {...(question.studyAreaLink
-                  ? { component: ExamLink, to: question.studyAreaLink }
-                  : {})}
-                sx={{
-                  mt: 2,
-                  fontStyle: 'italic',
-                  fontSize: '0.875rem',
-                  color: question.studyAreaLink ? 'primary.main' : 'text.secondary',
-                  textDecoration: question.studyAreaLink ? 'underline' : 'none',
-                }}
-              >
-                Study Area: {question.studyArea}
-              </Typography>
-            )}
+            <QuizExplanation question={question} selected={selected} />
           </Box>
         )}
       </Box>

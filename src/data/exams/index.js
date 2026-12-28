@@ -19,6 +19,19 @@ export function getStudyDomains(exam) {
   return exam.domains.filter((d) => d.taskStatements);
 }
 
+export function getTask(exam, taskId) {
+  return findById(getStudyDomains(exam).flatMap((d) => d.taskStatements), taskId);
+}
+
+/** Quiz questions that test a task, directly or as a related task: [{ section, question }]. */
+export function getTaskQuestions(exam, taskId) {
+  return (exam.quizSections ?? []).flatMap((section) =>
+    section.questions
+      .filter((q) => q.task === taskId || q.relatedTasks?.includes(taskId))
+      .map((question) => ({ section, question }))
+  );
+}
+
 const CHEATSHEETS = [
   { id: 'patterns', field: 'patterns', label: 'Patterns vs Anti-Patterns' },
   { id: 'configs', field: 'configs', label: 'Key Configs & Flags' },

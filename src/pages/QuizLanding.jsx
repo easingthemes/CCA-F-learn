@@ -126,7 +126,7 @@ export default function QuizLanding() {
       <Section sx={{ py: { xs: 4, md: 6 } }}>
         <Grid container spacing={2.5}>
           {quizSections.map((section) => (
-            <Grid key={section.id} size={{ xs: 12, sm: 6 }}>
+            <Grid key={section.id} size={{ xs: 12, sm: 6, md: 4 }}>
               <SectionCard section={section} getStatus={getStatus} />
             </Grid>
           ))}

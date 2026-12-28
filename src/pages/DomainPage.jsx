@@ -16,7 +16,7 @@ import Paper from '@mui/material/Paper';
 
 import Chip from '@mui/material/Chip';
 
-import { findById, getStudyDomains } from '../data/exams';
+import { findById, getStudyDomains, getTaskQuestions } from '../data/exams';
 import {
   PageHero,
   Section,
@@ -51,7 +51,8 @@ function extractProjectKey(ref) {
 
 export default function DomainPage() {
   const { id } = useParams();
-  const domain = findById(getStudyDomains(useExam()), id);
+  const exam = useExam();
+  const domain = findById(getStudyDomains(exam), id);
   const { getStatus, setStatus } = useProgress();
   const { hash } = useLocation();
 
@@ -86,6 +87,10 @@ export default function DomainPage() {
       allProjectRefs.map(extractProjectKey).filter(Boolean)
     ),
   ];
+
+  const taskQuestions = Object.fromEntries(
+    domain.taskStatements.map((ts) => [ts.id, getTaskQuestions(exam, ts.id)])
+  );
 
   return (
     <>
@@ -264,13 +269,13 @@ export default function DomainPage() {
             )}
 
             {/* Tested In Quiz */}
-            {ts.quizRefs && ts.quizRefs.length > 0 && (
+            {taskQuestions[ts.id].length > 0 && (
               <HighlightBox severity="success" title="Tested In Quiz">
                 <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
-                  {ts.quizRefs.map((ref, i) => (
-                    <li key={i}>
-                      <MuiLink component={ExamLink} to={`/practice-quiz/${ref.section}`}>
-                        {ref.label}
+                  {taskQuestions[ts.id].map(({ section, question }) => (
+                    <li key={`${section.id}-${question.id}`}>
+                      <MuiLink component={ExamLink} to={`/practice-quiz/${section.id}`}>
+                        {section.id.toUpperCase()}:Q{question.id} — {question.topic}
                       </MuiLink>
                     </li>
                   ))}

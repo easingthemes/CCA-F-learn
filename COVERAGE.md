@@ -126,16 +126,16 @@
 
 | Task | Topic | Project evidence | Quiz questions |
 |------|-------|------------------|----------------|
-| 5.1 | Conversation context | KI-Bundestag era summaries + case facts, AEM MCP verbosity levels | S1:Q10, S3:Q2, S3:Q11 |
+| 5.1 | Conversation context | KI-Bundestag era summaries + case facts, AEM MCP verbosity levels | S1:Q10, S3:Q2, S3:Q11, S3:Q15, S4:Q7 |
 | 5.2 | Escalation and ambiguity | - | S1:Q11, S1:Q14, S1:Q15 |
-| 5.3 | Error propagation across agents | AEM MCP structured errors, KI-Bundestag circuit breaker | S3:Q1, S3:Q4, S3:Q5, S3:Q7, S3:Q12 |
-| 5.4 | Large codebase exploration | DX Plugins spec files between skills | S2:Q15 |
-| 5.5 | Human review and calibration | KI-Bundestag vote overrides (no calibration on labeled data) | - |
-| 5.6 | Provenance and uncertainty | - | S3:Q10 |
+| 5.3 | Error propagation across agents | AEM MCP structured errors, KI-Bundestag circuit breaker | S3:Q5, S3:Q7, S3:Q12 |
+| 5.4 | Large codebase exploration | DX Plugins spec files between skills | S2:Q15, S4:Q13 |
+| 5.5 | Human review and calibration | KI-Bundestag vote overrides (no calibration on labeled data) | S6:Q12, S6:Q13, S6:Q14 |
+| 5.6 | Provenance and uncertainty | - | S3:Q10, S6:Q15 |
 
-Weak spots: 5.2 and 5.6 have no project behind them, and 5.5 has no quiz question yet.
+Weak spots: 5.2 and 5.6 have no project behind them.
 
-New in guide v1.2, and also without quiz questions: permission rules and hooks as enforced configuration (3.1), run limits, system prompt flags and `REVIEW.md` (3.6), sliding windows and tool definition size (5.1).
+New in guide v1.2: permission rules and hooks as enforced configuration (3.1: S4:Q8, S4:Q9), run limits, system prompt flags and `REVIEW.md` (3.6: S5:Q16 to S5:Q18), sliding windows and tool definition size (5.1: S3:Q15, S4:Q7).
 
 Out of scope for the exam: prompt caching details, streaming, embeddings and vector databases, rate limits and pricing.
 
@@ -143,24 +143,30 @@ Out of scope for the exam: prompt caching details, streaming, embeddings and vec
 
 ## Learning Material Assessment
 
-### Quiz Coverage (59 Questions)
+### Quiz Coverage (93 Questions)
 
-| Section | Questions | Primary Domains | Focus |
-|---------|-----------|----------------|-------|
-| S1: Support Agent | 15 | D2, D5 | Tool descriptions, error handling, escalation, human-in-the-loop |
-| S2: Code Generation | 15 | D3 (9/15!) | CLAUDE.md, rules, skills, hooks, plan mode |
-| S3: Multi-Agent Research | 14 | D2, D5 | Tool constraints, error propagation, context pruning, coverage annotations |
-| S5: CI Integration | 15 | D3, D4 | Batch API, structured output, severity calibration, multi-pass review |
+| Section | Questions | Focus |
+|---------|-----------|-------|
+| S1: Support Agent | 15 | Tool descriptions, enforcement, escalation, case facts |
+| S2: Code Generation | 15 | CLAUDE.md, rules, skills, plan mode |
+| S3: Multi-Agent Research | 15 | Decomposition, error propagation, context pruning, coverage notes |
+| S4: Developer Productivity | 15 | Built-in tools, MCP servers, sessions, enforced configuration |
+| S5: CI Integration | 18 | Batch API, review criteria, CLI flags, `REVIEW.md` |
+| S6: Data Extraction | 15 | Schemas, validation and retry, batches, human review |
 
 ### Quiz Questions by Domain
 
-| Domain | S1 | S2 | S3 | S5 | Total |
-|--------|----|----|----|----|-------|
-| D1: Agentic Architecture | 3 | 2 | 3 | 2 | 10 |
-| D2: Tool Design & MCP | 5 | 2 | 4 | 3 | 14 |
-| D3: Claude Code Config | 2 | 9 | 0 | 3 | 14 |
-| D4: Prompt Engineering | 2 | 2 | 2 | 5 | 11 |
-| D5: Context Management | 3 | 0 | 5 | 2 | 10 |
+Each question counts once, for its main task.
+
+| Domain | S1 | S2 | S3 | S4 | S5 | S6 | Total |
+|--------|----|----|----|----|----|----|-------|
+| D1: Agentic Architecture | 5 | 0 | 3 | 4 | 0 | 0 | 12 |
+| D2: Tool Design & MCP | 3 | 1 | 5 | 6 | 0 | 0 | 15 |
+| D3: Claude Code Config | 0 | 13 | 0 | 3 | 7 | 0 | 23 |
+| D4: Prompt Engineering | 3 | 0 | 0 | 0 | 11 | 11 | 25 |
+| D5: Context Management | 4 | 1 | 7 | 2 | 0 | 4 | 18 |
+
+D1 has the highest exam weight (27%) but the fewest questions.
 
 ### Study Materials Included
 
@@ -191,8 +197,8 @@ Out of scope for the exam: prompt caching details, streaming, embeddings and vec
 ### Remaining Study Focus
 
 1. **D4 — Multi-instance review framing**: DX has separate reviewer subagent (dx-step-verify → dx-code-reviewer), which is the right architecture — be ready to articulate *why* self-review fails (retained reasoning context = confirmation bias)
-2. **Practice more scenarios** — 59 questions is decent but tight for a 720/1000 pass score. The exam randomly picks 4 of 6 scenarios, so no topic can be skipped
-3. **Articulate the "why"** — S2 is D3-heavy (9/15 questions) and your DX Plugin project covers it well, but exam tests judgment and trade-offs, not just knowledge of configs
+2. **Practice more scenarios** — 93 questions cover all 6 scenarios and all 30 task statements. The exam randomly picks 4 of 6 scenarios, so no topic can be skipped
+3. **Articulate the "why"** — S2 is D3-heavy (13/15 questions) and your DX Plugin project covers it well, but exam tests judgment and trade-offs, not just knowledge of configs
 4. **Close the Domain 5 gaps** — Escalation (5.2), human review calibration (5.5) and provenance (5.6) have little or no project evidence, so study them from the domain page
 5. **Focus on high-impact patterns** — Prompt failure rate ~3% justifying hooks over prompts, confidence thresholds calibrated on labeled data (not a fixed 90%), lost-in-the-middle effect, token budgeting with priority-based slicing
 
