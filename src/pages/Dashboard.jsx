@@ -527,7 +527,7 @@ function StudyDashboard({ exam }) {
             { title: 'Anthropic Documentation', items: resources.documentation },
             { title: 'Hands-On Cookbooks', items: resources.cookbooks },
             { title: 'Community', items: resources.community },
-          ].map((group) => (
+          ].filter((group) => group.items).map((group) => (
             <Grid key={group.title} size={{ xs: 12, sm: 6, md: 3 }}>
               <Typography variant="h3" sx={{ fontWeight: 700, fontSize: '0.9rem', mb: 1 }}>
                 {group.title}

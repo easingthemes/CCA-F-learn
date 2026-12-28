@@ -46,20 +46,20 @@ function PatternsView({ cheatsheets }) {
   return (
     <>
       <PageHero title="Patterns vs Anti-Patterns" />
-      <SectionHeading badge="Playbook" title="Visual References" bg="alt" />
-      <Section>
-        <Grid container spacing={3}>
-          <Grid size={{ xs: 12, md: 4 }}>
-            <ImageLightbox src="/images/playbook/p2.jpg" alt="Designing Resilient Schemas" label="p2: Resilient Schemas" />
-          </Grid>
-          <Grid size={{ xs: 12, md: 4 }}>
-            <ImageLightbox src="/images/playbook/p3.jpg" alt="Enforcing Mathematical Consistency" label="p3: Schema Redundancy" />
-          </Grid>
-          <Grid size={{ xs: 12, md: 4 }}>
-            <ImageLightbox src="/images/playbook/p4.jpg" alt="The Limits of Automated Retry" label="p4: Limits of Retry" />
-          </Grid>
-        </Grid>
-      </Section>
+      {cheatsheets.patternImages && (
+        <>
+          <SectionHeading badge="Playbook" title="Visual References" bg="alt" />
+          <Section>
+            <Grid container spacing={3}>
+              {cheatsheets.patternImages.map((image) => (
+                <Grid key={image.src} size={{ xs: 12, md: 4 }}>
+                  <ImageLightbox {...image} />
+                </Grid>
+              ))}
+            </Grid>
+          </Section>
+        </>
+      )}
       {Object.entries(grouped).map(([domain, rows]) => (
         <Box key={domain}>
           <SectionHeading badge={domain} title={domain} bg="alt" />
