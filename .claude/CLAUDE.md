@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Preparation dashboard for the 5 Claude certification exams. React SPA with exam content, quiz, and progress tracking. Only CCAR-F (Claude Certified Architect – Foundations) is complete. CCDV-F (Developer – Foundations) has study content for domains 1-4 and is still `overview`; the other 3 have only an overview page.
+Preparation dashboard for the 5 Claude certification exams. React SPA with exam content, quiz, and progress tracking. Only CCAR-F (Claude Certified Architect – Foundations) is complete. CCDV-F (Developer – Foundations) has all study content but no quiz yet, so it is still `overview`; the other 3 have only an overview page.
 
 ## CCAR-F Exam Structure
 
@@ -25,7 +25,7 @@ npm run preview          # Preview production build locally
 
 - `src/data/exams/index.js` — Registry of the 5 exams: `exams`, `getExam(id)`, `DEFAULT_EXAM_ID`, and lookup helpers
 - `src/data/exams/ccar-f/` — CCAR-F content: domains, scenarios, study plan, practice questions, quiz sections, cheatsheets, resources, exam notes
-- `src/data/exams/ccdv-f/` — CCDV-F content so far: domains (one file per domain) and exam notes
+- `src/data/exams/ccdv-f/` — CCDV-F content so far: domains (one file per domain), study plan, cheatsheets, resources, exam notes
 - `src/data/exams/overviews.js` — The 3 exams without study content yet (facts, domains, weights)
 - `src/data/shared/` — Content not tied to one exam: glossary, projects, learnings
 - `src/storage/` — localStorage access, progress migrations, export/import
@@ -47,7 +47,7 @@ Exam pages get their content from `useExam()`, never from an import of one exam'
 
 **Exam shape:** `id, code, role, level, name, status ('ready' | 'overview'), guide {version, checked, url}, facts {items, scored, minutes, pass, price}, domains`; optional `facts.itemType, facts.scenariosDrawn, scenarios, studyPlan, keyDocsPerPhase, questions, quizSections, cheatsheets, resources`. A `ready` exam needs `studyPlan` and `resources`. The nav and pages hide parts that an exam does not have.
 
-**Task statement:** `id, title, knowledge, skills, antiPatterns`; optional `examNotes, myProjectRefs, summary, tables [{title, columns, rows}], examples [{label, code}], docs [{title, url}]`. An `overview` exam can already have some domains with `taskStatements`; the nav, the home card and `ExamOverview` then show them. CCDV-F task ids are our own, because its guide has named skills without numbers.
+**Task statement:** `id, title, knowledge, skills, antiPatterns`; optional `examNotes, myProjectRefs, summary, tables [{title, columns, rows}], examples [{label, code}], docs [{title, url}]`. An `overview` exam can already have domains with `taskStatements` and cheatsheets; the nav, the home card and `ExamOverview` then show them. Its `studyPlan` stays hidden until the exam is `ready`. CCDV-F task ids are our own, because its guide has named skills without numbers.
 
 **Quiz data** (`quiz/s1.js` to `quiz/s6.js`, collected in `quizSections.js`): one section per scenario with 15 or more questions, 93 in total. Section ids are the scenario ids. Question: `id, topic, domain, task, relatedTasks, text, options, correct, explanation, wrongExplanations` (one for every wrong option). `npm run check:quiz` checks this.
 
@@ -65,7 +65,7 @@ Exam pages get their content from `useExam()`, never from an import of one exam'
 - `DomainPage.jsx` — serves `/domains/d1` through `/domains/d5`
 - `ScenarioPage.jsx` — serves `/scenarios/s1` through `/scenarios/s6`
 - `MyProjectDetail.jsx` — serves `/my-projects/dx-plugins`, `/my-projects/aem-mcp`, `/my-projects/ki-bundestag`
-- `CheatsheetPage.jsx` — serves `/cheatsheets/patterns`, `/cheatsheets/configs`, `/cheatsheets/matrix`, `/cheatsheets/tips` (renders different layouts per id)
+- `CheatsheetPage.jsx` — serves `/cheatsheets/patterns`, `/cheatsheets/configs`, `/cheatsheets/matrix`, `/cheatsheets/tips` (renders different layouts per id; an exam has only the sheets in its data, and `patternImages` is optional)
 - `QuizLanding.jsx` — serves `/practice-quiz` (section picker with best scores)
 - `QuizQuestion.jsx` — serves `/practice-quiz/:sectionId` (quiz flow in `QuizRunner`: intro → questions → results with accordion review)
 - `MockExam.jsx` — serves `/mock` (start page with history, or the running exam in `MockRunner`)

@@ -1,4 +1,7 @@
 import { domains } from './domains';
+import { studyPlan } from './studyPlan';
+import { cheatsheets } from './cheatsheets';
+import { resources } from './resources';
 
 export const ccdvF = {
   id: 'ccdv-f',
@@ -14,4 +17,7 @@ export const ccdvF = {
   },
   facts: { items: 70, scored: 60, minutes: 120, pass: 720, price: 125 },
   domains,
+  studyPlan,
+  cheatsheets,
+  resources,
 };

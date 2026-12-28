@@ -6,6 +6,11 @@ export const cheatsheets = {
   // ---------------------------------------------------------------------------
   // Patterns vs Anti-Patterns
   // ---------------------------------------------------------------------------
+  patternImages: [
+    { src: '/images/playbook/p2.jpg', alt: 'Designing Resilient Schemas', label: 'p2: Resilient Schemas' },
+    { src: '/images/playbook/p3.jpg', alt: 'Enforcing Mathematical Consistency', label: 'p3: Schema Redundancy' },
+    { src: '/images/playbook/p4.jpg', alt: 'The Limits of Automated Retry', label: 'p4: Limits of Retry' },
+  ],
   patterns: [
     // Agentic Architecture
     { domain: 'Agentic Architecture', antiPattern: 'Parse natural language for loop termination', pattern: 'Use stop_reason ("tool_use" vs "end_turn")' },

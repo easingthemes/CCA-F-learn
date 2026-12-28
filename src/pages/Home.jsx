@@ -44,7 +44,7 @@ function ExamProgress({ exam }) {
   return (
     <>
       <ProgressBar value={tasks.pct} label={`${tasks.reviewed}/${tasks.total} tasks reviewed`} />
-      {exam.studyPlan && (
+      {exam.status === 'ready' && (
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.75 }}>
           Study plan {plan.pct}% · Quiz sections {quiz.sectionsCompleted}/{quiz.totalSections}
         </Typography>

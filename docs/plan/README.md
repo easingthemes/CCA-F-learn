@@ -15,7 +15,7 @@ Merge the previous step first, because new sessions start from `main`.
 | 5 | CCAR-F quiz: missing scenarios, explanations | L | 4 | done |
 | 6 | Mock exam and per-domain results | M | 5 | done |
 | 7 | CCDV-F study content, domains 1-4 | L | 3 | done |
-| 8 | CCDV-F study content, domains 5-8 | L | 7 | todo |
+| 8 | CCDV-F study content, domains 5-8 | L | 7 | done |
 | 9 | CCDV-F quiz and mock | L | 6, 8 | todo |
 | 10+ | CCAR-P, CCDV-P, CCAO-F: same as 7-9 | L each | 9 | optional |
 
@@ -123,15 +123,18 @@ Done when: a full mock can be started, refreshed, finished and reviewed, and the
 ## Steps 7-9 - CCDV-F (L each)
 
 - [x] 7: domains 1-4.
-- [ ] 8: domains 5-8, study plan, cheatsheets. Reuse CCAR-F material where it overlaps, and check it for developer depth.
+- [x] 8: domains 5-8, study plan, cheatsheets. Reuse CCAR-F material where it overlaps, and check it for developer depth.
 - [ ] 9: about 90 questions by domain weight, then turn on the mock.
 - [ ] Set status to `ready` only after step 9.
 
 Read the current official guide first and check its version. The guide has named skills, not numbered tasks, so the app assigns its own ids.
 
-Step 7 set the pattern for step 8: one file per domain in `src/data/exams/ccdv-f/domains/`, and one task per named skill in guide order
+Steps 7 and 8 use one file per domain in `src/data/exams/ccdv-f/domains/`, and one task per named skill in guide order
 (D5: 5.1-5.3, D6: 6.1-6.4, D7: 7.1-7.3, D8: 8.1-8.3). Tasks can have `summary`, `tables`, `examples` and `docs`.
-Step 8 also adds `resources`, which a `ready` exam needs. Until then the exam page shows "Study content in progress" by itself.
+
+After step 8 all 24 tasks, the cheatsheets, `studyPlan` and `resources` are there. The study plan shows only when the status is `ready`
+(tested by switching it for a moment). It links to `/practice-quiz` and `/mock`, so step 9 must add both before it changes the status.
+The dashboard has no quick link to the practice quiz for an exam without `questions`; add one in step 9.
 
 Step 9: the guide says that each item states how many responses to select, so some may need more than one.
 The quiz and mock support one correct answer only. Decide if that is enough.

@@ -38,7 +38,12 @@ export default function ExamOverview({ exam }) {
           ))}
         </Grid>
 
-        {studyDomains.length > 0 ? (
+        {studyDomains.length === exam.domains.length ? (
+          <HighlightBox title="Study content is ready, the quiz is missing">
+            You can study all {exam.domains.length} domains and the cheatsheets. The study plan, practice quiz and mock exam come next.
+            The task numbers are from this app. The guide lists the skills without numbers.
+          </HighlightBox>
+        ) : studyDomains.length > 0 ? (
           <HighlightBox title="Study content in progress">
             {studyDomains.length} of {exam.domains.length} domains are ready, see the links below.
             The task numbers are from this app. The guide lists the skills without numbers.
