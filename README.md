@@ -45,7 +45,7 @@ Open `http://localhost:5173` in your browser.
 - **Home** — All 5 exams with progress, a comparison table, and export/import of your progress as JSON
 - **Dashboard** — Study plan progress, domain readiness cards, resource links
 - **5 Domain pages** — The 30 task statements of exam guide v1.2 with knowledge points, skills, anti-patterns, project implementation examples, and embedded Architect's Playbook diagrams
-- **CCDV-F domain pages** — Domains 1-4 of exam guide v1.1 (11 skills) with knowledge points, reference tables, code examples, and links to the official docs
+- **CCDV-F domain pages** — All 8 domains of exam guide v1.1 (24 skills) with knowledge points, reference tables, code examples, and links to the official docs
 - **Exam vs. Practice notes** — Where the exam guide and the current Claude docs differ, both versions are shown
 - **6 Scenario pages** — Real-world scenario analysis with key concepts and study checklists
 - **Practice Quiz** — 93 practice questions across all 6 scenarios with immediate feedback, score tracking, and an explanation for every option
