@@ -1,0 +1,205 @@
+export const d4 = {
+  id: 'd4',
+  title: 'Eval, Testing, and Debugging',
+  shortTitle: 'Evals & Debugging',
+  context:
+    'Design evals that measure the real goal, and find out if the integration or the model caused a failure.',
+  color: '#7b1fa2',
+  questions: [
+    {
+      id: 1,
+      topic: 'Calibrate the judge',
+      domain: 'd4',
+      task: '4.1',
+      text: 'An LLM judge rates 92% of the support answers as "helpful". Support experts read 100 of the same answers and accept only 71. What should the team do before it uses the judge in CI?',
+      options: [
+        { letter: 'A', text: 'Use the average of both numbers, because both have errors' },
+        { letter: 'B', text: 'Replace the judge with a stronger model, and trust it after that' },
+        { letter: 'C', text: 'Read the cases where they differ, improve the rubric, and compare again' },
+        { letter: 'D', text: "Subtract 21 points from the judge's score in all future reports" },
+      ],
+      correct: 'C',
+      explanation:
+        'A judge is useful only when it agrees with people. The differences show which rule is missing or unclear.',
+      wrongExplanations: {
+        A: 'The labels of the experts are the reference. An average with a wrong judge is no better measure.',
+        B: 'A stronger model can have the same unclear rubric. It also needs the comparison with human labels.',
+        D: 'The gap is an average. It does not show which answers are wrong, and it can change with each new prompt.',
+      },
+    },
+    {
+      id: 2,
+      topic: 'Metric for a rare class',
+      domain: 'd4',
+      task: '4.1',
+      text: 'In a stream of payments, 2% are fraud. A new classifier has 98% accuracy, but the fraud team says that it is useless. Which measurement shows the problem best?',
+      options: [
+        { letter: 'A', text: 'Recall for the fraud class' },
+        { letter: 'B', text: 'Average confidence that the model reports for each payment' },
+        { letter: 'C', text: 'Accuracy on a data set that is ten times larger' },
+        { letter: 'D', text: 'Share of answers that have a valid JSON format' },
+      ],
+      correct: 'A',
+      explanation:
+        'A classifier that always says "no fraud" also has 98% accuracy. Recall shows how many of the real fraud cases it finds.',
+      wrongExplanations: {
+        B: 'Confidence is what the model says about itself. It does not count missed fraud.',
+        C: 'More data gives the same picture, because the normal payments still decide the number.',
+        D: 'The format can be perfect while every fraud case is missed.',
+      },
+    },
+    {
+      id: 3,
+      topic: 'Reliability over several runs',
+      domain: 'd4',
+      task: '4.1',
+      text: 'An agent solves a task in 80% of the runs. A customer needs it to work three times in a row. The runs are independent. How likely is this (pass^3)?',
+      options: [
+        { letter: 'A', text: 'About 27%' },
+        { letter: 'B', text: 'About 51%' },
+        { letter: 'C', text: 'About 80%' },
+        { letter: 'D', text: 'About 99%' },
+      ],
+      correct: 'B',
+      explanation:
+        'All three runs must work: 0.8 x 0.8 x 0.8 = 0.512.',
+      wrongExplanations: {
+        A: 'This divides 80% by three. Chances of independent runs are multiplied.',
+        C: 'This is the chance for one run. Three good runs in a row are less likely.',
+        D: 'This is pass@3, the chance that at least one of three runs works: 1 - 0.2 x 0.2 x 0.2.',
+      },
+    },
+    {
+      id: 4,
+      topic: 'Tuned on the test cases',
+      domain: 'd4',
+      task: '4.1',
+      relatedTasks: ['6.2'],
+      text: 'A team improves a prompt for two weeks with the same 60 cases, until 97% pass. In production only 78% of the answers are right. What was missing in the eval design?',
+      options: [
+        { letter: 'A', text: 'A higher target, because 97% was not strict enough' },
+        { letter: 'B', text: 'A larger model, which would reach the same number on new input' },
+        { letter: 'C', text: 'More trials for each of the 60 cases, to remove random results' },
+        { letter: 'D', text: 'A held-out set of cases that nobody used while tuning the prompt' },
+      ],
+      correct: 'D',
+      explanation:
+        'The prompt was fitted to the 60 cases. Only cases that nobody looked at while tuning show how it works on new input.',
+      wrongExplanations: {
+        A: '100% on the same 60 cases would say even less about new input.',
+        B: 'The question is why the measurement was wrong. Another model does not repair the eval.',
+        C: 'More trials make the number for these cases more exact. They are still the cases that the prompt was tuned for.',
+      },
+    },
+    {
+      id: 5,
+      topic: 'Grade the result',
+      domain: 'd4',
+      task: '4.1',
+      relatedTasks: ['1.3'],
+      text: 'An eval for a hotel booking agent compares its tool calls with a fixed list. Many runs fail because the agent checks prices before dates, although the booking in the database is right. How should the grader change?',
+      options: [
+        { letter: 'A', text: 'Ask the agent at the end if the booking was successful, and grade the answer' },
+        { letter: 'B', text: 'Tell the agent in the prompt to use exactly the order from the list' },
+        { letter: 'C', text: 'Add the second order of calls to the list of allowed orders' },
+        { letter: 'D', text: 'Check the final booking in the database, and accept each order of calls that leads to it' },
+      ],
+      correct: 'D',
+      explanation:
+        'The goal is a correct booking. An agent can reach it in more than one way, so the result counts and not the exact order.',
+      wrongExplanations: {
+        A: 'An agent can say "done" although nothing was booked. The database shows the truth.',
+        B: 'This changes a working agent to fit a weak test.',
+        C: 'The next good run may use a third order. The list never ends and still does not check the booking.',
+      },
+    },
+    {
+      id: 6,
+      topic: 'Integration or model',
+      domain: 'd4',
+      task: '4.2',
+      relatedTasks: ['2.4'],
+      text: 'A contract assistant says that there is no termination clause. The clause is on page 40. The saved raw request contains the contract text only up to page 25. What is the right next step?',
+      options: [
+        { letter: 'A', text: 'Fix the code that cuts the document before the request' },
+        { letter: 'B', text: 'Add "read the whole contract carefully" to the prompt' },
+        { letter: 'C', text: 'Ask the same question three times and use the most common answer' },
+        { letter: 'D', text: 'Use a stronger model, which is better with long documents' },
+      ],
+      correct: 'A',
+      explanation:
+        'Claude never got page 40, so its answer fits its input. The failure is in the integration.',
+      wrongExplanations: {
+        B: 'Claude cannot read pages that are not in the request.',
+        C: 'All three runs miss the same pages and will agree on the wrong answer.',
+        D: 'Also a stronger model sees only 25 pages.',
+      },
+    },
+    {
+      id: 7,
+      topic: 'Invisible refusals',
+      domain: 'd4',
+      task: '4.2',
+      relatedTasks: ['2.1'],
+      text: 'About 3% of the users of a chat get an empty answer. The error rate of the API calls is 0%. In the saved responses of these users, stop_reason is "refusal". What is the best fix?',
+      options: [
+        { letter: 'A', text: 'Raise max_tokens, because the answer had no space' },
+        { letter: 'B', text: 'Count this stop_reason, read stop_details, and handle it as its own case' },
+        { letter: 'C', text: 'Show the text of the last answer, so that the user does not see an empty field' },
+        { letter: 'D', text: 'Send the same request again until the answer is not empty' },
+      ],
+      correct: 'B',
+      explanation:
+        'A refusal comes with HTTP 200, so error rates do not show it. The app needs its own path, for example a clear message or a fallback model.',
+      wrongExplanations: {
+        A: 'A full token limit gives stop_reason "max_tokens", not "refusal".',
+        C: 'This shows a wrong answer to a new question and hides the problem.',
+        D: 'The same input will probably be refused again. The user waits, and the cause stays unknown.',
+      },
+    },
+    {
+      id: 8,
+      topic: 'Agent asks instead of acting',
+      domain: 'd4',
+      task: '4.2',
+      relatedTasks: ['6.2'],
+      text: 'An agent has the tool update_ticket, and the call is permitted. For clear requests it still writes "I could update the ticket if you like" and stops. The system prompt says: "Suggest changes and always keep the user in control." What fixes the cause?',
+      options: [
+        { letter: 'A', text: 'Raise the turn limit, so that the agent has time to update the ticket' },
+        { letter: 'B', text: 'Send "yes, please" automatically after each answer with "I could"' },
+        { letter: 'C', text: 'Say in the prompt which changes the agent should make without asking' },
+        { letter: 'D', text: 'Allow update_ticket in the settings, so that no permission is needed' },
+      ],
+      correct: 'C',
+      explanation:
+        'The agent follows a vague instruction that favors suggestions. A clear rule, for example "change status and labels directly", removes the reason to stop.',
+      wrongExplanations: {
+        A: 'The agent stops by itself after one turn. The limit was not reached.',
+        B: 'This works around the wording, costs one more turn and also approves things that a user should decide.',
+        D: 'The call is already permitted. The trace shows no denied call.',
+      },
+    },
+    {
+      id: 9,
+      topic: 'Format changes over time',
+      domain: 'd4',
+      task: '4.2',
+      relatedTasks: ['6.3'],
+      text: 'A chat feature returns JSON for a widget. The first 20 turns are fine. Later, more and more answers contain sentences around the JSON, and the widget breaks. The format is described only in the first message. Which fix is the strongest?',
+      options: [
+        { letter: 'A', text: 'Set the format with a JSON schema in output_config.format' },
+        { letter: 'B', text: 'Cut out everything before the first and after the last bracket with a regex' },
+        { letter: 'C', text: 'Repeat the format description in every tenth message' },
+        { letter: 'D', text: 'Lower max_tokens, so that there is no space for extra sentences' },
+      ],
+      correct: 'A',
+      explanation:
+        'The schema holds for each response and does not depend on an old instruction in a long conversation.',
+      wrongExplanations: {
+        B: 'This hides the drift. It fails when a sentence contains brackets or the JSON itself is broken.',
+        C: 'A reminder makes the right format more likely, but there is still no guarantee.',
+        D: 'The limit cuts the answer at the end. The JSON itself can be cut off.',
+      },
+    },
+  ],
+};

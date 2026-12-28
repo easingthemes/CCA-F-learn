@@ -16,7 +16,7 @@ Merge the previous step first, because new sessions start from `main`.
 | 6 | Mock exam and per-domain results | M | 5 | done |
 | 7 | CCDV-F study content, domains 1-4 | L | 3 | done |
 | 8 | CCDV-F study content, domains 5-8 | L | 7 | done |
-| 9 | CCDV-F quiz and mock | L | 6, 8 | todo |
+| 9 | CCDV-F quiz and mock | L | 6, 8 | done |
 | 10+ | CCAR-P, CCDV-P, CCAO-F: same as 7-9 | L each | 9 | optional |
 
 S = a few small edits. M = several files, one topic. L = fills a session; do nothing else in it.
@@ -124,8 +124,8 @@ Done when: a full mock can be started, refreshed, finished and reviewed, and the
 
 - [x] 7: domains 1-4.
 - [x] 8: domains 5-8, study plan, cheatsheets. Reuse CCAR-F material where it overlaps, and check it for developer depth.
-- [ ] 9: about 90 questions by domain weight, then turn on the mock.
-- [ ] Set status to `ready` only after step 9.
+- [x] 9: about 90 questions by domain weight, then turn on the mock.
+- [x] Set status to `ready` only after step 9.
 
 Read the current official guide first and check its version. The guide has named skills, not numbered tasks, so the app assigns its own ids.
 
@@ -134,14 +134,18 @@ Steps 7 and 8 use one file per domain in `src/data/exams/ccdv-f/domains/`, and o
 
 After step 8 all 24 tasks, the cheatsheets, `studyPlan` and `resources` are there. The study plan shows only when the status is `ready`
 (tested by switching it for a moment). It links to `/practice-quiz` and `/mock`, so step 9 must add both before it changes the status.
-The dashboard has no quick link to the practice quiz for an exam without `questions`; add one in step 9.
 
-Step 9: the guide says that each item states how many responses to select, so some may need more than one.
-The quiz and mock support one correct answer only. Decide if that is enough.
+Step 9 added 92 questions in `src/data/exams/ccdv-f/quiz/`, one file and one quiz section per domain.
+Each domain has more questions than its share of a mock; `npm run check:quiz` checks this.
+
+Decision: every question has one correct answer. The guide says that each item states how many responses to select,
+but calls the items multiple choice, and its 3 sample questions all have one answer.
+If candidates report items with more answers, the quiz, mock and check script need support for it.
 
 ## Later (not part of any step)
 
 - [ ] CCAR-F has 93 quiz questions and a mock uses 60, so a second mock has at least 27 repeats. D1 has only 12 questions for 27% weight. Add new ones, D1 first.
+- [ ] CCDV-F has 92 quiz questions and a mock uses 70, so a second mock has at least 48 repeats. Add new ones in all domains.
 - [ ] Playbook images: the images are public. Decide on a clearer source credit and a note that the MIT license covers only this repo's own code and content.
 - [ ] `learningsData.js` explains `disable-model-invocation: true` as "coordinator never writes code". It only stops Claude from invoking the skill by itself.
 - [ ] Small layout bugs: glossary is 30 px too wide on mobile, and the fixed side badge sits outside the screen.

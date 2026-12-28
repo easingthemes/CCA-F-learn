@@ -2,7 +2,7 @@
 
 > **Disclaimer:** This is an independent, unofficial study aid. It is not affiliated with, endorsed by, or sponsored by Anthropic, PBC. "Claude", "Anthropic", and "CCAR-F" are trademarks of Anthropic, PBC. Practice quiz questions are independently authored and do not reproduce official exam content.
 
-Interactive study dashboard for the 5 Claude certification exams. Claude Certified Architect – Foundations (CCAR-F) has full study content. Claude Certified Developer – Foundations (CCDV-F) has study content for all 8 domains and cheatsheets, but no quiz yet. CCAR-P, CCDV-P and CCAO-F have an overview with facts, domain weights and the official guide.
+Interactive study dashboard for the 5 Claude certification exams. Claude Certified Architect – Foundations (CCAR-F) and Claude Certified Developer – Foundations (CCDV-F) have full study content, a practice quiz and a mock exam. CCAR-P, CCDV-P and CCAO-F have an overview with facts, domain weights and the official guide.
 
 ## CCAR-F Overview
 
@@ -48,8 +48,8 @@ Open `http://localhost:5173` in your browser.
 - **CCDV-F domain pages** — All 8 domains of exam guide v1.1 (24 skills) with knowledge points, reference tables, code examples, and links to the official docs
 - **Exam vs. Practice notes** — Where the exam guide and the current Claude docs differ, both versions are shown
 - **6 Scenario pages** — Real-world scenario analysis with key concepts and study checklists
-- **Practice Quiz** — 93 practice questions across all 6 scenarios with immediate feedback, score tracking, and an explanation for every option
-- **Mock Exam** — 60 questions from 4 random scenarios in 120 minutes, with flags, results by domain, a drill for weak areas, and a history
+- **Practice Quiz** — 93 questions across the 6 scenarios of CCAR-F and 92 across the 8 domains of CCDV-F, with immediate feedback, score tracking, and an explanation for every option
+- **Mock Exam** — 120 minutes, CCAR-F with 60 questions from 4 random scenarios, CCDV-F with 70 questions by domain weight, with flags, results by domain, a drill for weak areas, and a history
 - **Practice Questions** — 8 hand-crafted conceptual questions with domain tags
 - **Cheatsheets** — Patterns vs anti-patterns, key configs & flags, reference matrix, community tips
 - **My Projects** — 3 real-world projects mapped to exam domains with implementation examples
