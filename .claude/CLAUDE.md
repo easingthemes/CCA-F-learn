@@ -23,7 +23,7 @@ npm run preview          # Preview production build locally
 ## Repository Layout
 
 - `src/data/exams/index.js` — Registry of the 5 exams: `exams`, `getExam(id)`, `DEFAULT_EXAM_ID`, and lookup helpers
-- `src/data/exams/ccar-f/` — CCAR-F content: domains, scenarios, study plan, practice questions, quiz sections, cheatsheets, resources
+- `src/data/exams/ccar-f/` — CCAR-F content: domains, scenarios, study plan, practice questions, quiz sections, cheatsheets, resources, exam notes
 - `src/data/exams/overviews.js` — The 4 exams without study content yet (facts, domains, weights)
 - `src/data/shared/` — Content not tied to one exam: glossary, projects, learnings
 - `src/storage/` — localStorage access, progress migrations, export/import
@@ -93,6 +93,10 @@ Defined in `src/theme/theme.js`. Key colors: `primary.main: '#2d308d'` (indigo),
 ### Cross-References
 
 Domain task statements have `quizRefs` arrays linking to quiz questions that test that concept. Quiz questions have `studyAreaLink` fields pointing back to domain task anchors (`/domains/dN#task-N.N`, short form for `ExamLink`). DomainPage.jsx renders "Tested In Quiz" sections and has scroll-to-anchor behavior.
+
+### Exam vs. Practice Notes
+
+`src/data/exams/ccar-f/examNotes.js` holds the points where the exam guide and current docs differ: `{ topic, exam, today, url }`. Task statements and scenarios list the ones they need in `examNotes: [examNotes.agentTool]`; the configs cheatsheet shows all. The `ExamNotes` component renders them.
 
 ### Playbook Images
 

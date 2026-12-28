@@ -7,6 +7,7 @@
 - **5 domains**, weighted: D1 (27%), D2 (18%), D3 (20%), D4 (20%), D5 (15%)
 - **6 scenarios**, 4 randomly presented per exam
 - **Pass score:** 720/1000
+- **30 task statements** in exam guide v1.2 (7 + 5 + 6 + 6 + 6). The domain pages use the same numbers and titles
 - Scenario-based, tests application and judgment over memorization
 
 ---
@@ -121,6 +122,25 @@
 
 ---
 
+## Domain 5 by Task Statement (Guide v1.2)
+
+| Task | Topic | Project evidence | Quiz questions |
+|------|-------|------------------|----------------|
+| 5.1 | Conversation context | KI-Bundestag era summaries + case facts, AEM MCP verbosity levels | S1:Q10, S3:Q2, S3:Q11 |
+| 5.2 | Escalation and ambiguity | - | S1:Q11, S1:Q14, S1:Q15 |
+| 5.3 | Error propagation across agents | AEM MCP structured errors, KI-Bundestag circuit breaker | S3:Q1, S3:Q4, S3:Q5, S3:Q7, S3:Q12 |
+| 5.4 | Large codebase exploration | DX Plugins spec files between skills | S2:Q15 |
+| 5.5 | Human review and calibration | KI-Bundestag vote overrides (no calibration on labeled data) | - |
+| 5.6 | Provenance and uncertainty | - | S3:Q10 |
+
+Weak spots: 5.2 and 5.6 have no project behind them, and 5.5 has no quiz question yet.
+
+New in guide v1.2, and also without quiz questions: permission rules and hooks as enforced configuration (3.1), run limits, system prompt flags and `REVIEW.md` (3.6), sliding windows and tool definition size (5.1).
+
+Out of scope for the exam: prompt caching details, streaming, embeddings and vector databases, rate limits and pricing.
+
+---
+
 ## Learning Material Assessment
 
 ### Quiz Coverage (59 Questions)
@@ -154,7 +174,7 @@
 
 ## Readiness Summary
 
-### Strengths (100% of exam weight covered by projects)
+### Strengths (every domain has project evidence, but not every task statement)
 
 - **D1 (27%)**: Real coordinator-subagent patterns, model tiering, hooks for enforcement, agentic loops with stop conditions across 2 projects
 - **D2 (18%)**: Production MCP server with 46 tools, typed error codes, retry with exponential backoff, multi-instance support — exceptional coverage
@@ -173,7 +193,8 @@
 1. **D4 — Multi-instance review framing**: DX has separate reviewer subagent (dx-step-verify → dx-code-reviewer), which is the right architecture — be ready to articulate *why* self-review fails (retained reasoning context = confirmation bias)
 2. **Practice more scenarios** — 59 questions is decent but tight for a 720/1000 pass score. The exam randomly picks 4 of 6 scenarios, so no topic can be skipped
 3. **Articulate the "why"** — S2 is D3-heavy (9/15 questions) and your DX Plugin project covers it well, but exam tests judgment and trade-offs, not just knowledge of configs
-4. **Focus on high-impact patterns** — Prompt failure rate ~3% justifying hooks over prompts, 90%+ confidence threshold for automation, lost-in-the-middle effect, token budgeting with priority-based slicing
+4. **Close the Domain 5 gaps** — Escalation (5.2), human review calibration (5.5) and provenance (5.6) have little or no project evidence, so study them from the domain page
+5. **Focus on high-impact patterns** — Prompt failure rate ~3% justifying hooks over prompts, confidence thresholds calibrated on labeled data (not a fixed 90%), lost-in-the-middle effect, token budgeting with priority-based slicing
 
 ---
 
@@ -194,7 +215,7 @@
 |--------|-----------|---------|
 | **Building with the Claude API** | Core | 84 lectures, 8+ hours, 10 quizzes |
 | **Introduction to MCP** | D2 | Build MCP servers/clients, tools/resources/prompts primitives |
-| **Advanced MCP** | D2 | Sampling, notifications, file system access, transport mechanisms |
+| **Advanced MCP** | D2 | Notifications, transport mechanisms. Sampling and roots are deprecated in the MCP spec |
 | **Claude Code in Action** | D3 | ~1 hour, 21 lessons on Claude Code in dev workflows |
 | **Introduction to Agent Skills** | D3 | Building, configuring, and sharing Skills |
 | **Sub-agents in Claude Code** | D1 | Using and creating sub-agents, context delegation |

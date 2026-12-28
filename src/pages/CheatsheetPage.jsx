@@ -22,6 +22,7 @@ import {
   ContentCard,
   CommandBlock,
   ImageLightbox,
+  ExamNotes,
 } from '../components';
 
 // ---------------------------------------------------------------------------
@@ -97,6 +98,11 @@ function ConfigsView({ cheatsheets }) {
   return (
     <>
       <PageHero title="Key Configs & Flags" />
+      {cheatsheets.examNotes && (
+        <Section>
+          <ExamNotes notes={cheatsheets.examNotes} />
+        </Section>
+      )}
       {Object.entries(grouped).map(([category, rows]) => (
         <Box key={category}>
           <SectionHeading badge={category} title={category} bg="alt" />

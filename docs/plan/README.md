@@ -11,7 +11,7 @@ Merge the previous step first, because new sessions start from `main`.
 | 1 | Fix wrong answers, exam facts, links | S | - | done |
 | 2 | Data split, per-exam storage, migration | M | 1 | done |
 | 3 | Routes, nav, home page with all 5 exams | L | 2 | done |
-| 4 | CCAR-F study content to guide v1.2 | L | 3 | todo |
+| 4 | CCAR-F study content to guide v1.2 | L | 3 | done |
 | 5 | CCAR-F quiz: missing scenarios, explanations | L | 4 | todo |
 | 6 | Mock exam and per-domain results | M | 5 | todo |
 | 7 | CCDV-F study content, domains 1-4 | L | 3 | todo |
@@ -84,19 +84,19 @@ Done when: all 5 exams open, old bookmarks work, deep links work on refresh, and
 
 ## Step 4 - CCAR-F content to v1.2 (L)
 
-- [ ] Rewrite Domain 5 to the guide's six task statements. The app has five that do not match. Prompt caching details are out of scope for this exam, so drop 5.2 as a task.
-- [ ] Storage migration for D5: carry old 5.4 to new 5.5, reset the other D5 ticks. Update `quizRefs` and `studyAreaLink` to D5.
-- [ ] Add the v1.2 topics to 3.1, 3.6 and 5.1.
-- [ ] "On the exam" / "Today in practice" notes for the items listed in research.md.
-- [ ] Scenario checklist ticks are stored by index: add new items at the end, or migrate.
-- [ ] Update study plan, cheatsheets, glossary and `COVERAGE.md` to match.
+- [x] Rewrite Domain 5 to the guide's six task statements. The app has five that do not match. Prompt caching details are out of scope for this exam, so drop 5.2 as a task.
+- [x] Storage migration for D5: carry old 5.4 to new 5.5, reset the other D5 ticks. Update `quizRefs` and `studyAreaLink` to D5.
+- [x] Add the v1.2 topics to 3.1, 3.6 and 5.1.
+- [x] "On the exam" / "Today in practice" notes for the items listed in research.md.
+- [x] Scenario checklist ticks are stored by index: add new items at the end, or migrate.
+- [x] Update study plan, cheatsheets, glossary and `COVERAGE.md` to match.
 
 Done when: 30 task statements match the guide's numbering, and no link points to a removed task.
 
 ## Step 5 - CCAR-F quiz (L)
 
 - [ ] New sections: s4 Developer Productivity and s6 Structured Data Extraction, 15 questions each. Bring s3 from 14 to 15.
-- [ ] Questions for the v1.2 topics.
+- [ ] Questions for the v1.2 topics (3.1, 3.6, 5.1), and for task 5.5, which has none.
 - [ ] `domain` and `task` on every question. Only 24 of 59 have a domain link now.
 - [ ] Explain every wrong option. No question has all of them now.
 - [ ] Sharpen s2 Q3 and Q4 (old section id): similar stems, different best answers.

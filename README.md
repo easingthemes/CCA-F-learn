@@ -44,7 +44,8 @@ Open `http://localhost:5173` in your browser.
 
 - **Home** — All 5 exams with progress, a comparison table, and export/import of your progress as JSON
 - **Dashboard** — Study plan progress, domain readiness cards, resource links
-- **5 Domain pages** — Task statements with knowledge points, skills, anti-patterns, project implementation examples, and embedded Architect's Playbook diagrams
+- **5 Domain pages** — The 30 task statements of exam guide v1.2 with knowledge points, skills, anti-patterns, project implementation examples, and embedded Architect's Playbook diagrams
+- **Exam vs. Practice notes** — Where the exam guide and the current Claude docs differ, both versions are shown
 - **6 Scenario pages** — Real-world scenario analysis with key concepts and study checklists
 - **Practice Quiz** — 59 independently authored practice questions across 4 scenarios with immediate feedback, score tracking, and detailed explanations
 - **Practice Questions** — 8 hand-crafted conceptual questions with domain tags

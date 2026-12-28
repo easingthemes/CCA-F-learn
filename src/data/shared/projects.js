@@ -118,7 +118,7 @@ export const myProjects = [
       },
       {
         examDomain: 'D5: Context Management',
-        examConcept: 'Persistent Context Across Sessions (Task 5.1)',
+        examConcept: 'Persistent Context Across Sessions (Task 5.4)',
         implementation: 'Spec directory convention: .ai/specs/<id>-<slug>/ with predictable filenames (raw-story.md, explain.md, research.md, implement.md). Skills discover each other\'s output by file naming convention — no explicit data passing. Config as context: single .ai/config.yaml provides project context to all skills. Shared rules in .ai/rules/ for cross-cutting concerns.',
         links: [
           { label: 'dx-core skills/', url: `${DX}/tree/main/plugins/dx-core/skills` },
@@ -313,7 +313,7 @@ export const myProjects = [
       },
       {
         examDomain: 'D5: Context Management',
-        examConcept: 'Human-in-the-Loop (Task 5.4)',
+        examConcept: 'Human-in-the-Loop (Task 5.5)',
         implementation: 'MdB (Member of Bundestag) system: users join parties, apply for Bundestag seats. AI reviews applications (max 3/party/day). Humans can override AI votes on individual bills. Citizen participation: questions (with bot moderation, dedup/spam filtering), proposals. Discipline system: AI tracks voting against party line → warn → restrict → whip → expel.',
       },
       {

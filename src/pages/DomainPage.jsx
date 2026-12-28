@@ -25,6 +25,7 @@ import {
   HighlightBox,
   ImageLightbox,
   ExamLink,
+  ExamNotes,
 } from '../components';
 import { useExam } from '../hooks/useExam';
 import { useProgress } from '../hooks/useProgress';
@@ -114,7 +115,7 @@ export default function DomainPage() {
 
       {/* 3. Task Statements */}
       {domain.taskStatements.map((ts) => (
-        <Box key={ts.id} id={`task-${ts.id}`}>
+        <Box key={ts.id} id={`task-${ts.id}`} sx={{ scrollMarginTop: 64 }}>
           <SectionHeading
             badge={`Task ${ts.id}`}
             title={ts.title}
@@ -172,6 +173,8 @@ export default function DomainPage() {
                 </ul>
               </HighlightBox>
             )}
+
+            <ExamNotes notes={ts.examNotes} />
 
             {/* Tool Description Examples (Task 2.1) */}
             {ts.toolDescriptionExamples && ts.toolDescriptionExamples.length > 0 && (
